@@ -27,17 +27,19 @@ O jogo inclui essas instruções no botão “Instalar no iPhone”. Safari e o 
 
 ## Regras e dados
 
-- Um impostor por rodada. Os demais recebem exatamente a mesma palavra.
-- A dica do impostor é opcional. Sem dica, ele recebe apenas seu papel.
-- A distribuição ocorre na ordem dos jogadores; o início da conversa é sorteado independentemente do impostor.
-- A votação é verbal. A revelação exige confirmação; o jogo não atribui pontos nem decide vencedores.
+- Um impostor por rodada, ou dois a partir de 7 jogadores; com dois, nenhum sabe quem é o outro. Os demais recebem exatamente a mesma palavra.
+- A carta de todos mostra a categoria da palavra sorteada, para o impostor saber de que assunto se trata sem que o formato da carta o denuncie.
+- A dica do impostor é opcional. Sem dica, ele recebe apenas seu papel e a categoria.
+- A distribuição ocorre na ordem dos jogadores; o início da conversa é sorteado independentemente do impostor. O resultado avisa para quem entregar o celular na rodada seguinte.
+- A votação é verbal. A revelação exige confirmação. O placar é opcional: a turma registra quem levou a rodada (turma acerta: +1 para cada um; impostor escapa: +2 para cada impostor), uma única vez por rodada, e o placar fica no aparelho até ser zerado.
+- Rodadas salvas pela versão anterior (um único `impostor`) são convertidas por `migrateRound` ao abrir o jogo.
 - O histórico usa a palavra normalizada para impedir repetições, inclusive entre categorias próprias e prontas. Quando um conjunto filtrado se esgota, somente ele reinicia seu ciclo.
 - Nomes, opções, categorias próprias, histórico e rodada ficam no `localStorage` deste aparelho. A visibilidade da carta existe apenas em memória. Sair da tela ou recarregar sempre oculta a carta, sem avançar o jogador.
 - Não há sincronização, analytics, fontes externas nem chamadas de IA. Apagar dados do navegador pode remover configurações e categorias próprias. Backups exportam apenas essas categorias, sem nomes ou partidas.
 
 ## Conteúdo e manutenção
 
-O catálogo está separado em `bible.json` (200), `catholic.json` (200) e `general.json` (320). Cada registro contém `id`, `categoryId`, `word`, `hint`, `difficulty` (`easy`, `medium`, `hard`) e, nas categorias religiosas, `reference` editorial. Novas entradas devem manter IDs estáveis, palavras distintas e dicas indiretas. Não use trechos protegidos de traduções bíblicas.
+O catálogo está separado em `bible.json` (200), `catholic.json` (200) e `general.json` (320). Cada registro contém `id`, `categoryId`, `word`, `hint`, `difficulty` (`easy`, `medium`, `hard`) e, nas categorias religiosas, `reference` editorial. Novas entradas devem manter IDs estáveis, palavras distintas e dicas concretas (ver critérios em EDITORIAL.md). Para revisar dicas: `node scripts/hints-report.mjs [categoria]` lista tudo em TSV; `node scripts/apply-hints.mjs arquivo.tsv` aplica linhas `id<TAB>dica`, validando antes de gravar. Não use trechos protegidos de traduções bíblicas.
 
 Referências editoriais e critérios estão em [EDITORIAL.md](EDITORIAL.md). As dicas são associações de jogo, não definições doutrinárias. O nome Jornada identifica a turma; não implica vínculo oficial com qualquer movimento ou retiro.
 
@@ -47,7 +49,8 @@ O backup é JSON com `format: "impostor-da-jornada"`, `version: 1` e `categories
 
 ## Verificação realizada
 
-- 10 testes automatizados: integridade dos 720 registros, sorteios para 3 e 15 jogadores, dica desligada, filtros, histórico, transições, estado recuperável, importação/exportação e arquivos offline.
+- 16 testes automatizados: integridade dos 720 registros, dicas distintas (únicas na categoria, no máximo 2 vezes no catálogo), sorteios para 3 e 15 jogadores, dois impostores, categoria na carta, migração do formato antigo, placar, dica desligada, filtros, histórico, transições, estado recuperável, importação/exportação e arquivos offline.
+- Navegador (v3): partida de 7 com 2 impostores e placar, rodada antiga migrada e revelada corretamente, layout da carta e do resultado em 375 px.
 - Navegador: partidas completas para 3 e 15, com e sem dica, recarregamento com carta ocultada, criação/edição de categoria e exportação/importação do mesmo backup.
 - Offline: servidor local encerrado e inacessível por HTTP; página recarregada pelo service worker; 15 cartas distribuídas normalmente sem conexão com o servidor.
 - Layout inspecionado em larguras de 320, 390 e 1280 pixels.

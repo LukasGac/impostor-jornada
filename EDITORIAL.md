@@ -14,7 +14,17 @@
 ## Critérios
 
 - Palavras e expressões identificáveis e próprias para conversa. “Difícil” inclui termos menos familiares, sem transformar a brincadeira em prova de catequese.
-- Dicas amplas, curtas e indiretas: Noé → Recomeço, por exemplo. Não são definições, citações nem afirmações de doutrina.
+- Dicas concretas e do mundo da palavra: objeto, lugar, ação, cena ou característica que alguém que conhece a palavra diria como pista. Nada de virtude abstrata ("Confiança", "Encontro"), que não ajuda o impostor a entrar na conversa.
+- Teste das 3 a 5: sabendo só a categoria e a dica, devem caber de 3 a 5 palavras plausíveis. Se só cabe uma, a dica é óbvia; se cabe qualquer uma, é vaga. Palavras difíceis podem ter dica um pouco mais próxima.
+- Cada dica é única na categoria e aparece no máximo 2 vezes no catálogo inteiro (verificado por teste).
+- Dicas não são definições, citações nem afirmações de doutrina, e devem ser fiéis ao texto ou à biografia do campo `reference`.
+
+| Palavra | Dica | Candidatas que a dica sugere |
+|---|---|---|
+| Paulo | Cartas | Paulo, Pedro, João, Tiago |
+| Noé | Animais | Noé, Jonas, Daniel |
+| Pizza | Forno | pizza, pão, bolo, lasanha |
+| Frozen | Irmãs | Frozen, Encanto, Valente |
 - Sem resposta contida na dica, sem dica contida na resposta e sem duplicatas normalizadas. Os testes verificam essas condições em todo o catálogo.
 - Bíblia: personagens, acontecimentos, lugares, objetos e livros da tradição católica, incluindo deuterocanônicos. Livros e personagens homônimos são distinguidos quando necessário.
 - Santos: priorizados santos posteriores ao período bíblico. Referências oficiais específicas aparecem em cada registro; canonizações recentes foram conferidas em fontes oficiais.

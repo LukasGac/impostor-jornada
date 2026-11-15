@@ -1,4 +1,13 @@
 export const LEVELS = ['easy', 'medium', 'hard'];
+export const OUTCOMES = ['crew', 'impostor'];
+export const impostorLimit = playerCount => (playerCount >= 7 ? 2 : 1);
+
+function pickDistinct(count, total, pick) {
+  const pool = Array.from({ length: total }, (_, i) => i);
+  const chosen = [];
+  for (let n = 0; n < count; n++) chosen.push(pool.splice(pick(pool.length), 1)[0]);
+  return chosen.sort((a, b) => a - b);
+}
 export const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, ' ');
 
 export function randomIndex(length) {
@@ -26,8 +35,10 @@ export function eligibleEntries(entries, categories, levels) {
   });
 }
 
-export function createRound({ entries, categories, levels, names, hints, usedWords = [], number = 1 }, pick = randomIndex) {
+export function createRound({ entries, categories, levels, names, hints, usedWords = [], number = 1, impostorCount = 1, categoryNames = {} }, pick = randomIndex) {
   const players = playerNames(names);
+  if (![1, 2].includes(impostorCount)) throw new Error('Escolha 1 ou 2 impostores.');
+  if (impostorCount > impostorLimit(players.length)) throw new Error('Dois impostores exigem pelo menos 7 jogadores.');
   const eligible = eligibleEntries(entries, categories, levels);
   if (!eligible.length) throw new Error('Nenhuma palavra nesses filtros. Escolha outra categoria ou dificuldade.');
   let history = new Set(usedWords);
@@ -39,11 +50,12 @@ export function createRound({ entries, categories, levels, names, hints, usedWor
   }
   const entry = available[pick(available.length)];
   history.add(normalize(entry.word));
+  const category = Object.hasOwn(categoryNames, entry.categoryId) ? String(categoryNames[entry.categoryId]).slice(0, 60) : '';
   return {
     round: {
-      players, word: entry.word, hint: entry.hint, entryId: entry.id,
-      impostor: pick(players.length), starter: pick(players.length), hints: Boolean(hints),
-      cursor: 0, phase: 'pass', number, restarted,
+      players, word: entry.word, hint: entry.hint, entryId: entry.id, category,
+      impostors: pickDistinct(impostorCount, players.length, pick), starter: pick(players.length), hints: Boolean(hints),
+      cursor: 0, phase: 'pass', number, restarted, outcome: null,
     },
     usedWords: [...history],
   };
@@ -51,9 +63,10 @@ export function createRound({ entries, categories, levels, names, hints, usedWor
 
 export function roleFor(round, index) {
   if (index < 0 || index >= round.players.length) throw new Error('Jogador inválido.');
-  return index === round.impostor
-    ? { impostor: true, text: round.hints ? round.hint : null }
-    : { impostor: false, text: round.word };
+  const category = round.category || null;
+  return round.impostors.includes(index)
+    ? { category, impostor: true, text: round.hints ? round.hint : null, impostorCount: round.impostors.length }
+    : { category, impostor: false, text: round.word };
 }
 
 export function advanceRound(round) {
@@ -62,17 +75,57 @@ export function advanceRound(round) {
   return { ...round, cursor, phase: cursor === round.players.length ? 'discussion' : 'pass' };
 }
 
+const validImpostors = (list, playerCount) => Array.isArray(list) && list.length >= 1 && list.length <= impostorLimit(playerCount)
+  && new Set(list).size === list.length && list.every(i => Number.isInteger(i) && i >= 0 && i < playerCount);
+
 export function validRound(round) {
   if (!round || typeof round !== 'object') return false;
   try { playerNames(round.players); } catch { return false; }
   return typeof round.word === 'string' && round.word.length > 0 && round.word.length <= 80
     && typeof round.hint === 'string' && round.hint.length <= 120 && typeof round.hints === 'boolean'
-    && Number.isInteger(round.impostor) && round.impostor >= 0 && round.impostor < round.players.length
+    && typeof round.category === 'string' && round.category.length <= 60
+    && validImpostors(round.impostors, round.players.length)
     && Number.isInteger(round.starter) && round.starter >= 0 && round.starter < round.players.length
     && Number.isInteger(round.cursor) && round.cursor >= 0 && round.cursor <= round.players.length
     && ['pass', 'discussion', 'result'].includes(round.phase)
     && (round.phase === 'pass' ? round.cursor < round.players.length : round.cursor === round.players.length)
+    && (round.outcome === null || (round.phase === 'result' && OUTCOMES.includes(round.outcome)))
     && Number.isSafeInteger(round.number) && round.number > 0;
+}
+
+/** Converte rodadas salvas pela versão anterior (um único `impostor`) para o formato atual. */
+export function migrateRound(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw.impostors) || !Number.isInteger(raw.impostor)) return raw;
+  const { impostor, ...rest } = raw;
+  return { ...rest, impostors: [impostor], category: typeof raw.category === 'string' ? raw.category : '', outcome: null };
+}
+
+// O placar usa o nome do jogador como chave: hasOwn e Object.create(null)
+// evitam que nomes como "constructor" ou "__proto__" leiam ou gravem herança.
+const own = (obj, key) => (Object.hasOwn(obj, key) ? obj[key] : 0);
+
+export function scoreRound(scores, round, outcome) {
+  if (!round || round.phase !== 'result') throw new Error('Revele o impostor antes de pontuar.');
+  if (round.outcome) throw new Error('Esta rodada já foi pontuada.');
+  if (!OUTCOMES.includes(outcome)) throw new Error('Resultado inválido.');
+  const next = Object.assign(Object.create(null), scores);
+  round.players.forEach((name, i) => {
+    const impostor = round.impostors.includes(i);
+    next[name] = own(next, name) + (outcome === 'crew' ? (impostor ? 0 : 1) : (impostor ? 2 : 0));
+  });
+  return { scores: next, round: { ...round, outcome } };
+}
+
+export function ranking(scores, names) {
+  return names.map(name => ({ name, points: own(scores, name) }))
+    .sort((a, b) => b.points - a.points || a.name.localeCompare(b.name, 'pt-BR'));
+}
+
+export function cleanScores(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  return Object.fromEntries(Object.entries(raw)
+    .filter(([name, points]) => name.length <= 24 && Number.isSafeInteger(points) && points >= 0)
+    .slice(0, 200));
 }
 
 const cleanText = (value, min, max, label) => {

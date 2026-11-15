@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { createRound, roleFor, advanceRound, eligibleEntries, normalize, validRound, parseBackup, makeBackup, playerNames, randomIndex } from '../dist/game.js';
+import { createRound, roleFor, advanceRound, eligibleEntries, normalize, validRound, parseBackup, makeBackup, playerNames, randomIndex, migrateRound, impostorLimit, scoreRound, ranking, cleanScores } from '../dist/game.js';
 const entries = (await Promise.all(['bible','catholic','general'].map(name => readFile(new URL(`../dist/${name}.json`, import.meta.url), 'utf8').then(JSON.parse)))).flat();
 const base = { entries, categories:['bible'], levels:['easy','medium'], names:['Ana','Bia','Caio'], hints:true };
 
@@ -27,6 +27,7 @@ test('exactly one impostor, all civilians receive same secret, with 3 or 15 play
     const picks = [0,impostor,count-1];
     const {round} = createRound({...base,names:Array.from({length:count},(_,i)=>`Pessoa ${i+1}`)}, () => picks.shift());
     assert.ok(validRound(round));
+    assert.deepEqual(round.impostors,[impostor]);
     const roles = round.players.map((_,i)=>roleFor(round,i));
     assert.equal(roles.filter(r=>r.impostor).length,1);
     assert.equal(roles[impostor].text,round.hint);
@@ -36,7 +37,7 @@ test('exactly one impostor, all civilians receive same secret, with 3 or 15 play
 });
 test('without hints the impostor never receives the secret or a clue', () => {
   const {round}=createRound({...base,hints:false},()=>0);
-  assert.deepEqual(roleFor(round,round.impostor),{impostor:true,text:null});
+  assert.deepEqual(roleFor(round,round.impostors[0]),{category:null,impostor:true,text:null,impostorCount:1});
 });
 test('each player must see a card before discussion; restored rounds contain no reveal flag', () => {
   let {round}=createRound(base,()=>0);
@@ -48,7 +49,7 @@ test('each player must see a card before discussion; restored rounds contain no 
   assert.ok(validRound(restored));
   assert.equal(restored.revealed,undefined);
   assert.equal(validRound({...round,phase:'pass'}),false);
-  assert.equal(validRound({...round,impostor:15}),false);
+  assert.equal(validRound({...round,impostors:[15]}),false);
   assert.equal(validRound({...round,cursor:1}),false);
 });
 test('history prevents repeats, survives filter changes and resets only an exhausted pool', () => {
@@ -101,4 +102,64 @@ test('offline manifest covers every required local file', async () => {
   const manifest=JSON.parse(await readFile(new URL('../dist/manifest.webmanifest',import.meta.url),'utf8'));
   assert.equal(manifest.display,'standalone');
   for(const icon of manifest.icons) assert.ok((await readFile(new URL(`../dist/${icon.src}`,import.meta.url))).length);
+});
+test('two impostors are distinct, share the hint, and require at least 7 players', () => {
+  const names = Array.from({length:7},(_,i)=>`P${i+1}`);
+  const picks = [0,6,0,3];
+  const {round} = createRound({...base,names,impostorCount:2},()=>picks.shift());
+  assert.deepEqual(round.impostors,[0,6]);
+  assert.equal(round.starter,3);
+  assert.ok(validRound(round));
+  const roles = round.players.map((_,i)=>roleFor(round,i));
+  assert.equal(roles.filter(r=>r.impostor).length,2);
+  assert.ok(roles.filter(r=>r.impostor).every(r=>r.text===round.hint && r.impostorCount===2));
+  assert.equal(impostorLimit(6),1);
+  assert.equal(impostorLimit(7),2);
+  assert.throws(()=>createRound({...base,impostorCount:2}),/7 jogadores/);
+  assert.throws(()=>createRound({...base,impostorCount:3}),/1 ou 2/);
+  assert.equal(validRound({...round,impostors:[2,2]}),false);
+  assert.equal(validRound({...round,players:round.players.slice(0,6),impostors:[0,1]}),false);
+});
+test('every card carries the category name stored when the round is created', () => {
+  const {round} = createRound({...base,categoryNames:{bible:'Bíblia'}},()=>0);
+  assert.equal(round.category,'Bíblia');
+  for (let i=0;i<3;i++) assert.equal(roleFor(round,i).category,'Bíblia');
+  const {round:unnamed} = createRound(base,()=>0);
+  assert.equal(roleFor(unnamed,0).category,null);
+  assert.equal(validRound({...round,category:'x'.repeat(61)}),false);
+});
+test('rounds saved by the previous version are migrated instead of discarded', () => {
+  const {round} = createRound(base,()=>0);
+  const {impostors,category,outcome,...rest} = round;
+  const legacy = {...rest,impostor:impostors[0]};
+  assert.equal(validRound(legacy),false);
+  const migrated = migrateRound(legacy);
+  assert.ok(validRound(migrated));
+  assert.deepEqual(migrated.impostors,[impostors[0]]);
+  assert.equal(migrated.impostor,undefined);
+  assert.equal(migrated.outcome,null);
+  assert.equal(migrateRound(round),round);
+  assert.equal(migrateRound(null),null);
+});
+test('scoring: crew win gives 1 to each civilian, impostor escape gives 2 to each impostor, once per round', () => {
+  let {round} = createRound(base,()=>0);
+  round = {...round,cursor:3,phase:'result'};
+  const crew = scoreRound({},round,'crew');
+  assert.equal(crew.scores.Ana,0);
+  assert.equal(crew.scores.Bia,1);
+  assert.equal(crew.scores.Caio,1);
+  assert.equal(crew.round.outcome,'crew');
+  assert.ok(validRound(crew.round));
+  assert.throws(()=>scoreRound(crew.scores,crew.round,'impostor'),/já foi pontuada/);
+  const escaped = scoreRound({Bia:5},round,'impostor');
+  assert.equal(escaped.scores.Ana,2);
+  assert.equal(escaped.scores.Bia,5);
+  assert.throws(()=>scoreRound({},{...round,phase:'discussion'},'crew'),/Revele/);
+  assert.throws(()=>scoreRound({},round,'empate'),/inválido/);
+});
+test('ranking sorts by points then name, ignores inherited keys; corrupted scores are dropped', () => {
+  assert.deepEqual(ranking({Bia:2,Ana:2,Caio:5},['Ana','Bia','Caio','constructor']).map(r=>`${r.name}:${r.points}`),['Caio:5','Ana:2','Bia:2','constructor:0']);
+  assert.deepEqual(cleanScores({Ana:3,Bia:-1,Caio:1.5,Dani:'9'}),{Ana:3});
+  assert.deepEqual(cleanScores([1,2]),{});
+  assert.deepEqual(cleanScores(null),{});
 });

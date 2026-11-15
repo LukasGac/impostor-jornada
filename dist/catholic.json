@@ -1,0 +1,1602 @@
+[
+  {
+    "id": "saints-001",
+    "categoryId": "saints",
+    "word": "São Francisco de Assis",
+    "hint": "Simplicidade",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20100127.html"
+  },
+  {
+    "id": "saints-002",
+    "categoryId": "saints",
+    "word": "Santo Antônio de Pádua",
+    "hint": "Encontro",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-003",
+    "categoryId": "saints",
+    "word": "Santa Rita de Cássia",
+    "hint": "Persistência",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/speeches/2000/apr-jun/documents/hf_jp-ii_spe_20000520_santa-rita.html"
+  },
+  {
+    "id": "saints-004",
+    "categoryId": "saints",
+    "word": "Santa Teresinha do Menino Jesus",
+    "hint": "Pequenez",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/1997/documents/hf_jp-ii_apl_19101997_divini-amoris.html"
+  },
+  {
+    "id": "saints-005",
+    "categoryId": "saints",
+    "word": "São João Bosco",
+    "hint": "Juventude",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-006",
+    "categoryId": "saints",
+    "word": "Santa Clara de Assis",
+    "hint": "Despojamento",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-007",
+    "categoryId": "saints",
+    "word": "São Bento",
+    "hint": "Disciplina",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-008",
+    "categoryId": "saints",
+    "word": "São José de Anchieta",
+    "hint": "Travessia",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/francesco/pt/homilies/2014/documents/papa-francesco_20140424_omelia-san-jose-de-anchieta.html"
+  },
+  {
+    "id": "saints-009",
+    "categoryId": "saints",
+    "word": "Santa Dulce dos Pobres",
+    "hint": "Cuidado",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/salastampa/it/bollettino/pubblico/2019/07/01/0567.pdf"
+  },
+  {
+    "id": "saints-010",
+    "categoryId": "saints",
+    "word": "São João Paulo II",
+    "hint": "Esperança",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/francesco/pt/calendar/2014/documents/calendario_papa-francesco_anno2014.html"
+  },
+  {
+    "id": "saints-011",
+    "categoryId": "saints",
+    "word": "Santa Teresa de Calcutá",
+    "hint": "Proximidade",
+    "difficulty": "easy",
+    "reference": "https://www.vaticannews.va/pt/vaticano/news/2025-02/madre-teresa-calcuta-decreto-inscricao-calendario-romano-geral.html"
+  },
+  {
+    "id": "saints-012",
+    "categoryId": "saints",
+    "word": "São Sebastião",
+    "hint": "Coragem",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-013",
+    "categoryId": "saints",
+    "word": "Santa Luzia",
+    "hint": "Claridade",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-014",
+    "categoryId": "saints",
+    "word": "Santa Cecília",
+    "hint": "Harmonia",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-015",
+    "categoryId": "saints",
+    "word": "São Jorge",
+    "hint": "Firmeza",
+    "difficulty": "easy",
+    "reference": "https://www.vaticannews.va/pt/santo-do-dia/04/23/s--jorge-martir.html"
+  },
+  {
+    "id": "saints-016",
+    "categoryId": "saints",
+    "word": "São Vicente de Paulo",
+    "hint": "Generosidade",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-017",
+    "categoryId": "saints",
+    "word": "Santa Mônica",
+    "hint": "Paciência",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-018",
+    "categoryId": "saints",
+    "word": "Santo Agostinho",
+    "hint": "Busca",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-019",
+    "categoryId": "saints",
+    "word": "São Pio de Pietrelcina",
+    "hint": "Escuta",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/news_services/liturgy/saints/ELENCO_SANTI_GPII.htm"
+  },
+  {
+    "id": "saints-020",
+    "categoryId": "saints",
+    "word": "São Carlo Acutis",
+    "hint": "Conexão",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/news_services/liturgy/libretti/2025/20250907-libretto-canonizzazione.pdf"
+  },
+  {
+    "id": "saints-021",
+    "categoryId": "saints",
+    "word": "Santa Faustina Kowalska",
+    "hint": "Confiança",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/news_services/liturgy/saints/ELENCO_SANTI_GPII.htm"
+  },
+  {
+    "id": "saints-022",
+    "categoryId": "saints",
+    "word": "São Tomás de Aquino",
+    "hint": "Razão",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-023",
+    "categoryId": "saints",
+    "word": "Santa Teresa de Ávila",
+    "hint": "Interioridade",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-024",
+    "categoryId": "saints",
+    "word": "Santa Catarina de Sena",
+    "hint": "Diálogo",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-025",
+    "categoryId": "saints",
+    "word": "Santo Inácio de Loyola",
+    "hint": "Escolha",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-026",
+    "categoryId": "saints",
+    "word": "São Francisco Xavier",
+    "hint": "Distância",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-027",
+    "categoryId": "saints",
+    "word": "São Domingos de Gusmão",
+    "hint": "Anúncio",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-028",
+    "categoryId": "saints",
+    "word": "Santa Bernadette Soubirous",
+    "hint": "Humildade",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/benedict-xvi/en/homilies/2012/documents/hf_ben-xvi_hom_20120416_85-bxvi.html"
+  },
+  {
+    "id": "saints-029",
+    "categoryId": "saints",
+    "word": "São Maximiliano Kolbe",
+    "hint": "Entrega",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/news_services/liturgy/saints/ELENCO_SANTI_GPII.htm"
+  },
+  {
+    "id": "saints-030",
+    "categoryId": "saints",
+    "word": "São Luís Gonzaga",
+    "hint": "Pureza",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-031",
+    "categoryId": "saints",
+    "word": "Santa Gianna Beretta Molla",
+    "hint": "Vida",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20040516_beretta-molla_en.html"
+  },
+  {
+    "id": "saints-032",
+    "categoryId": "saints",
+    "word": "Santa Teresa Benedita da Cruz",
+    "hint": "Profundidade",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/news_services/liturgy/saints/ELENCO_SANTI_GPII.htm"
+  },
+  {
+    "id": "saints-033",
+    "categoryId": "saints",
+    "word": "São José Moscati",
+    "hint": "Dedicação",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/news_services/liturgy/saints/ELENCO_SANTI_GPII.htm"
+  },
+  {
+    "id": "saints-034",
+    "categoryId": "saints",
+    "word": "São Pier Giorgio Frassati",
+    "hint": "Altura",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/news_services/liturgy/libretti/2025/20250907-libretto-canonizzazione.pdf"
+  },
+  {
+    "id": "saints-035",
+    "categoryId": "saints",
+    "word": "São João Maria Vianney",
+    "hint": "Reconciliação",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-036",
+    "categoryId": "saints",
+    "word": "São Frei Galvão",
+    "hint": "Acolhida",
+    "difficulty": "medium",
+    "reference": "https://press.vatican.va/news_services/liturgy/saints/ns_lit_doc_20070511_frei-galvao_po.html"
+  },
+  {
+    "id": "saints-037",
+    "categoryId": "saints",
+    "word": "Santa Paulina",
+    "hint": "Serviço",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/pontifical_councils/migrants/pom2002_88_90/rc_pc_migrants_pom88-89_santa.htm"
+  },
+  {
+    "id": "saints-038",
+    "categoryId": "saints",
+    "word": "São Camilo de Lellis",
+    "hint": "Consolo",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/john-paul-ii/es/speeches/1980/december/documents/hf_jp-ii_spe_19801221_ospedale-sangiacomo.html"
+  },
+  {
+    "id": "saints-039",
+    "categoryId": "saints",
+    "word": "Santa Bakhita",
+    "hint": "Liberdade",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/news_services/liturgy/saints/ELENCO_SANTI_GPII.htm"
+  },
+  {
+    "id": "saints-040",
+    "categoryId": "saints",
+    "word": "São Martinho de Porres",
+    "hint": "Igualdade",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/leo-xiv/pt/speeches/2026/november/documents/20261112-peru-vescovi.html"
+  },
+  {
+    "id": "saints-041",
+    "categoryId": "saints",
+    "word": "Santo Irineu de Lyon",
+    "hint": "Unidade",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/content/francesco/pt/apost_letters/documents/20220121-santireneo-dottoredellachiesa.pdf"
+  },
+  {
+    "id": "saints-042",
+    "categoryId": "saints",
+    "word": "Santo Ambrósio",
+    "hint": "Autoridade",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-043",
+    "categoryId": "saints",
+    "word": "São Gregório Magno",
+    "hint": "Liderança",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-044",
+    "categoryId": "saints",
+    "word": "São Boaventura",
+    "hint": "Sabedoria",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-045",
+    "categoryId": "saints",
+    "word": "São Bernardo de Claraval",
+    "hint": "Contemplação",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-046",
+    "categoryId": "saints",
+    "word": "São Francisco de Sales",
+    "hint": "Mansidão",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-047",
+    "categoryId": "saints",
+    "word": "Santo Afonso Maria de Ligório",
+    "hint": "Consciência",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-048",
+    "categoryId": "saints",
+    "word": "Santa Hildegarda de Bingen",
+    "hint": "Criação",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/content/benedict-xvi/pt/apost_letters/documents/hf_ben-xvi_apl_20121007_ildegarda-bingen.pdf"
+  },
+  {
+    "id": "saints-049",
+    "categoryId": "saints",
+    "word": "São Carlos Borromeu",
+    "hint": "Renovação",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/content/dam/wss/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20200222_decreto-cum-sanctissima_po.html"
+  },
+  {
+    "id": "saints-050",
+    "categoryId": "saints",
+    "word": "Santa Brígida da Suécia",
+    "hint": "Peregrinação",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/content/benedict-xvi/pt/audiences/2010/documents/hf_ben-xvi_aud_20101027.html"
+  },
+  {
+    "id": "mass-001",
+    "categoryId": "mass",
+    "word": "Missa",
+    "hint": "Reunião",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-002",
+    "categoryId": "mass",
+    "word": "Batismo",
+    "hint": "Começo",
+    "difficulty": "easy",
+    "reference": "CIC §§ 1213-1284"
+  },
+  {
+    "id": "mass-003",
+    "categoryId": "mass",
+    "word": "Crisma",
+    "hint": "Fortaleza",
+    "difficulty": "easy",
+    "reference": "CIC §§ 1285-1321"
+  },
+  {
+    "id": "mass-004",
+    "categoryId": "mass",
+    "word": "Eucaristia",
+    "hint": "Partilha",
+    "difficulty": "easy",
+    "reference": "CIC §§ 1322-1419"
+  },
+  {
+    "id": "mass-005",
+    "categoryId": "mass",
+    "word": "Confissão",
+    "hint": "Recomeço",
+    "difficulty": "easy",
+    "reference": "CIC §§ 1422-1498"
+  },
+  {
+    "id": "mass-006",
+    "categoryId": "mass",
+    "word": "Matrimônio",
+    "hint": "Aliança",
+    "difficulty": "easy",
+    "reference": "CIC §§ 1601-1666"
+  },
+  {
+    "id": "mass-007",
+    "categoryId": "mass",
+    "word": "Unção dos Enfermos",
+    "hint": "Consolo",
+    "difficulty": "easy",
+    "reference": "CIC §§ 1499-1532"
+  },
+  {
+    "id": "mass-008",
+    "categoryId": "mass",
+    "word": "Ordenação",
+    "hint": "Entrega",
+    "difficulty": "easy",
+    "reference": "CIC §§ 1536-1600"
+  },
+  {
+    "id": "mass-009",
+    "categoryId": "mass",
+    "word": "Hóstia",
+    "hint": "Alimento",
+    "difficulty": "easy",
+    "reference": "CIC §§ 1322-1419"
+  },
+  {
+    "id": "mass-010",
+    "categoryId": "mass",
+    "word": "Sacrário",
+    "hint": "Presença",
+    "difficulty": "easy",
+    "reference": "CIC §§ 1322-1419"
+  },
+  {
+    "id": "mass-011",
+    "categoryId": "mass",
+    "word": "Cálice",
+    "hint": "Oferta",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-012",
+    "categoryId": "mass",
+    "word": "Altar",
+    "hint": "Mesa",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-013",
+    "categoryId": "mass",
+    "word": "Água benta",
+    "hint": "Memória",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-014",
+    "categoryId": "mass",
+    "word": "Sinal da cruz",
+    "hint": "Pertença",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-015",
+    "categoryId": "mass",
+    "word": "Amém",
+    "hint": "Concordância",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-016",
+    "categoryId": "mass",
+    "word": "Homilia",
+    "hint": "Reflexão",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-017",
+    "categoryId": "mass",
+    "word": "Procissão",
+    "hint": "Caminho",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-018",
+    "categoryId": "mass",
+    "word": "Comunhão",
+    "hint": "União",
+    "difficulty": "easy",
+    "reference": "CIC §§ 1322-1419"
+  },
+  {
+    "id": "mass-019",
+    "categoryId": "mass",
+    "word": "Jejum",
+    "hint": "Espera",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-020",
+    "categoryId": "mass",
+    "word": "Bênção",
+    "hint": "Envio",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-021",
+    "categoryId": "mass",
+    "word": "Adoração eucarística",
+    "hint": "Silêncio",
+    "difficulty": "medium",
+    "reference": "CIC §§ 1322-1419"
+  },
+  {
+    "id": "mass-022",
+    "categoryId": "mass",
+    "word": "Oração dos fiéis",
+    "hint": "Necessidades",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-023",
+    "categoryId": "mass",
+    "word": "Liturgia da Palavra",
+    "hint": "Escuta",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-024",
+    "categoryId": "mass",
+    "word": "Ofertório",
+    "hint": "Generosidade",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-025",
+    "categoryId": "mass",
+    "word": "Ato penitencial",
+    "hint": "Humildade",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-026",
+    "categoryId": "mass",
+    "word": "Credo",
+    "hint": "Convicção",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-027",
+    "categoryId": "mass",
+    "word": "Santo",
+    "hint": "Aclamação",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-028",
+    "categoryId": "mass",
+    "word": "Glória",
+    "hint": "Louvor",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-029",
+    "categoryId": "mass",
+    "word": "Aleluia",
+    "hint": "Alegria",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-030",
+    "categoryId": "mass",
+    "word": "Abraço da paz",
+    "hint": "Fraternidade",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-031",
+    "categoryId": "mass",
+    "word": "Lecionário",
+    "hint": "Sequência",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-032",
+    "categoryId": "mass",
+    "word": "Missal",
+    "hint": "Roteiro",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-033",
+    "categoryId": "mass",
+    "word": "Ambão",
+    "hint": "Voz",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-034",
+    "categoryId": "mass",
+    "word": "Casula",
+    "hint": "Revestimento",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-035",
+    "categoryId": "mass",
+    "word": "Estola",
+    "hint": "Missão",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-036",
+    "categoryId": "mass",
+    "word": "Turíbulo",
+    "hint": "Elevação",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-037",
+    "categoryId": "mass",
+    "word": "Ostensório",
+    "hint": "Olhar",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-038",
+    "categoryId": "mass",
+    "word": "Patena",
+    "hint": "Apoio",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-039",
+    "categoryId": "mass",
+    "word": "Círio pascal",
+    "hint": "Claridade",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-040",
+    "categoryId": "mass",
+    "word": "Genuflexão",
+    "hint": "Respeito",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-041",
+    "categoryId": "mass",
+    "word": "Epiclese",
+    "hint": "Invocação",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-042",
+    "categoryId": "mass",
+    "word": "Anáfora",
+    "hint": "Gratidão",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-043",
+    "categoryId": "mass",
+    "word": "Doxologia",
+    "hint": "Exaltação",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-044",
+    "categoryId": "mass",
+    "word": "Corporal",
+    "hint": "Cuidado",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-045",
+    "categoryId": "mass",
+    "word": "Purificatório",
+    "hint": "Zelo",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-046",
+    "categoryId": "mass",
+    "word": "Galhetas",
+    "hint": "Preparação",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-047",
+    "categoryId": "mass",
+    "word": "Alva",
+    "hint": "Vestimenta",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-048",
+    "categoryId": "mass",
+    "word": "Cíngulo",
+    "hint": "Ajuste",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-049",
+    "categoryId": "mass",
+    "word": "Dalmática",
+    "hint": "Serviço",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_en.html"
+  },
+  {
+    "id": "mass-050",
+    "categoryId": "mass",
+    "word": "Viático",
+    "hint": "Travessia",
+    "difficulty": "hard",
+    "reference": "CIC §§ 1524-1525"
+  },
+  {
+    "id": "mary-001",
+    "categoryId": "mary",
+    "word": "Nossa Senhora Aparecida",
+    "hint": "Encontro",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-002",
+    "categoryId": "mary",
+    "word": "Nossa Senhora de Fátima",
+    "hint": "Convite",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-003",
+    "categoryId": "mary",
+    "word": "Nossa Senhora de Lourdes",
+    "hint": "Confiança",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-004",
+    "categoryId": "mary",
+    "word": "Nossa Senhora de Guadalupe",
+    "hint": "Ternura",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-005",
+    "categoryId": "mary",
+    "word": "Nossa Senhora do Carmo",
+    "hint": "Compromisso",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-006",
+    "categoryId": "mary",
+    "word": "Nossa Senhora das Dores",
+    "hint": "Fidelidade",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-007",
+    "categoryId": "mary",
+    "word": "Nossa Senhora do Rosário",
+    "hint": "Memória",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-008",
+    "categoryId": "mary",
+    "word": "Nossa Senhora de Nazaré",
+    "hint": "Caminhada",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-009",
+    "categoryId": "mary",
+    "word": "Nossa Senhora da Penha",
+    "hint": "Altura",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-010",
+    "categoryId": "mary",
+    "word": "Nossa Senhora do Perpétuo Socorro",
+    "hint": "Proximidade",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-011",
+    "categoryId": "mary",
+    "word": "Nossa Senhora Auxiliadora",
+    "hint": "Amparo",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-012",
+    "categoryId": "mary",
+    "word": "Nossa Senhora das Graças",
+    "hint": "Esperança",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-013",
+    "categoryId": "mary",
+    "word": "Nossa Senhora Desatadora dos Nós",
+    "hint": "Solução",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-014",
+    "categoryId": "mary",
+    "word": "Nossa Senhora da Paz",
+    "hint": "Harmonia",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-015",
+    "categoryId": "mary",
+    "word": "Nossa Senhora da Saúde",
+    "hint": "Cuidado",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-016",
+    "categoryId": "mary",
+    "word": "Ave-Maria",
+    "hint": "Saudação",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-017",
+    "categoryId": "mary",
+    "word": "Salve-Rainha",
+    "hint": "Acolhida",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-018",
+    "categoryId": "mary",
+    "word": "Terço",
+    "hint": "Ritmo",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-019",
+    "categoryId": "mary",
+    "word": "Rosário",
+    "hint": "Contemplação",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-020",
+    "categoryId": "mary",
+    "word": "Escapulário",
+    "hint": "Pertença",
+    "difficulty": "easy",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-021",
+    "categoryId": "mary",
+    "word": "Medalha Milagrosa",
+    "hint": "Lembrança",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-022",
+    "categoryId": "mary",
+    "word": "Consagração a Maria",
+    "hint": "Entrega",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-023",
+    "categoryId": "mary",
+    "word": "Imaculado Coração de Maria",
+    "hint": "Interioridade",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-024",
+    "categoryId": "mary",
+    "word": "Maternidade divina",
+    "hint": "Vínculo",
+    "difficulty": "medium",
+    "reference": "CIC § 495"
+  },
+  {
+    "id": "mary-025",
+    "categoryId": "mary",
+    "word": "Imaculada Conceição",
+    "hint": "Preparação",
+    "difficulty": "medium",
+    "reference": "CIC §§ 490-493"
+  },
+  {
+    "id": "mary-026",
+    "categoryId": "mary",
+    "word": "Assunção de Maria",
+    "hint": "Plenitude",
+    "difficulty": "medium",
+    "reference": "CIC § 966"
+  },
+  {
+    "id": "mary-027",
+    "categoryId": "mary",
+    "word": "Coroação de Nossa Senhora",
+    "hint": "Honra",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-028",
+    "categoryId": "mary",
+    "word": "Mês de Maria",
+    "hint": "Dedicação",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-029",
+    "categoryId": "mary",
+    "word": "Ladainha de Nossa Senhora",
+    "hint": "Invocações",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-030",
+    "categoryId": "mary",
+    "word": "Mãe da Igreja",
+    "hint": "Família",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/special/rosary/documents/litanie-lauretane_po.html"
+  },
+  {
+    "id": "mary-031",
+    "categoryId": "mary",
+    "word": "Magnificat",
+    "hint": "Gratidão",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-032",
+    "categoryId": "mary",
+    "word": "Angelus",
+    "hint": "Pausa",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-033",
+    "categoryId": "mary",
+    "word": "Regina Caeli",
+    "hint": "Alegria",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-034",
+    "categoryId": "mary",
+    "word": "Ofício da Imaculada",
+    "hint": "Madrugada",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-035",
+    "categoryId": "mary",
+    "word": "Rosa Mística",
+    "hint": "Beleza",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/special/rosary/documents/litanie-lauretane_po.html"
+  },
+  {
+    "id": "mary-036",
+    "categoryId": "mary",
+    "word": "Mãe do Bom Conselho",
+    "hint": "Discernimento",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/special/rosary/documents/litanie-lauretane_po.html"
+  },
+  {
+    "id": "mary-037",
+    "categoryId": "mary",
+    "word": "Nossa Senhora de Loreto",
+    "hint": "Lar",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-038",
+    "categoryId": "mary",
+    "word": "Nossa Senhora da Consolação",
+    "hint": "Alívio",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-039",
+    "categoryId": "mary",
+    "word": "Nossa Senhora da Boa Viagem",
+    "hint": "Proteção",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-040",
+    "categoryId": "mary",
+    "word": "Nossa Senhora da Esperança",
+    "hint": "Amanhã",
+    "difficulty": "medium",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-041",
+    "categoryId": "mary",
+    "word": "Mistérios Gozosos",
+    "hint": "Origem",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-042",
+    "categoryId": "mary",
+    "word": "Mistérios Luminosos",
+    "hint": "Revelação",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-043",
+    "categoryId": "mary",
+    "word": "Mistérios Dolorosos",
+    "hint": "Firmeza",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-044",
+    "categoryId": "mary",
+    "word": "Mistérios Gloriosos",
+    "hint": "Vitória",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-045",
+    "categoryId": "mary",
+    "word": "Sub tuum praesidium",
+    "hint": "Refúgio",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-046",
+    "categoryId": "mary",
+    "word": "Stabat Mater",
+    "hint": "Companhia",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-047",
+    "categoryId": "mary",
+    "word": "Akathistos",
+    "hint": "Louvor",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html"
+  },
+  {
+    "id": "mary-048",
+    "categoryId": "mary",
+    "word": "Estrela da Manhã",
+    "hint": "Orientação",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/special/rosary/documents/litanie-lauretane_po.html"
+  },
+  {
+    "id": "mary-049",
+    "categoryId": "mary",
+    "word": "Sede da Sabedoria",
+    "hint": "Conhecimento",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/special/rosary/documents/litanie-lauretane_po.html"
+  },
+  {
+    "id": "mary-050",
+    "categoryId": "mary",
+    "word": "Porta do Céu",
+    "hint": "Passagem",
+    "difficulty": "hard",
+    "reference": "https://www.vatican.va/special/rosary/documents/litanie-lauretane_po.html"
+  },
+  {
+    "id": "community-001",
+    "categoryId": "community",
+    "word": "Paróquia",
+    "hint": "Vizinhança",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-002",
+    "categoryId": "community",
+    "word": "Padre",
+    "hint": "Cuidado",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-003",
+    "categoryId": "community",
+    "word": "Papa",
+    "hint": "Unidade",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-004",
+    "categoryId": "community",
+    "word": "Bispo",
+    "hint": "Pastoreio",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-005",
+    "categoryId": "community",
+    "word": "Diácono",
+    "hint": "Disponibilidade",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-006",
+    "categoryId": "community",
+    "word": "Catequese",
+    "hint": "Aprendizado",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-007",
+    "categoryId": "community",
+    "word": "Catequista",
+    "hint": "Paciência",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-008",
+    "categoryId": "community",
+    "word": "Grupo de jovens",
+    "hint": "Amizade",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-009",
+    "categoryId": "community",
+    "word": "Retiro",
+    "hint": "Pausa",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-010",
+    "categoryId": "community",
+    "word": "Grupo de oração",
+    "hint": "Encontro",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-011",
+    "categoryId": "community",
+    "word": "Coroinha",
+    "hint": "Atenção",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-012",
+    "categoryId": "community",
+    "word": "Ministério de música",
+    "hint": "Harmonia",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-013",
+    "categoryId": "community",
+    "word": "Dízimo",
+    "hint": "Compromisso",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-014",
+    "categoryId": "community",
+    "word": "Voluntariado",
+    "hint": "Generosidade",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-015",
+    "categoryId": "community",
+    "word": "Caridade",
+    "hint": "Proximidade",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-016",
+    "categoryId": "community",
+    "word": "Evangelização",
+    "hint": "Anúncio",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-017",
+    "categoryId": "community",
+    "word": "Missão",
+    "hint": "Saída",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-018",
+    "categoryId": "community",
+    "word": "Peregrinação",
+    "hint": "Caminho",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-019",
+    "categoryId": "community",
+    "word": "Acolhida",
+    "hint": "Porta aberta",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-020",
+    "categoryId": "community",
+    "word": "Comunidade",
+    "hint": "Pertença",
+    "difficulty": "easy",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-021",
+    "categoryId": "community",
+    "word": "Pastoral Familiar",
+    "hint": "Laços",
+    "difficulty": "medium",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-022",
+    "categoryId": "community",
+    "word": "Pastoral da Criança",
+    "hint": "Crescimento",
+    "difficulty": "medium",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-023",
+    "categoryId": "community",
+    "word": "Pastoral da Saúde",
+    "hint": "Visita",
+    "difficulty": "medium",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-024",
+    "categoryId": "community",
+    "word": "Pastoral da Comunicação",
+    "hint": "Conexão",
+    "difficulty": "medium",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-025",
+    "categoryId": "community",
+    "word": "Pastoral Carcerária",
+    "hint": "Esperança",
+    "difficulty": "medium",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-026",
+    "categoryId": "community",
+    "word": "Pastoral Vocacional",
+    "hint": "Escuta",
+    "difficulty": "medium",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-027",
+    "categoryId": "community",
+    "word": "Pastoral da Pessoa Idosa",
+    "hint": "Memória",
+    "difficulty": "medium",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-028",
+    "categoryId": "community",
+    "word": "Pastoral da Sobriedade",
+    "hint": "Recomeço",
+    "difficulty": "medium",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-029",
+    "categoryId": "community",
+    "word": "Conferência Vicentina",
+    "hint": "Solidariedade",
+    "difficulty": "medium",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-030",
+    "categoryId": "community",
+    "word": "Infância Missionária",
+    "hint": "Descoberta",
+    "difficulty": "medium",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-031",
+    "categoryId": "community",
+    "word": "Seminário",
+    "hint": "Preparação",
+    "difficulty": "medium",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-032",
+    "categoryId": "community",
+    "word": "Vida consagrada",
+    "hint": "Dedicação",
+    "difficulty": "medium",
+    "reference": "CIC §§ 914-933"
+  },
+  {
+    "id": "community-033",
+    "categoryId": "community",
+    "word": "Mosteiro",
+    "hint": "Silêncio",
+    "difficulty": "medium",
+    "reference": "CIC §§ 914-933"
+  },
+  {
+    "id": "community-034",
+    "categoryId": "community",
+    "word": "Noviciado",
+    "hint": "Discernimento",
+    "difficulty": "medium",
+    "reference": "CIC §§ 914-933"
+  },
+  {
+    "id": "community-035",
+    "categoryId": "community",
+    "word": "Direção espiritual",
+    "hint": "Orientação",
+    "difficulty": "medium",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-036",
+    "categoryId": "community",
+    "word": "Conselho pastoral",
+    "hint": "Participação",
+    "difficulty": "medium",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-037",
+    "categoryId": "community",
+    "word": "Assembleia paroquial",
+    "hint": "Decisão",
+    "difficulty": "medium",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-038",
+    "categoryId": "community",
+    "word": "Mutirão",
+    "hint": "Cooperação",
+    "difficulty": "medium",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-039",
+    "categoryId": "community",
+    "word": "Quermesse",
+    "hint": "Convivência",
+    "difficulty": "medium",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-040",
+    "categoryId": "community",
+    "word": "Campanha da Fraternidade",
+    "hint": "Reflexão",
+    "difficulty": "medium",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-041",
+    "categoryId": "community",
+    "word": "Diocese",
+    "hint": "Território",
+    "difficulty": "hard",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-042",
+    "categoryId": "community",
+    "word": "Arquidiocese",
+    "hint": "Abrangência",
+    "difficulty": "hard",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-043",
+    "categoryId": "community",
+    "word": "Sínodo",
+    "hint": "Caminhar juntos",
+    "difficulty": "hard",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-044",
+    "categoryId": "community",
+    "word": "Concílio",
+    "hint": "Discernir juntos",
+    "difficulty": "hard",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-045",
+    "categoryId": "community",
+    "word": "Cúria",
+    "hint": "Organização",
+    "difficulty": "hard",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-046",
+    "categoryId": "community",
+    "word": "Nunciatura",
+    "hint": "Ponte",
+    "difficulty": "hard",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-047",
+    "categoryId": "community",
+    "word": "Magistério",
+    "hint": "Ensinamento",
+    "difficulty": "hard",
+    "reference": "CIC §§ 85-87"
+  },
+  {
+    "id": "community-048",
+    "categoryId": "community",
+    "word": "Doutrina Social da Igreja",
+    "hint": "Dignidade",
+    "difficulty": "hard",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  },
+  {
+    "id": "community-049",
+    "categoryId": "community",
+    "word": "Ecumenismo",
+    "hint": "Aproximação",
+    "difficulty": "hard",
+    "reference": "CIC §§ 820-822"
+  },
+  {
+    "id": "community-050",
+    "categoryId": "community",
+    "word": "Comunidades Eclesiais de Base",
+    "hint": "Raízes",
+    "difficulty": "hard",
+    "reference": "https://www.cnbb.org.br/pastorais/"
+  }
+]

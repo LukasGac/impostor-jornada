@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151221">
+  <meta name="description" content="Um celular, uma palavra e alguém disfarçando. Jogue com sua turma, com Bíblia e categorias católicas livres. Funciona offline.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Impostor">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Impostor da Jornada</title>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="brand" data-action="home" aria-label="Impostor da Jornada — início">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="12" fill="#a98af9"/><path d="M10 18Q20 11 30 18L28 26Q20 31 12 26Z" fill="#211b33"/><path d="M14 21l4 1m4 0 4-1" stroke="#e9d390" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>impostor<span class="brand-sub">DA JORNADA</span></span>
+    </button>
+    <div class="header-actions"><span id="offline-status" class="status" role="status">Preparando offline…</span><button class="icon-button" data-action="help" aria-label="Como jogar">?</button></div>
+  </header>
+  <main id="app" class="app" aria-live="off"><p class="loading">Preparando a próxima suspeita…</p></main>
+  <footer class="footer"><span>Feito para reunir a turma.</span><button class="text-button" data-action="install">Instalar no iPhone ↗</button></footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="modal"><form method="dialog"><div id="modal-content"></div><div class="dialog-actions"><button value="cancel" class="secondary">Cancelar</button><button id="modal-confirm" value="confirm" class="primary">Confirmar</button></div></form></dialog>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+  <noscript>Ative o JavaScript no Safari para jogar. Nenhuma conta é necessária.</noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

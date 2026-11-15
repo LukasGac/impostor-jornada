@@ -1,7 +1,7 @@
-import { LEVELS, normalize, playerNames, eligibleEntries, createRound, roleFor, advanceRound, validRound, validateEntry, parseBackup, makeBackup } from './game.js';
+import { LEVELS, normalize, playerNames, eligibleEntries, createRound, roleFor, advanceRound, validRound, validateEntry, parseBackup, makeBackup, migrateRound, impostorLimit, scoreRound, ranking, cleanScores } from './game.js';
 
 const CATEGORIES = [
-  { id: 'bible', name: 'BÍBLIA', icon: '✦', description: 'Histórias, personagens e descobertas', faith: true },
+  { id: 'bible', name: 'BÍBLIA', cardName: 'Bíblia', icon: '✦', description: 'Histórias, personagens e descobertas', faith: true },
   { id: 'saints', name: 'Santos e Santas', icon: '☀', description: 'Vidas que inspiram', faith: true },
   { id: 'mass', name: 'Missa e Sacramentos', icon: '✧', description: 'Sinais da nossa fé', faith: true },
   { id: 'mary', name: 'Maria e Devoções', icon: '❀', description: 'Caminhos de oração', faith: true },
@@ -13,7 +13,7 @@ const CATEGORIES = [
 ];
 const LABEL = { easy: 'Fácil', medium: 'Média', hard: 'Difícil' };
 const KEY = 'impostor-jornada-v1';
-const defaults = () => ({ version: 1, names: ['', '', ''], categories: ['bible'], levels: ['easy', 'medium'], hints: true, usedWords: [], customCategories: [], round: null, totalRounds: 0 });
+const defaults = () => ({ version: 1, names: ['', '', ''], categories: ['bible'], levels: ['easy', 'medium'], hints: true, impostorCount: 1, scoring: false, scores: {}, usedWords: [], customCategories: [], round: null, totalRounds: 0 });
 let storageWarning = false;
 function loadState() {
   try {
@@ -35,7 +35,11 @@ function loadState() {
     clean.hints = typeof raw.hints === 'boolean' ? raw.hints : true;
     if (Array.isArray(raw.usedWords)) clean.usedWords = raw.usedWords.filter(v => typeof v === 'string' && v.length <= 80);
     clean.totalRounds = Number.isSafeInteger(raw.totalRounds) && raw.totalRounds >= 0 ? raw.totalRounds : 0;
-    clean.round = validRound(raw.round) ? raw.round : null;
+    clean.impostorCount = raw.impostorCount === 2 ? 2 : 1;
+    clean.scoring = raw.scoring === true;
+    clean.scores = cleanScores(raw.scores);
+    const round = migrateRound(raw.round);
+    clean.round = validRound(round) ? round : null;
     return clean;
   } catch { storageWarning = true; return defaults(); }
 }
@@ -58,6 +62,14 @@ const eligible = () => eligibleEntries(allEntries(), state.categories, state.lev
 const countFor = id => allEntries().filter(x => x.categoryId === id).length;
 const wordCount = count => `${count} palavra${count === 1 ? '' : 's'}`;
 const activeRound = () => state.round && state.round.phase !== 'result';
+const impostorsFor = () => Math.min(state.impostorCount, impostorLimit(state.names.length));
+const categoryNames = () => Object.fromEntries(allCategories().map(c => [c.id, c.cardName ?? c.name]));
+const resolvedNames = () => { try { return playerNames(state.names); } catch { return []; } };
+function scoreboard(names) {
+  const rows = ranking(state.scores, names);
+  const top = rows[0]?.points ?? 0;
+  return `<ol class="score-list" aria-label="Placar">${rows.map(row => `<li class="${top > 0 && row.points === top ? 'lead' : ''}${row.points === 0 ? ' zero' : ''}"><span>${rows.findIndex(other => other.points === row.points) + 1}º</span><strong>${e(row.name)}</strong><b>${row.points} pt${row.points === 1 ? '' : 's'}</b></li>`).join('')}</ol>`;
+}
 
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
@@ -113,17 +125,21 @@ function themesView() {
 function readyView() {
   const seen = new Set(state.usedWords);
   const available = eligible().filter(entry => !seen.has(normalize(entry.word))).length;
-  return `<section class="setup narrow">${stepHeader(3, 'Tudo pronto para o blefe.', 'Um impostor será sorteado. A identidade de cada um é segredo.')}<div class="panel ready-panel"><div class="ready-icon">✦</div><h2>Uma turma. Um segredo.</h2><div class="ready-summary"><span>Na roda<strong>${state.names.length} amigos</strong></span><span>No baralho<strong>${wordCount(eligible().length)}</strong></span></div><div class="selected-tags">${allCategories().filter(c => state.categories.includes(c.id)).map(c => `<span>${e(c.name)}</span>`).join('')}</div><label class="toggle-row" for="hints"><span><strong>Uma ajuda para o impostor</strong><small>Ele recebe uma dica indireta, sem ver a palavra.</small></span><input id="hints" type="checkbox" ${state.hints ? 'checked' : ''}><span class="switch" aria-hidden="true"></span></label><p class="deck-note">${available ? `${wordCount(available)} ainda não usada${available === 1 ? '' : 's'} nesses filtros.` : 'Vocês já viram todas essas palavras. Um novo ciclo vai começar.'}</p></div><p class="helper">Depois de começar, passe o celular sem mostrar sua carta.</p><button class="primary full" data-action="start">Começar a rodada <span>✦</span></button></section>`;
+  return `<section class="setup narrow">${stepHeader(3, 'Tudo pronto para o blefe.', 'Um impostor será sorteado. A identidade de cada um é segredo.')}<div class="panel ready-panel"><div class="ready-icon">✦</div><h2>Uma turma. Um segredo.</h2><div class="ready-summary"><span>Na roda<strong>${state.names.length} amigos</strong></span><span>No baralho<strong>${wordCount(eligible().length)}</strong></span></div><div class="selected-tags">${allCategories().filter(c => state.categories.includes(c.id)).map(c => `<span>${e(c.name)}</span>`).join('')}</div><label class="toggle-row" for="hints"><span><strong>Uma ajuda para o impostor</strong><small>Ele recebe uma dica indireta, sem ver a palavra.</small></span><input id="hints" type="checkbox" ${state.hints ? 'checked' : ''}><span class="switch" aria-hidden="true"></span></label><div class="option-row"><span><strong>Impostores na roda</strong><small>${state.names.length >= 7 ? 'Com dois, ninguém sabe quem é o parceiro.' : 'Dois impostores a partir de 7 jogadores.'}</small></span><div class="chips">${[1, 2].map(n => `<button data-action="impostors" data-id="${n}" class="chip ${impostorsFor() === n ? 'active' : ''}" aria-pressed="${impostorsFor() === n}" ${n > impostorLimit(state.names.length) ? 'disabled' : ''}>${n}</button>`).join('')}</div></div><label class="toggle-row" for="scoring"><span><strong>Placar da turma</strong><small>Turma acerta: +1 para cada um. Impostor escapa: +2 para ele.</small></span><input id="scoring" type="checkbox" ${state.scoring ? 'checked' : ''}><span class="switch" aria-hidden="true"></span></label>${state.scoring && Object.keys(state.scores).length ? `${scoreboard(resolvedNames())}<button class="text-button" data-action="reset-scores">Zerar placar</button>` : ''}<p class="deck-note">${available ? `${wordCount(available)} ainda não usada${available === 1 ? '' : 's'} nesses filtros.` : 'Vocês já viram todas essas palavras. Um novo ciclo vai começar.'}</p></div><p class="helper">Depois de começar, passe o celular sem mostrar sua carta.</p><button class="primary full" data-action="start">Começar a rodada <span>✦</span></button></section>`;
 }
+const categoryLine = role => (role.category ? `<span class="card-category">Categoria · ${e(role.category)}</span>` : '');
 function roundView() {
   const round = state.round;
   if (!round) { page = 'home'; return homeView(); }
   if (round.phase === 'pass') {
     const role = revealed ? roleFor(round, round.cursor) : null;
-    return `<section class="round-view narrow"><div class="round-top"><span class="eyebrow">RODADA ${round.number}</span><span class="badge">${round.cursor + 1} de ${round.players.length}</span></div><div class="progress-track"><i style="width:${round.cursor / round.players.length * 100}%"></i></div><h1 tabindex="-1">${revealed ? `Só você pode ver, ${e(round.players[round.cursor])}.` : `Passe para<br><em>${e(round.players[round.cursor])}.</em>`}</h1><p class="intro">${revealed ? 'Memorize sua carta. Não mostre a ninguém.' : 'Pegue o celular e confira se ninguém está olhando.'}</p><div class="secret-card ${revealed ? role.impostor ? 'impostor-card' : 'civil-card' : 'locked-card'}">${revealed ? role.impostor ? `<span class="card-kicker">HORA DE DISFARÇAR</span><span class="card-art">◈</span><h2>Você é o<br><em>impostor.</em></h2>${role.text ? `<div class="hint-box"><small>SUA DICA</small><strong>${e(role.text)}</strong></div>` : '<p>Ouça as pistas e entre na conversa.<br>A palavra é um mistério para você.</p>'}` : `<span class="card-kicker">SUA PALAVRA SECRETA</span><span class="card-art">✦</span><h2 class="secret-word">${e(role.text)}</h2><p>Dê uma pista sem entregar o jogo.</p>` : '<span class="card-kicker">UM SEGREDO SÓ SEU</span><div class="lock-art">✧</div><strong>Sua carta está escondida.</strong><p>Todo mundo pronto para disfarçar?</p>'}</div><button class="${revealed ? 'primary' : 'gold-button'} full" data-action="${revealed ? 'memorized' : 'reveal'}">${revealed ? 'Já vi. Esconder e continuar' : 'Revelar minha carta'} <span>${revealed ? '→' : '✦'}</span></button>${revealed ? '<button class="text-button under-button" data-action="hide">Esconder por enquanto</button>' : '<p class="helper">Seu segredo aparece só quando você tocar no botão.</p>'}<button class="text-button quiet" data-action="home">Encerrar rodada</button></section>`;
+    return `<section class="round-view narrow"><div class="round-top"><span class="eyebrow">RODADA ${round.number}</span><span class="badge">${round.cursor + 1} de ${round.players.length}</span></div><div class="progress-track"><i style="width:${round.cursor / round.players.length * 100}%"></i></div><h1 tabindex="-1">${revealed ? `Só você pode ver, ${e(round.players[round.cursor])}.` : `Passe para<br><em>${e(round.players[round.cursor])}.</em>`}</h1><p class="intro">${revealed ? 'Memorize sua carta. Não mostre a ninguém.' : 'Pegue o celular e confira se ninguém está olhando.'}</p><div class="secret-card ${revealed ? role.impostor ? 'impostor-card' : 'civil-card' : 'locked-card'}">${revealed ? role.impostor ? `<span class="card-kicker">HORA DE DISFARÇAR</span><span class="card-art">◈</span><h2>${role.impostorCount > 1 ? 'Você é um dos<br><em>impostores.</em>' : 'Você é o<br><em>impostor.</em>'}</h2>${categoryLine(role)}${role.impostorCount > 1 ? '<p class="impostor-note">Há outro impostor na roda. Você não sabe quem é.</p>' : ''}${role.text ? `<div class="hint-box"><small>SUA DICA</small><strong>${e(role.text)}</strong></div>` : '<p>Ouça as pistas e entre na conversa.<br>A palavra é um mistério para você.</p>'}` : `<span class="card-kicker">SUA PALAVRA SECRETA</span><span class="card-art">✦</span><h2 class="secret-word">${e(role.text)}</h2>${categoryLine(role)}<p>Dê uma pista sem entregar o jogo.</p>` : '<span class="card-kicker">UM SEGREDO SÓ SEU</span><div class="lock-art">✧</div><strong>Sua carta está escondida.</strong><p>Todo mundo pronto para disfarçar?</p>'}</div><button class="${revealed ? 'primary' : 'gold-button'} full" data-action="${revealed ? 'memorized' : 'reveal'}">${revealed ? 'Já vi. Esconder e continuar' : 'Revelar minha carta'} <span>${revealed ? '→' : '✦'}</span></button>${revealed ? '<button class="text-button under-button" data-action="hide">Esconder por enquanto</button>' : '<p class="helper">Seu segredo aparece só quando você tocar no botão.</p>'}<button class="text-button quiet" data-action="home">Encerrar rodada</button></section>`;
   }
-  if (round.phase === 'discussion') return `<section class="round-view narrow discussion"><span class="eyebrow">AS CARTAS FORAM ENTREGUES</span><div class="discussion-art" aria-hidden="true">✺</div><h1 tabindex="-1">Agora é com<br><em>a turma.</em></h1><p class="intro">Cada um diz uma palavra relacionada ao segredo.<br>O impostor tenta acompanhar sem dar bandeira.</p><div class="starter-card"><small>QUEM COMEÇA É</small><strong>${e(round.players[round.starter])}</strong><span>Depois, sigam a ordem da roda.</span></div><p class="discussion-note">Conversem, desconfiem e votem em voz alta.<br>Decidiram? Só então revelem o segredo.</p><button class="primary full" data-action="finish">Revelar o impostor <span>↗</span></button><button class="text-button under-button" data-action="home">Encerrar sem revelar</button></section>`;
-  return `<section class="round-view narrow result"><span class="eyebrow">O SEGREDO SAIU DA RODA</span><h1 tabindex="-1">E o impostor<br><em>era…</em></h1><div class="result-name"><span>◈</span><h2>${e(round.players[round.impostor])}</h2></div><div class="answer-panel"><span>A PALAVRA ERA</span><strong>${e(round.word)}</strong>${round.hints ? `<small>Dica do impostor: ${e(round.hint)}</small>` : ''}</div><p class="intro">Acertaram a suspeita ou caíram no blefe?</p><button class="primary full" data-action="next">Próxima rodada <span>→</span></button><button class="secondary full" data-action="change">Mudar categorias ou jogadores</button><button class="text-button under-button" data-action="home">Voltar ao início</button></section>`;
+  if (round.phase === 'discussion') return `<section class="round-view narrow discussion"><span class="eyebrow">AS CARTAS FORAM ENTREGUES</span><div class="discussion-art" aria-hidden="true">✺</div><h1 tabindex="-1">Agora é com<br><em>a turma.</em></h1><p class="intro">Cada um diz uma palavra relacionada ao segredo.<br>O impostor tenta acompanhar sem dar bandeira.</p><div class="starter-card"><small>QUEM COMEÇA É</small><strong>${e(round.players[round.starter])}</strong><span>Depois, sigam a ordem da roda.</span></div>${round.impostors.length > 1 ? '<p class="impostor-note">Nesta rodada há 2 impostores.</p>' : ''}<p class="discussion-note">Conversem, desconfiem e votem em voz alta.<br>Decidiram? Só então revelem o segredo.</p><button class="primary full" data-action="finish">Revelar o impostor <span>↗</span></button><button class="text-button under-button" data-action="home">Encerrar sem revelar</button></section>`;
+  const impostorNames = round.impostors.map(i => round.players[i]);
+  const plural = impostorNames.length > 1;
+  const settled = !state.scoring || round.outcome;
+  return `<section class="round-view narrow result"><span class="eyebrow">O SEGREDO SAIU DA RODA</span><h1 tabindex="-1">${plural ? 'E os impostores<br><em>eram…</em>' : 'E o impostor<br><em>era…</em>'}</h1><div class="${plural ? 'result-pair' : ''}">${impostorNames.map(name => `<div class="result-name"><span>◈</span><h2>${e(name)}</h2></div>`).join('')}</div><div class="answer-panel"><span>A PALAVRA ERA</span><strong>${e(round.word)}</strong>${round.hints ? `<small>Dica do impostor: ${e(round.hint)}</small>` : ''}</div>${settled ? `${state.scoring ? scoreboard(round.players) : '<p class="intro">Acertaram a suspeita ou caíram no blefe?</p>'}<button class="primary full" data-action="next">Próxima rodada <span>→</span></button><p class="helper">Entregue o celular para ${e(round.players[0])}.</p>` : `<p class="intro">Quem levou essa?</p><div class="outcome-buttons"><button class="primary" data-action="outcome" data-id="crew">A turma acertou</button><button class="gold-button" data-action="outcome" data-id="impostor">${plural ? 'Os impostores escaparam' : 'O impostor escapou'}</button></div>`}<button class="secondary full" data-action="change">Mudar categorias ou jogadores</button><button class="text-button under-button" data-action="home">Voltar ao início</button></section>`;
 }
 function customView() {
   return `<section class="setup narrow"><button class="back-button" data-action="home">← Início</button><span class="eyebrow section-eyebrow">HISTÓRIAS DA NOSSA TURMA</span><h1 tabindex="-1">O jogo também<br>é de <em>vocês.</em></h1><p class="intro">Lugares do retiro, memórias do grupo, aquela história que todo mundo conhece. Transforme em uma categoria.</p><button class="primary full" data-action="new-category" ${state.customCategories.length >= 30 ? 'disabled' : ''}>＋ Criar categoria</button><div class="custom-list">${state.customCategories.length ? state.customCategories.map(cat => `<div class="custom-item"><div><strong>${e(cat.name)}</strong><small>${wordCount(cat.entries.length)}</small></div><button class="secondary small" data-action="edit-category" data-id="${e(cat.id)}">Editar</button><button class="remove-button" data-action="delete-category" data-id="${e(cat.id)}" aria-label="Excluir ${e(cat.name)}">×</button></div>`).join('') : '<div class="empty-state"><span>✎</span><h2>A primeira história é sua.</h2><p>Suas categorias ficam neste aparelho e podem ser usadas em qualquer rodada.</p></div>'}</div><div class="panel backup-panel"><h2>Guarde suas criações</h2><p>Exporte um arquivo para guardar ou compartilhar. A importação substitui somente suas categorias próprias.</p><div class="button-row"><button class="secondary" data-action="export" ${!state.customCategories.length ? 'disabled' : ''}>↓ Exportar backup</button><button class="secondary" data-action="import">↑ Importar backup</button></div><small>Se os dados do navegador forem apagados, use seu backup para recuperar as categorias.</small></div></section>`;
@@ -147,7 +163,7 @@ function render() {
 }
 function startRound() {
   try {
-    const next = createRound({ entries: allEntries(), categories: state.categories, levels: state.levels, names: state.names, hints: state.hints, usedWords: state.usedWords, number: state.totalRounds + 1 });
+    const next = createRound({ entries: allEntries(), categories: state.categories, levels: state.levels, names: state.names, hints: state.hints, usedWords: state.usedWords, number: state.totalRounds + 1, impostorCount: impostorsFor(), categoryNames: categoryNames() });
     state.round = next.round; state.usedWords = next.usedWords; state.totalRounds++;
     save(); go('round');
   } catch (error) { toast(error.message); }
@@ -181,12 +197,24 @@ document.addEventListener('click', async event => {
   if (action === 'category') { state.categories = state.categories.includes(id) ? state.categories.filter(c => c !== id) : [...state.categories, id]; save(); render(); app.querySelector(`[data-action="category"][data-id="${id}"]`)?.focus({ preventScroll: true }); return; }
   if (action === 'level') { state.levels = state.levels.includes(id) ? state.levels.filter(l => l !== id) : [...state.levels, id]; save(); render(); app.querySelector(`[data-action="level"][data-id="${id}"]`)?.focus({ preventScroll: true }); return; }
   if (action === 'themes-next' && eligible().length) return go('ready');
+  if (action === 'impostors') { const n = Number(id); if (n <= impostorLimit(state.names.length)) { state.impostorCount = n; save(); render(); app.querySelector(`[data-action="impostors"][data-id="${n}"]`)?.focus({ preventScroll: true }); } return; }
+  if (action === 'reset-scores') return confirmAction('Zerar o placar?', 'Os pontos de todos voltam para zero. Não dá para desfazer.', 'Zerar', () => { state.scores = {}; save(); render(); });
   if (action === 'start') return startRound();
   if (action === 'reveal' && state.round?.phase === 'pass') { revealed = true; render(); const heading = app.querySelector('.secret-card h2'); heading?.setAttribute('tabindex', '-1'); return heading?.focus({ preventScroll: true }); }
   if (action === 'hide') { revealed = false; render(); return app.querySelector('[data-action="reveal"]')?.focus({ preventScroll: true }); }
   if (action === 'memorized' && revealed && state.round?.phase === 'pass') { revealed = false; state.round = advanceRound(state.round); save(); return go('round'); }
   if (action === 'finish') return confirmAction('A turma já votou?', 'A próxima tela mostra a palavra secreta e quem era o impostor.', 'Revelar agora', () => { if (state.round?.phase === 'discussion') { state.round = { ...state.round, phase: 'result' }; save(); go('round'); } });
-  if (action === 'next') return startRound();
+  if (action === 'outcome' && state.round?.phase === 'result' && !state.round.outcome) {
+    const label = id === 'crew' ? 'A turma acertou' : state.round.impostors.length > 1 ? 'Os impostores escaparam' : 'O impostor escapou';
+    return confirmAction(`${label}?`, 'Os pontos desta rodada serão somados ao placar.', 'Registrar', () => {
+      try { const result = scoreRound(state.scores, state.round, id); state.scores = { ...result.scores }; state.round = result.round; save(); render(); }
+      catch (error) { toast(error.message); }
+    });
+  }
+  if (action === 'next') {
+    if (state.scoring && state.round?.phase === 'result' && !state.round.outcome) return toast('Registre quem levou a rodada antes de continuar.');
+    return startRound();
+  }
   if (action === 'change') { state.round = null; save(); return go('players'); }
   if (action === 'new-category') return newDraft();
   if (action === 'edit-category') return newDraft(state.customCategories.find(c => c.id === id));
@@ -229,6 +257,7 @@ document.addEventListener('input', event => {
 });
 document.addEventListener('change', async event => {
   if (event.target.id === 'hints') { state.hints = event.target.checked; save(); }
+  if (event.target.id === 'scoring') { state.scoring = event.target.checked; save(); render(); }
   if (event.target.id !== 'import-file' || !event.target.files[0]) return;
   const file = event.target.files[0]; event.target.value = '';
   try {

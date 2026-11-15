@@ -1,4 +1,4 @@
-const CACHE = 'jornada-v2';
+const CACHE = 'jornada-v3';
 const FILES = ['./', './index.html', './styles.css', './app.js', './game.js', './bible.json', './catholic.json', './general.json', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
 const urls = () => FILES.map(file => new URL(file, self.registration.scope).href);
 self.addEventListener('install', event => {

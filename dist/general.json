@@ -3,42 +3,42 @@
     "id": "animals-001",
     "categoryId": "animals",
     "word": "Cachorro",
-    "hint": "Companhia",
+    "hint": "Coleira",
     "difficulty": "easy"
   },
   {
     "id": "animals-002",
     "categoryId": "animals",
     "word": "Gato",
-    "hint": "Curiosidade",
+    "hint": "Bigodes",
     "difficulty": "easy"
   },
   {
     "id": "animals-003",
     "categoryId": "animals",
     "word": "Cavalo",
-    "hint": "Liberdade",
+    "hint": "Ferradura",
     "difficulty": "easy"
   },
   {
     "id": "animals-004",
     "categoryId": "animals",
     "word": "Vaca",
-    "hint": "Fazenda",
+    "hint": "Leite",
     "difficulty": "easy"
   },
   {
     "id": "animals-005",
     "categoryId": "animals",
     "word": "Porco",
-    "hint": "Lama",
+    "hint": "Chiqueiro",
     "difficulty": "easy"
   },
   {
     "id": "animals-006",
     "categoryId": "animals",
     "word": "Galinha",
-    "hint": "Quintal",
+    "hint": "Ovos",
     "difficulty": "easy"
   },
   {
@@ -52,329 +52,329 @@
     "id": "animals-008",
     "categoryId": "animals",
     "word": "Coelho",
-    "hint": "Delicadeza",
+    "hint": "Cenoura",
     "difficulty": "easy"
   },
   {
     "id": "animals-009",
     "categoryId": "animals",
     "word": "Leão",
-    "hint": "Autoridade",
+    "hint": "Juba",
     "difficulty": "easy"
   },
   {
     "id": "animals-010",
     "categoryId": "animals",
     "word": "Elefante",
-    "hint": "Memória",
+    "hint": "Marfim",
     "difficulty": "easy"
   },
   {
     "id": "animals-011",
     "categoryId": "animals",
     "word": "Girafa",
-    "hint": "Altura",
+    "hint": "Pescoço comprido",
     "difficulty": "easy"
   },
   {
     "id": "animals-012",
     "categoryId": "animals",
     "word": "Zebra",
-    "hint": "Contraste",
+    "hint": "Listras",
     "difficulty": "easy"
   },
   {
     "id": "animals-013",
     "categoryId": "animals",
     "word": "Macaco",
-    "hint": "Travessura",
+    "hint": "Banana",
     "difficulty": "easy"
   },
   {
     "id": "animals-014",
     "categoryId": "animals",
     "word": "Urso",
-    "hint": "Inverno",
+    "hint": "Hibernação",
     "difficulty": "easy"
   },
   {
     "id": "animals-015",
     "categoryId": "animals",
     "word": "Tubarão",
-    "hint": "Tensão",
+    "hint": "Barbatana",
     "difficulty": "easy"
   },
   {
     "id": "animals-016",
     "categoryId": "animals",
     "word": "Golfinho",
-    "hint": "Brincadeira",
+    "hint": "Saltos no mar",
     "difficulty": "easy"
   },
   {
     "id": "animals-017",
     "categoryId": "animals",
     "word": "Baleia",
-    "hint": "Imensidão",
+    "hint": "Jato d'água",
     "difficulty": "medium"
   },
   {
     "id": "animals-018",
     "categoryId": "animals",
     "word": "Tartaruga",
-    "hint": "Paciência",
+    "hint": "Casco",
     "difficulty": "medium"
   },
   {
     "id": "animals-019",
     "categoryId": "animals",
     "word": "Coruja",
-    "hint": "Sabedoria",
+    "hint": "Olhos grandes",
     "difficulty": "medium"
   },
   {
     "id": "animals-020",
     "categoryId": "animals",
     "word": "Pinguim",
-    "hint": "Frio",
+    "hint": "Gelo",
     "difficulty": "medium"
   },
   {
     "id": "animals-021",
     "categoryId": "animals",
     "word": "Raposa",
-    "hint": "Astúcia",
+    "hint": "Galinheiro",
     "difficulty": "medium"
   },
   {
     "id": "animals-022",
     "categoryId": "animals",
     "word": "Lobo",
-    "hint": "Alcateia",
+    "hint": "Uivo",
     "difficulty": "medium"
   },
   {
     "id": "animals-023",
     "categoryId": "animals",
     "word": "Canguru",
-    "hint": "Salto",
+    "hint": "Bolsa",
     "difficulty": "medium"
   },
   {
     "id": "animals-024",
     "categoryId": "animals",
     "word": "Capivara",
-    "hint": "Tranquilidade",
+    "hint": "Beira do rio",
     "difficulty": "medium"
   },
   {
     "id": "animals-025",
     "categoryId": "animals",
     "word": "Onça-pintada",
-    "hint": "Silêncio",
+    "hint": "Pantanal",
     "difficulty": "medium"
   },
   {
     "id": "animals-026",
     "categoryId": "animals",
     "word": "Tucano",
-    "hint": "Floresta",
+    "hint": "Bico colorido",
     "difficulty": "medium"
   },
   {
     "id": "animals-027",
     "categoryId": "animals",
     "word": "Papagaio",
-    "hint": "Conversa",
+    "hint": "Imitar",
     "difficulty": "medium"
   },
   {
     "id": "animals-028",
     "categoryId": "animals",
     "word": "Camelo",
-    "hint": "Resistência",
+    "hint": "Corcova",
     "difficulty": "medium"
   },
   {
     "id": "animals-029",
     "categoryId": "animals",
     "word": "Crocodilo",
-    "hint": "Espera",
+    "hint": "Mandíbula",
     "difficulty": "medium"
   },
   {
     "id": "animals-030",
     "categoryId": "animals",
     "word": "Polvo",
-    "hint": "Mistério",
+    "hint": "Tentáculos",
     "difficulty": "medium"
   },
   {
     "id": "animals-031",
     "categoryId": "animals",
     "word": "Borboleta",
-    "hint": "Transformação",
+    "hint": "Casulo",
     "difficulty": "medium"
   },
   {
     "id": "animals-032",
     "categoryId": "animals",
     "word": "Formiga",
-    "hint": "Cooperação",
+    "hint": "Fila indiana",
     "difficulty": "medium"
   },
   {
     "id": "animals-033",
     "categoryId": "animals",
     "word": "Ornitorrinco",
-    "hint": "Surpresa",
+    "hint": "Bico de pato",
     "difficulty": "hard"
   },
   {
     "id": "animals-034",
     "categoryId": "animals",
     "word": "Axolote",
-    "hint": "Renovação",
+    "hint": "Brânquias",
     "difficulty": "hard"
   },
   {
     "id": "animals-035",
     "categoryId": "animals",
     "word": "Pangolim",
-    "hint": "Defesa",
+    "hint": "Escamas",
     "difficulty": "hard"
   },
   {
     "id": "animals-036",
     "categoryId": "animals",
     "word": "Quati",
-    "hint": "Exploração",
+    "hint": "Rabo listrado",
     "difficulty": "hard"
   },
   {
     "id": "animals-037",
     "categoryId": "animals",
     "word": "Suricato",
-    "hint": "Vigilância",
+    "hint": "Sentinela",
     "difficulty": "hard"
   },
   {
     "id": "animals-038",
     "categoryId": "animals",
     "word": "Arraia",
-    "hint": "Deslizar",
+    "hint": "Ferrão",
     "difficulty": "hard"
   },
   {
     "id": "animals-039",
     "categoryId": "animals",
     "word": "Cavalo-marinho",
-    "hint": "Correnteza",
+    "hint": "Pai grávido",
     "difficulty": "hard"
   },
   {
     "id": "animals-040",
     "categoryId": "animals",
     "word": "Louva-a-deus",
-    "hint": "Imobilidade",
+    "hint": "Mãos juntas",
     "difficulty": "hard"
   },
   {
     "id": "food-001",
     "categoryId": "food",
     "word": "Pizza",
-    "hint": "Encontro",
+    "hint": "Forno",
     "difficulty": "easy"
   },
   {
     "id": "food-002",
     "categoryId": "food",
     "word": "Hambúrguer",
-    "hint": "Pressa",
+    "hint": "Lanchonete",
     "difficulty": "easy"
   },
   {
     "id": "food-003",
     "categoryId": "food",
     "word": "Lasanha",
-    "hint": "Domingo",
+    "hint": "Gratinado",
     "difficulty": "easy"
   },
   {
     "id": "food-004",
     "categoryId": "food",
     "word": "Macarrão",
-    "hint": "Almoço",
+    "hint": "Garfo enrolado",
     "difficulty": "easy"
   },
   {
     "id": "food-005",
     "categoryId": "food",
     "word": "Arroz",
-    "hint": "Cotidiano",
+    "hint": "Grão branco",
     "difficulty": "easy"
   },
   {
     "id": "food-006",
     "categoryId": "food",
     "word": "Feijão",
-    "hint": "Sustento",
+    "hint": "Panela de pressão",
     "difficulty": "easy"
   },
   {
     "id": "food-007",
     "categoryId": "food",
     "word": "Batata frita",
-    "hint": "Partilha",
+    "hint": "Ketchup",
     "difficulty": "easy"
   },
   {
     "id": "food-008",
     "categoryId": "food",
     "word": "Sorvete",
-    "hint": "Verão",
+    "hint": "Casquinha",
     "difficulty": "easy"
   },
   {
     "id": "food-009",
     "categoryId": "food",
     "word": "Chocolate",
-    "hint": "Conforto",
+    "hint": "Cacau",
     "difficulty": "easy"
   },
   {
     "id": "food-010",
     "categoryId": "food",
     "word": "Pipoca",
-    "hint": "Sessão",
+    "hint": "Milho",
     "difficulty": "easy"
   },
   {
     "id": "food-011",
     "categoryId": "food",
     "word": "Bolo",
-    "hint": "Celebração",
+    "hint": "Aniversário",
     "difficulty": "easy"
   },
   {
     "id": "food-012",
     "categoryId": "food",
     "word": "Brigadeiro",
-    "hint": "Alegria",
+    "hint": "Granulado",
     "difficulty": "easy"
   },
   {
     "id": "food-013",
     "categoryId": "food",
     "word": "Pão de queijo",
-    "hint": "Acolhida",
+    "hint": "Minas",
     "difficulty": "easy"
   },
   {
     "id": "food-014",
     "categoryId": "food",
     "word": "Coxinha",
-    "hint": "Intervalo",
+    "hint": "Frango desfiado",
     "difficulty": "easy"
   },
   {
@@ -388,756 +388,756 @@
     "id": "food-016",
     "categoryId": "food",
     "word": "Omelete",
-    "hint": "Improviso",
+    "hint": "Ovos batidos",
     "difficulty": "easy"
   },
   {
     "id": "food-017",
     "categoryId": "food",
     "word": "Panqueca",
-    "hint": "Dobras",
+    "hint": "Enrolada",
     "difficulty": "medium"
   },
   {
     "id": "food-018",
     "categoryId": "food",
     "word": "Risoto",
-    "hint": "Cremosidade",
+    "hint": "Arbóreo",
     "difficulty": "medium"
   },
   {
     "id": "food-019",
     "categoryId": "food",
     "word": "Nhoque",
-    "hint": "Sorte",
+    "hint": "Dia 29",
     "difficulty": "medium"
   },
   {
     "id": "food-020",
     "categoryId": "food",
     "word": "Sushi",
-    "hint": "Delicadeza",
+    "hint": "Hashi",
     "difficulty": "medium"
   },
   {
     "id": "food-021",
     "categoryId": "food",
     "word": "Temaki",
-    "hint": "Equilíbrio",
+    "hint": "Cone de alga",
     "difficulty": "medium"
   },
   {
     "id": "food-022",
     "categoryId": "food",
     "word": "Yakissoba",
-    "hint": "Mistura",
+    "hint": "Wok",
     "difficulty": "medium"
   },
   {
     "id": "food-023",
     "categoryId": "food",
     "word": "Esfiha",
-    "hint": "Lanche",
+    "hint": "Massa aberta",
     "difficulty": "medium"
   },
   {
     "id": "food-024",
     "categoryId": "food",
     "word": "Quibe",
-    "hint": "Temperos",
+    "hint": "Trigo",
     "difficulty": "medium"
   },
   {
     "id": "food-025",
     "categoryId": "food",
     "word": "Falafel",
-    "hint": "Encontro",
+    "hint": "Grão-de-bico",
     "difficulty": "medium"
   },
   {
     "id": "food-026",
     "categoryId": "food",
     "word": "Cuscuz",
-    "hint": "Amanhecer",
+    "hint": "Flocão",
     "difficulty": "medium"
   },
   {
     "id": "food-027",
     "categoryId": "food",
     "word": "Tapioca",
-    "hint": "Recheio",
+    "hint": "Goma",
     "difficulty": "medium"
   },
   {
     "id": "food-028",
     "categoryId": "food",
     "word": "Acarajé",
-    "hint": "Tradição",
+    "hint": "Dendê",
     "difficulty": "medium"
   },
   {
     "id": "food-029",
     "categoryId": "food",
     "word": "Moqueca",
-    "hint": "Reunião",
+    "hint": "Panela de barro",
     "difficulty": "medium"
   },
   {
     "id": "food-030",
     "categoryId": "food",
     "word": "Paella",
-    "hint": "Mesa",
+    "hint": "Espanha",
     "difficulty": "medium"
   },
   {
     "id": "food-031",
     "categoryId": "food",
     "word": "Fondue",
-    "hint": "Inverno",
+    "hint": "Queijo derretido",
     "difficulty": "medium"
   },
   {
     "id": "food-032",
     "categoryId": "food",
     "word": "Churros",
-    "hint": "Passeio",
+    "hint": "Doce de leite",
     "difficulty": "medium"
   },
   {
     "id": "food-033",
     "categoryId": "food",
     "word": "Moussaka",
-    "hint": "Cores",
+    "hint": "Berinjela",
     "difficulty": "hard"
   },
   {
     "id": "food-034",
     "categoryId": "food",
     "word": "Ceviche",
-    "hint": "Frescor",
+    "hint": "Limão",
     "difficulty": "hard"
   },
   {
     "id": "food-035",
     "categoryId": "food",
     "word": "Guacamole",
-    "hint": "Textura",
+    "hint": "Abacate",
     "difficulty": "hard"
   },
   {
     "id": "food-036",
     "categoryId": "food",
     "word": "Tiramisu",
-    "hint": "Camadas",
+    "hint": "Café",
     "difficulty": "hard"
   },
   {
     "id": "food-037",
     "categoryId": "food",
     "word": "Crème brûlée",
-    "hint": "Contraste",
+    "hint": "Maçarico",
     "difficulty": "hard"
   },
   {
     "id": "food-038",
     "categoryId": "food",
     "word": "Gnocchi alla sorrentina",
-    "hint": "Forno",
+    "hint": "Molho de tomate",
     "difficulty": "hard"
   },
   {
     "id": "food-039",
     "categoryId": "food",
     "word": "Shakshuka",
-    "hint": "Aroma",
+    "hint": "Ovos no molho",
     "difficulty": "hard"
   },
   {
     "id": "food-040",
     "categoryId": "food",
     "word": "Cannoli",
-    "hint": "Surpresa",
+    "hint": "Sicília",
     "difficulty": "hard"
   },
   {
     "id": "objects-001",
     "categoryId": "objects",
     "word": "Celular",
-    "hint": "Contato",
+    "hint": "Tela",
     "difficulty": "easy"
   },
   {
     "id": "objects-002",
     "categoryId": "objects",
     "word": "Chave",
-    "hint": "Acesso",
+    "hint": "Fechadura",
     "difficulty": "easy"
   },
   {
     "id": "objects-003",
     "categoryId": "objects",
     "word": "Guarda-chuva",
-    "hint": "Previsão",
+    "hint": "Dia nublado",
     "difficulty": "easy"
   },
   {
     "id": "objects-004",
     "categoryId": "objects",
     "word": "Mochila",
-    "hint": "Caminho",
+    "hint": "Alças",
     "difficulty": "easy"
   },
   {
     "id": "objects-005",
     "categoryId": "objects",
     "word": "Relógio",
-    "hint": "Compromisso",
+    "hint": "Ponteiros",
     "difficulty": "easy"
   },
   {
     "id": "objects-006",
     "categoryId": "objects",
     "word": "Óculos",
-    "hint": "Detalhe",
+    "hint": "Lentes",
     "difficulty": "easy"
   },
   {
     "id": "objects-007",
     "categoryId": "objects",
     "word": "Espelho",
-    "hint": "Reflexão",
+    "hint": "Reflexo",
     "difficulty": "easy"
   },
   {
     "id": "objects-008",
     "categoryId": "objects",
     "word": "Escova de dentes",
-    "hint": "Rotina",
+    "hint": "Pasta",
     "difficulty": "easy"
   },
   {
     "id": "objects-009",
     "categoryId": "objects",
     "word": "Travesseiro",
-    "hint": "Descanso",
+    "hint": "Fronha",
     "difficulty": "easy"
   },
   {
     "id": "objects-010",
     "categoryId": "objects",
     "word": "Cobertor",
-    "hint": "Aconchego",
+    "hint": "Noite fria",
     "difficulty": "easy"
   },
   {
     "id": "objects-011",
     "categoryId": "objects",
     "word": "Cadeira",
-    "hint": "Pausa",
+    "hint": "Encosto",
     "difficulty": "easy"
   },
   {
     "id": "objects-012",
     "categoryId": "objects",
     "word": "Mesa",
-    "hint": "Convívio",
+    "hint": "Quatro pernas",
     "difficulty": "easy"
   },
   {
     "id": "objects-013",
     "categoryId": "objects",
     "word": "Sofá",
-    "hint": "Preguiça",
+    "hint": "Almofadas",
     "difficulty": "easy"
   },
   {
     "id": "objects-014",
     "categoryId": "objects",
     "word": "Geladeira",
-    "hint": "Madrugada",
+    "hint": "Ímãs",
     "difficulty": "easy"
   },
   {
     "id": "objects-015",
     "categoryId": "objects",
     "word": "Fogão",
-    "hint": "Preparo",
+    "hint": "Bocas",
     "difficulty": "easy"
   },
   {
     "id": "objects-016",
     "categoryId": "objects",
     "word": "Ventilador",
-    "hint": "Alívio",
+    "hint": "Hélices",
     "difficulty": "easy"
   },
   {
     "id": "objects-017",
     "categoryId": "objects",
     "word": "Fone de ouvido",
-    "hint": "Bolha",
+    "hint": "Bluetooth",
     "difficulty": "medium"
   },
   {
     "id": "objects-018",
     "categoryId": "objects",
     "word": "Câmera fotográfica",
-    "hint": "Lembrança",
+    "hint": "Flash",
     "difficulty": "medium"
   },
   {
     "id": "objects-019",
     "categoryId": "objects",
     "word": "Controle remoto",
-    "hint": "Disputa",
+    "hint": "Pilhas",
     "difficulty": "medium"
   },
   {
     "id": "objects-020",
     "categoryId": "objects",
     "word": "Carregador",
-    "hint": "Dependência",
+    "hint": "Tomada",
     "difficulty": "medium"
   },
   {
     "id": "objects-021",
     "categoryId": "objects",
     "word": "Lanterna",
-    "hint": "Descoberta",
+    "hint": "Apagão",
     "difficulty": "medium"
   },
   {
     "id": "objects-022",
     "categoryId": "objects",
     "word": "Bússola",
-    "hint": "Direção",
+    "hint": "Norte",
     "difficulty": "medium"
   },
   {
     "id": "objects-023",
     "categoryId": "objects",
     "word": "Binóculo",
-    "hint": "Distância",
+    "hint": "Observar aves",
     "difficulty": "medium"
   },
   {
     "id": "objects-024",
     "categoryId": "objects",
     "word": "Lupa",
-    "hint": "Investigação",
+    "hint": "Detetive",
     "difficulty": "medium"
   },
   {
     "id": "objects-025",
     "categoryId": "objects",
     "word": "Tesoura",
-    "hint": "Mudança",
+    "hint": "Recortar",
     "difficulty": "medium"
   },
   {
     "id": "objects-026",
     "categoryId": "objects",
     "word": "Alicate",
-    "hint": "Ajuste",
+    "hint": "Arame",
     "difficulty": "medium"
   },
   {
     "id": "objects-027",
     "categoryId": "objects",
     "word": "Martelo",
-    "hint": "Impacto",
+    "hint": "Prego",
     "difficulty": "medium"
   },
   {
     "id": "objects-028",
     "categoryId": "objects",
     "word": "Parafuso",
-    "hint": "Fixação",
+    "hint": "Chave de fenda",
     "difficulty": "medium"
   },
   {
     "id": "objects-029",
     "categoryId": "objects",
     "word": "Fita métrica",
-    "hint": "Planejamento",
+    "hint": "Centímetros",
     "difficulty": "medium"
   },
   {
     "id": "objects-030",
     "categoryId": "objects",
     "word": "Regador",
-    "hint": "Cuidado",
+    "hint": "Plantas",
     "difficulty": "medium"
   },
   {
     "id": "objects-031",
     "categoryId": "objects",
     "word": "Termômetro",
-    "hint": "Oscilação",
+    "hint": "Febre",
     "difficulty": "medium"
   },
   {
     "id": "objects-032",
     "categoryId": "objects",
     "word": "Calculadora",
-    "hint": "Conferência",
+    "hint": "Números",
     "difficulty": "medium"
   },
   {
     "id": "objects-033",
     "categoryId": "objects",
     "word": "Metrônomo",
-    "hint": "Constância",
+    "hint": "Tique-taque",
     "difficulty": "hard"
   },
   {
     "id": "objects-034",
     "categoryId": "objects",
     "word": "Ampulheta",
-    "hint": "Limite",
+    "hint": "Areia",
     "difficulty": "hard"
   },
   {
     "id": "objects-035",
     "categoryId": "objects",
     "word": "Caleidoscópio",
-    "hint": "Perspectiva",
+    "hint": "Padrões coloridos",
     "difficulty": "hard"
   },
   {
     "id": "objects-036",
     "categoryId": "objects",
     "word": "Astrolábio",
-    "hint": "Horizonte",
+    "hint": "Astros",
     "difficulty": "hard"
   },
   {
     "id": "objects-037",
     "categoryId": "objects",
     "word": "Sextante",
-    "hint": "Navegação",
+    "hint": "Marinheiro",
     "difficulty": "hard"
   },
   {
     "id": "objects-038",
     "categoryId": "objects",
     "word": "Diapasão",
-    "hint": "Harmonia",
+    "hint": "Afinação",
     "difficulty": "hard"
   },
   {
     "id": "objects-039",
     "categoryId": "objects",
     "word": "Prumo",
-    "hint": "Alinhamento",
+    "hint": "Fio vertical",
     "difficulty": "hard"
   },
   {
     "id": "objects-040",
     "categoryId": "objects",
     "word": "Pantógrafo",
-    "hint": "Proporção",
+    "hint": "Copiar desenhos",
     "difficulty": "hard"
   },
   {
     "id": "jobs-001",
     "categoryId": "jobs",
     "word": "Professor",
-    "hint": "Paciência",
+    "hint": "Quadro",
     "difficulty": "easy"
   },
   {
     "id": "jobs-002",
     "categoryId": "jobs",
     "word": "Médico",
-    "hint": "Escuta",
+    "hint": "Estetoscópio",
     "difficulty": "easy"
   },
   {
     "id": "jobs-003",
     "categoryId": "jobs",
     "word": "Enfermeiro",
-    "hint": "Acolhimento",
+    "hint": "Seringa",
     "difficulty": "easy"
   },
   {
     "id": "jobs-004",
     "categoryId": "jobs",
     "word": "Dentista",
-    "hint": "Confiança",
+    "hint": "Broca",
     "difficulty": "easy"
   },
   {
     "id": "jobs-005",
     "categoryId": "jobs",
     "word": "Bombeiro",
-    "hint": "Coragem",
+    "hint": "Mangueira",
     "difficulty": "easy"
   },
   {
     "id": "jobs-006",
     "categoryId": "jobs",
     "word": "Policial",
-    "hint": "Atenção",
+    "hint": "Viatura",
     "difficulty": "easy"
   },
   {
     "id": "jobs-007",
     "categoryId": "jobs",
     "word": "Cozinheiro",
-    "hint": "Criatividade",
+    "hint": "Avental",
     "difficulty": "easy"
   },
   {
     "id": "jobs-008",
     "categoryId": "jobs",
     "word": "Padeiro",
-    "hint": "Madrugada",
+    "hint": "Pão francês",
     "difficulty": "easy"
   },
   {
     "id": "jobs-009",
     "categoryId": "jobs",
     "word": "Motorista",
-    "hint": "Percurso",
+    "hint": "Volante",
     "difficulty": "easy"
   },
   {
     "id": "jobs-010",
     "categoryId": "jobs",
     "word": "Piloto",
-    "hint": "Responsabilidade",
+    "hint": "Cabine",
     "difficulty": "easy"
   },
   {
     "id": "jobs-011",
     "categoryId": "jobs",
     "word": "Pedreiro",
-    "hint": "Construção",
+    "hint": "Tijolo",
     "difficulty": "easy"
   },
   {
     "id": "jobs-012",
     "categoryId": "jobs",
     "word": "Eletricista",
-    "hint": "Cautela",
+    "hint": "Fios",
     "difficulty": "easy"
   },
   {
     "id": "jobs-013",
     "categoryId": "jobs",
     "word": "Pintor",
-    "hint": "Transformação",
+    "hint": "Pincel",
     "difficulty": "easy"
   },
   {
     "id": "jobs-014",
     "categoryId": "jobs",
     "word": "Cabeleireiro",
-    "hint": "Conversa",
+    "hint": "Secador",
     "difficulty": "easy"
   },
   {
     "id": "jobs-015",
     "categoryId": "jobs",
     "word": "Fotógrafo",
-    "hint": "Olhar",
+    "hint": "Ensaio",
     "difficulty": "easy"
   },
   {
     "id": "jobs-016",
     "categoryId": "jobs",
     "word": "Ator",
-    "hint": "Expressão",
+    "hint": "Palco",
     "difficulty": "easy"
   },
   {
     "id": "jobs-017",
     "categoryId": "jobs",
     "word": "Jornalista",
-    "hint": "Curiosidade",
+    "hint": "Notícia",
     "difficulty": "medium"
   },
   {
     "id": "jobs-018",
     "categoryId": "jobs",
     "word": "Arquiteto",
-    "hint": "Espaço",
+    "hint": "Planta baixa",
     "difficulty": "medium"
   },
   {
     "id": "jobs-019",
     "categoryId": "jobs",
     "word": "Engenheiro",
-    "hint": "Solução",
+    "hint": "Cálculos",
     "difficulty": "medium"
   },
   {
     "id": "jobs-020",
     "categoryId": "jobs",
     "word": "Programador",
-    "hint": "Lógica",
+    "hint": "Código",
     "difficulty": "medium"
   },
   {
     "id": "jobs-021",
     "categoryId": "jobs",
     "word": "Designer",
-    "hint": "Intenção",
+    "hint": "Layout",
     "difficulty": "medium"
   },
   {
     "id": "jobs-022",
     "categoryId": "jobs",
     "word": "Veterinário",
-    "hint": "Afeto",
+    "hint": "Bichos",
     "difficulty": "medium"
   },
   {
     "id": "jobs-023",
     "categoryId": "jobs",
     "word": "Farmacêutico",
-    "hint": "Orientação",
+    "hint": "Receita",
     "difficulty": "medium"
   },
   {
     "id": "jobs-024",
     "categoryId": "jobs",
     "word": "Psicólogo",
-    "hint": "Diálogo",
+    "hint": "Divã",
     "difficulty": "medium"
   },
   {
     "id": "jobs-025",
     "categoryId": "jobs",
     "word": "Fisioterapeuta",
-    "hint": "Recuperação",
+    "hint": "Alongamento",
     "difficulty": "medium"
   },
   {
     "id": "jobs-026",
     "categoryId": "jobs",
     "word": "Nutricionista",
-    "hint": "Equilíbrio",
+    "hint": "Dieta",
     "difficulty": "medium"
   },
   {
     "id": "jobs-027",
     "categoryId": "jobs",
     "word": "Advogado",
-    "hint": "Argumento",
+    "hint": "Tribunal",
     "difficulty": "medium"
   },
   {
     "id": "jobs-028",
     "categoryId": "jobs",
     "word": "Contador",
-    "hint": "Precisão",
+    "hint": "Imposto de renda",
     "difficulty": "medium"
   },
   {
     "id": "jobs-029",
     "categoryId": "jobs",
     "word": "Bibliotecário",
-    "hint": "Organização",
+    "hint": "Estantes",
     "difficulty": "medium"
   },
   {
     "id": "jobs-030",
     "categoryId": "jobs",
     "word": "Jardineiro",
-    "hint": "Cultivo",
+    "hint": "Tesoura de poda",
     "difficulty": "medium"
   },
   {
     "id": "jobs-031",
     "categoryId": "jobs",
     "word": "Marceneiro",
-    "hint": "Acabamento",
+    "hint": "Madeira",
     "difficulty": "medium"
   },
   {
     "id": "jobs-032",
     "categoryId": "jobs",
     "word": "Costureiro",
-    "hint": "Medida",
+    "hint": "Agulha",
     "difficulty": "medium"
   },
   {
     "id": "jobs-033",
     "categoryId": "jobs",
     "word": "Oceanógrafo",
-    "hint": "Profundidade",
+    "hint": "Fundo do mar",
     "difficulty": "hard"
   },
   {
     "id": "jobs-034",
     "categoryId": "jobs",
     "word": "Arqueólogo",
-    "hint": "Vestígios",
+    "hint": "Escavação",
     "difficulty": "hard"
   },
   {
     "id": "jobs-035",
     "categoryId": "jobs",
     "word": "Cartógrafo",
-    "hint": "Representação",
+    "hint": "Mapas",
     "difficulty": "hard"
   },
   {
     "id": "jobs-036",
     "categoryId": "jobs",
     "word": "Meteorologista",
-    "hint": "Probabilidade",
+    "hint": "Previsão do tempo",
     "difficulty": "hard"
   },
   {
     "id": "jobs-037",
     "categoryId": "jobs",
     "word": "Restaurador",
-    "hint": "Preservação",
+    "hint": "Obras antigas",
     "difficulty": "hard"
   },
   {
     "id": "jobs-038",
     "categoryId": "jobs",
     "word": "Sonoplasta",
-    "hint": "Atmosfera",
+    "hint": "Efeitos sonoros",
     "difficulty": "hard"
   },
   {
     "id": "jobs-039",
     "categoryId": "jobs",
     "word": "Intérprete de Libras",
-    "hint": "Encontro",
+    "hint": "Sinais",
     "difficulty": "hard"
   },
   {
     "id": "jobs-040",
     "categoryId": "jobs",
     "word": "Luthier",
-    "hint": "Sensibilidade",
+    "hint": "Violinos",
     "difficulty": "hard"
   },
   {
     "id": "places-001",
     "categoryId": "places",
     "word": "Rio de Janeiro",
-    "hint": "Paisagem",
+    "hint": "Cristo Redentor",
     "difficulty": "easy"
   },
   {
     "id": "places-002",
     "categoryId": "places",
     "word": "São Paulo",
-    "hint": "Movimento",
+    "hint": "Avenida Paulista",
     "difficulty": "easy"
   },
   {
     "id": "places-003",
     "categoryId": "places",
     "word": "Salvador",
-    "hint": "Memória",
+    "hint": "Pelourinho",
     "difficulty": "easy"
   },
   {
@@ -1151,91 +1151,91 @@
     "id": "places-005",
     "categoryId": "places",
     "word": "Brasília",
-    "hint": "Planejamento",
+    "hint": "Congresso",
     "difficulty": "easy"
   },
   {
     "id": "places-006",
     "categoryId": "places",
     "word": "Belo Horizonte",
-    "hint": "Encontro",
+    "hint": "Mineirão",
     "difficulty": "easy"
   },
   {
     "id": "places-007",
     "categoryId": "places",
     "word": "Curitiba",
-    "hint": "Estações",
+    "hint": "Jardim Botânico",
     "difficulty": "easy"
   },
   {
     "id": "places-008",
     "categoryId": "places",
     "word": "Florianópolis",
-    "hint": "Pausa",
+    "hint": "Ilha da Magia",
     "difficulty": "easy"
   },
   {
     "id": "places-009",
     "categoryId": "places",
     "word": "Fortaleza",
-    "hint": "Brisa",
+    "hint": "Jangadas",
     "difficulty": "easy"
   },
   {
     "id": "places-010",
     "categoryId": "places",
     "word": "Manaus",
-    "hint": "Imensidão",
+    "hint": "Teatro Amazonas",
     "difficulty": "easy"
   },
   {
     "id": "places-011",
     "categoryId": "places",
     "word": "Paris",
-    "hint": "Elegância",
+    "hint": "Torre Eiffel",
     "difficulty": "easy"
   },
   {
     "id": "places-012",
     "categoryId": "places",
     "word": "Londres",
-    "hint": "Neblina",
+    "hint": "Big Ben",
     "difficulty": "easy"
   },
   {
     "id": "places-013",
     "categoryId": "places",
     "word": "Nova York",
-    "hint": "Intensidade",
+    "hint": "Estátua da Liberdade",
     "difficulty": "easy"
   },
   {
     "id": "places-014",
     "categoryId": "places",
     "word": "Roma",
-    "hint": "Camadas",
+    "hint": "Fontana di Trevi",
     "difficulty": "easy"
   },
   {
     "id": "places-015",
     "categoryId": "places",
     "word": "Tóquio",
-    "hint": "Ritmo",
+    "hint": "Cerejeiras",
     "difficulty": "easy"
   },
   {
     "id": "places-016",
     "categoryId": "places",
     "word": "Lisboa",
-    "hint": "Saudade",
+    "hint": "Pastel de Belém",
     "difficulty": "easy"
   },
   {
     "id": "places-017",
     "categoryId": "places",
     "word": "Foz do Iguaçu",
-    "hint": "Força",
+    "hint": "Cataratas",
     "difficulty": "medium"
   },
   {
@@ -1249,994 +1249,994 @@
     "id": "places-019",
     "categoryId": "places",
     "word": "Gramado",
-    "hint": "Aconchego",
+    "hint": "Serra gaúcha",
     "difficulty": "medium"
   },
   {
     "id": "places-020",
     "categoryId": "places",
     "word": "Bonito",
-    "hint": "Transparência",
+    "hint": "Flutuação",
     "difficulty": "medium"
   },
   {
     "id": "places-021",
     "categoryId": "places",
     "word": "Jalapão",
-    "hint": "Travessia",
+    "hint": "Fervedouros",
     "difficulty": "medium"
   },
   {
     "id": "places-022",
     "categoryId": "places",
     "word": "Chapada Diamantina",
-    "hint": "Horizonte",
+    "hint": "Trilhas",
     "difficulty": "medium"
   },
   {
     "id": "places-023",
     "categoryId": "places",
     "word": "Fernando de Noronha",
-    "hint": "Preservação",
+    "hint": "Morro Dois Irmãos",
     "difficulty": "medium"
   },
   {
     "id": "places-024",
     "categoryId": "places",
     "word": "Lençóis Maranhenses",
-    "hint": "Ondas",
+    "hint": "Dunas",
     "difficulty": "medium"
   },
   {
     "id": "places-025",
     "categoryId": "places",
     "word": "Machu Picchu",
-    "hint": "Altitude",
+    "hint": "Incas",
     "difficulty": "medium"
   },
   {
     "id": "places-026",
     "categoryId": "places",
     "word": "Petra",
-    "hint": "Passagem",
+    "hint": "Jordânia",
     "difficulty": "medium"
   },
   {
     "id": "places-027",
     "categoryId": "places",
     "word": "Coliseu",
-    "hint": "Multidão",
+    "hint": "Gladiadores",
     "difficulty": "medium"
   },
   {
     "id": "places-028",
     "categoryId": "places",
     "word": "Taj Mahal",
-    "hint": "Memória",
+    "hint": "Índia",
     "difficulty": "medium"
   },
   {
     "id": "places-029",
     "categoryId": "places",
     "word": "Muralha da China",
-    "hint": "Continuidade",
+    "hint": "Dinastias",
     "difficulty": "medium"
   },
   {
     "id": "places-030",
     "categoryId": "places",
     "word": "Grand Canyon",
-    "hint": "Tempo",
+    "hint": "Arizona",
     "difficulty": "medium"
   },
   {
     "id": "places-031",
     "categoryId": "places",
     "word": "Deserto do Saara",
-    "hint": "Resistência",
+    "hint": "Oásis",
     "difficulty": "medium"
   },
   {
     "id": "places-032",
     "categoryId": "places",
     "word": "Veneza",
-    "hint": "Reflexos",
+    "hint": "Gôndolas",
     "difficulty": "medium"
   },
   {
     "id": "places-033",
     "categoryId": "places",
     "word": "Angkor Wat",
-    "hint": "Silêncio",
+    "hint": "Camboja",
     "difficulty": "hard"
   },
   {
     "id": "places-034",
     "categoryId": "places",
     "word": "Capadócia",
-    "hint": "Amanhecer",
+    "hint": "Balões",
     "difficulty": "hard"
   },
   {
     "id": "places-035",
     "categoryId": "places",
     "word": "Ushuaia",
-    "hint": "Extremo",
+    "hint": "Fim do mundo",
     "difficulty": "hard"
   },
   {
     "id": "places-036",
     "categoryId": "places",
     "word": "Salar de Uyuni",
-    "hint": "Espelho",
+    "hint": "Bolívia",
     "difficulty": "hard"
   },
   {
     "id": "places-037",
     "categoryId": "places",
     "word": "Ilha de Páscoa",
-    "hint": "Enigma",
+    "hint": "Moai",
     "difficulty": "hard"
   },
   {
     "id": "places-038",
     "categoryId": "places",
     "word": "Stonehenge",
-    "hint": "Círculo",
+    "hint": "Pedras gigantes",
     "difficulty": "hard"
   },
   {
     "id": "places-039",
     "categoryId": "places",
     "word": "Ilhas Galápagos",
-    "hint": "Diversidade",
+    "hint": "Darwin",
     "difficulty": "hard"
   },
   {
     "id": "places-040",
     "categoryId": "places",
     "word": "Svalbard",
-    "hint": "Isolamento",
+    "hint": "Ursos polares",
     "difficulty": "hard"
   },
   {
     "id": "screen-001",
     "categoryId": "screen",
     "word": "O Rei Leão",
-    "hint": "Legado",
+    "hint": "Hakuna Matata",
     "difficulty": "easy"
   },
   {
     "id": "screen-002",
     "categoryId": "screen",
     "word": "Toy Story",
-    "hint": "Companhia",
+    "hint": "Brinquedos",
     "difficulty": "easy"
   },
   {
     "id": "screen-003",
     "categoryId": "screen",
     "word": "Procurando Nemo",
-    "hint": "Persistência",
+    "hint": "Peixe-palhaço",
     "difficulty": "easy"
   },
   {
     "id": "screen-004",
     "categoryId": "screen",
     "word": "Shrek",
-    "hint": "Aparências",
+    "hint": "Ogro",
     "difficulty": "easy"
   },
   {
     "id": "screen-005",
     "categoryId": "screen",
     "word": "Frozen",
-    "hint": "Distância",
+    "hint": "Irmãs",
     "difficulty": "easy"
   },
   {
     "id": "screen-006",
     "categoryId": "screen",
     "word": "Divertida Mente",
-    "hint": "Mudança",
+    "hint": "Emoções",
     "difficulty": "easy"
   },
   {
     "id": "screen-007",
     "categoryId": "screen",
     "word": "Os Incríveis",
-    "hint": "Família",
+    "hint": "Família de heróis",
     "difficulty": "easy"
   },
   {
     "id": "screen-008",
     "categoryId": "screen",
     "word": "Harry Potter",
-    "hint": "Pertencimento",
+    "hint": "Varinha",
     "difficulty": "easy"
   },
   {
     "id": "screen-009",
     "categoryId": "screen",
     "word": "Homem-Aranha",
-    "hint": "Responsabilidade",
+    "hint": "Teia",
     "difficulty": "easy"
   },
   {
     "id": "screen-010",
     "categoryId": "screen",
     "word": "Vingadores",
-    "hint": "União",
+    "hint": "Thanos",
     "difficulty": "easy"
   },
   {
     "id": "screen-011",
     "categoryId": "screen",
     "word": "Titanic",
-    "hint": "Despedida",
+    "hint": "Iceberg",
     "difficulty": "easy"
   },
   {
     "id": "screen-012",
     "categoryId": "screen",
     "word": "Jurassic Park",
-    "hint": "Limites",
+    "hint": "Dinossauros",
     "difficulty": "easy"
   },
   {
     "id": "screen-013",
     "categoryId": "screen",
     "word": "Star Wars",
-    "hint": "Escolha",
+    "hint": "Sabre de luz",
     "difficulty": "easy"
   },
   {
     "id": "screen-014",
     "categoryId": "screen",
     "word": "Avatar",
-    "hint": "Conexão",
+    "hint": "Pandora",
     "difficulty": "easy"
   },
   {
     "id": "screen-015",
     "categoryId": "screen",
     "word": "Friends",
-    "hint": "Convívio",
+    "hint": "Central Perk",
     "difficulty": "easy"
   },
   {
     "id": "screen-016",
     "categoryId": "screen",
     "word": "Chaves",
-    "hint": "Vizinhança",
+    "hint": "Barril",
     "difficulty": "easy"
   },
   {
     "id": "screen-017",
     "categoryId": "screen",
     "word": "O Senhor dos Anéis",
-    "hint": "Fardo",
+    "hint": "Hobbits",
     "difficulty": "medium"
   },
   {
     "id": "screen-018",
     "categoryId": "screen",
     "word": "De Volta para o Futuro",
-    "hint": "Consequência",
+    "hint": "DeLorean",
     "difficulty": "medium"
   },
   {
     "id": "screen-019",
     "categoryId": "screen",
     "word": "Matrix",
-    "hint": "Dúvida",
+    "hint": "Pílula vermelha",
     "difficulty": "medium"
   },
   {
     "id": "screen-020",
     "categoryId": "screen",
     "word": "Piratas do Caribe",
-    "hint": "Acordos",
+    "hint": "Jack Sparrow",
     "difficulty": "medium"
   },
   {
     "id": "screen-021",
     "categoryId": "screen",
     "word": "WALL-E",
-    "hint": "Solidão",
+    "hint": "Robô",
     "difficulty": "medium"
   },
   {
     "id": "screen-022",
     "categoryId": "screen",
     "word": "Ratatouille",
-    "hint": "Vocação",
+    "hint": "Rato cozinheiro",
     "difficulty": "medium"
   },
   {
     "id": "screen-023",
     "categoryId": "screen",
     "word": "Up: Altas Aventuras",
-    "hint": "Promessa",
+    "hint": "Casa voadora",
     "difficulty": "medium"
   },
   {
     "id": "screen-024",
     "categoryId": "screen",
     "word": "Viva: A Vida é uma Festa",
-    "hint": "Memória",
+    "hint": "Dia dos Mortos",
     "difficulty": "medium"
   },
   {
     "id": "screen-025",
     "categoryId": "screen",
     "word": "Encanto",
-    "hint": "Expectativa",
+    "hint": "Colômbia",
     "difficulty": "medium"
   },
   {
     "id": "screen-026",
     "categoryId": "screen",
     "word": "Moana",
-    "hint": "Chamado",
+    "hint": "Oceano",
     "difficulty": "medium"
   },
   {
     "id": "screen-027",
     "categoryId": "screen",
     "word": "Stranger Things",
-    "hint": "Amizade",
+    "hint": "Mundo Invertido",
     "difficulty": "medium"
   },
   {
     "id": "screen-028",
     "categoryId": "screen",
     "word": "The Big Bang Theory",
-    "hint": "Convivência",
+    "hint": "Cientistas",
     "difficulty": "medium"
   },
   {
     "id": "screen-029",
     "categoryId": "screen",
     "word": "Brooklyn Nine-Nine",
-    "hint": "Parceria",
+    "hint": "Delegacia",
     "difficulty": "medium"
   },
   {
     "id": "screen-030",
     "categoryId": "screen",
     "word": "Todo Mundo Odeia o Chris",
-    "hint": "Cotidiano",
+    "hint": "Escola Corleone",
     "difficulty": "medium"
   },
   {
     "id": "screen-031",
     "categoryId": "screen",
     "word": "A Grande Família",
-    "hint": "Ajustes",
+    "hint": "Lineu",
     "difficulty": "medium"
   },
   {
     "id": "screen-032",
     "categoryId": "screen",
     "word": "O Auto da Compadecida",
-    "hint": "Esperteza",
+    "hint": "João Grilo",
     "difficulty": "medium"
   },
   {
     "id": "screen-033",
     "categoryId": "screen",
     "word": "A Origem",
-    "hint": "Camadas",
+    "hint": "Pião",
     "difficulty": "hard"
   },
   {
     "id": "screen-034",
     "categoryId": "screen",
     "word": "Interestelar",
-    "hint": "Distância",
+    "hint": "Buraco de minhoca",
     "difficulty": "hard"
   },
   {
     "id": "screen-035",
     "categoryId": "screen",
     "word": "O Show de Truman",
-    "hint": "Percepção",
+    "hint": "Reality show",
     "difficulty": "hard"
   },
   {
     "id": "screen-036",
     "categoryId": "screen",
     "word": "A Viagem de Chihiro",
-    "hint": "Coragem",
+    "hint": "Espíritos",
     "difficulty": "hard"
   },
   {
     "id": "screen-037",
     "categoryId": "screen",
     "word": "O Castelo Animado",
-    "hint": "Transformação",
+    "hint": "Howl",
     "difficulty": "hard"
   },
   {
     "id": "screen-038",
     "categoryId": "screen",
     "word": "O Fabuloso Destino de Amélie Poulain",
-    "hint": "Pequenos gestos",
+    "hint": "Montmartre",
     "difficulty": "hard"
   },
   {
     "id": "screen-039",
     "categoryId": "screen",
     "word": "Anne with an E",
-    "hint": "Imaginação",
+    "hint": "Ruiva",
     "difficulty": "hard"
   },
   {
     "id": "screen-040",
     "categoryId": "screen",
     "word": "Only Murders in the Building",
-    "hint": "Suspeita",
+    "hint": "Podcast",
     "difficulty": "hard"
   },
   {
     "id": "sports-001",
     "categoryId": "sports",
     "word": "Futebol",
-    "hint": "Torcida",
+    "hint": "Gol",
     "difficulty": "easy"
   },
   {
     "id": "sports-002",
     "categoryId": "sports",
     "word": "Basquete",
-    "hint": "Altura",
+    "hint": "Cesta",
     "difficulty": "easy"
   },
   {
     "id": "sports-003",
     "categoryId": "sports",
     "word": "Vôlei",
-    "hint": "Sintonia",
+    "hint": "Saque",
     "difficulty": "easy"
   },
   {
     "id": "sports-004",
     "categoryId": "sports",
     "word": "Tênis",
-    "hint": "Troca",
+    "hint": "Saibro",
     "difficulty": "easy"
   },
   {
     "id": "sports-005",
     "categoryId": "sports",
     "word": "Natação",
-    "hint": "Fôlego",
+    "hint": "Piscina",
     "difficulty": "easy"
   },
   {
     "id": "sports-006",
     "categoryId": "sports",
     "word": "Corrida",
-    "hint": "Ritmo",
+    "hint": "Largada",
     "difficulty": "easy"
   },
   {
     "id": "sports-007",
     "categoryId": "sports",
     "word": "Ciclismo",
-    "hint": "Percurso",
+    "hint": "Pedal",
     "difficulty": "easy"
   },
   {
     "id": "sports-008",
     "categoryId": "sports",
     "word": "Surfe",
-    "hint": "Espera",
+    "hint": "Prancha",
     "difficulty": "easy"
   },
   {
     "id": "sports-009",
     "categoryId": "sports",
     "word": "Skate",
-    "hint": "Equilíbrio",
+    "hint": "Rodinhas",
     "difficulty": "easy"
   },
   {
     "id": "sports-010",
     "categoryId": "sports",
     "word": "Judô",
-    "hint": "Respeito",
+    "hint": "Quimono",
     "difficulty": "easy"
   },
   {
     "id": "sports-011",
     "categoryId": "sports",
     "word": "Karatê",
-    "hint": "Disciplina",
+    "hint": "Faixa preta",
     "difficulty": "easy"
   },
   {
     "id": "sports-012",
     "categoryId": "sports",
     "word": "Boxe",
-    "hint": "Defesa",
+    "hint": "Luvas",
     "difficulty": "easy"
   },
   {
     "id": "sports-013",
     "categoryId": "sports",
     "word": "Ginástica artística",
-    "hint": "Controle",
+    "hint": "Trave",
     "difficulty": "easy"
   },
   {
     "id": "sports-014",
     "categoryId": "sports",
     "word": "Handebol",
-    "hint": "Velocidade",
+    "hint": "Sete metros",
     "difficulty": "easy"
   },
   {
     "id": "sports-015",
     "categoryId": "sports",
     "word": "Futsal",
-    "hint": "Proximidade",
+    "hint": "Quadra",
     "difficulty": "easy"
   },
   {
     "id": "sports-016",
     "categoryId": "sports",
     "word": "Tênis de mesa",
-    "hint": "Reflexo",
+    "hint": "Pingue-pongue",
     "difficulty": "easy"
   },
   {
     "id": "sports-017",
     "categoryId": "sports",
     "word": "Badminton",
-    "hint": "Leveza",
+    "hint": "Peteca",
     "difficulty": "medium"
   },
   {
     "id": "sports-018",
     "categoryId": "sports",
     "word": "Rúgbi",
-    "hint": "Avanço",
+    "hint": "Bola oval",
     "difficulty": "medium"
   },
   {
     "id": "sports-019",
     "categoryId": "sports",
     "word": "Beisebol",
-    "hint": "Antecipação",
+    "hint": "Taco",
     "difficulty": "medium"
   },
   {
     "id": "sports-020",
     "categoryId": "sports",
     "word": "Futebol americano",
-    "hint": "Estratégia",
+    "hint": "Touchdown",
     "difficulty": "medium"
   },
   {
     "id": "sports-021",
     "categoryId": "sports",
     "word": "Hóquei no gelo",
-    "hint": "Deslizar",
+    "hint": "Disco",
     "difficulty": "medium"
   },
   {
     "id": "sports-022",
     "categoryId": "sports",
     "word": "Polo aquático",
-    "hint": "Resistência",
+    "hint": "Touca",
     "difficulty": "medium"
   },
   {
     "id": "sports-023",
     "categoryId": "sports",
     "word": "Remo",
-    "hint": "Cadência",
+    "hint": "Regata",
     "difficulty": "medium"
   },
   {
     "id": "sports-024",
     "categoryId": "sports",
     "word": "Canoagem",
-    "hint": "Travessia",
+    "hint": "Caiaque",
     "difficulty": "medium"
   },
   {
     "id": "sports-025",
     "categoryId": "sports",
     "word": "Vela",
-    "hint": "Direção",
+    "hint": "Vento",
     "difficulty": "medium"
   },
   {
     "id": "sports-026",
     "categoryId": "sports",
     "word": "Escalada",
-    "hint": "Confiança",
+    "hint": "Paredão",
     "difficulty": "medium"
   },
   {
     "id": "sports-027",
     "categoryId": "sports",
     "word": "Esgrima",
-    "hint": "Precisão",
+    "hint": "Florete",
     "difficulty": "medium"
   },
   {
     "id": "sports-028",
     "categoryId": "sports",
     "word": "Tiro com arco",
-    "hint": "Concentração",
+    "hint": "Alvo",
     "difficulty": "medium"
   },
   {
     "id": "sports-029",
     "categoryId": "sports",
     "word": "Salto com vara",
-    "hint": "Impulso",
+    "hint": "Sarrafo",
     "difficulty": "medium"
   },
   {
     "id": "sports-030",
     "categoryId": "sports",
     "word": "Arremesso de peso",
-    "hint": "Explosão",
+    "hint": "Bola de ferro",
     "difficulty": "medium"
   },
   {
     "id": "sports-031",
     "categoryId": "sports",
     "word": "Triatlo",
-    "hint": "Transição",
+    "hint": "Três provas",
     "difficulty": "medium"
   },
   {
     "id": "sports-032",
     "categoryId": "sports",
     "word": "Maratona",
-    "hint": "Constância",
+    "hint": "42 km",
     "difficulty": "medium"
   },
   {
     "id": "sports-033",
     "categoryId": "sports",
     "word": "Curling",
-    "hint": "Caminho",
+    "hint": "Pedra no gelo",
     "difficulty": "hard"
   },
   {
     "id": "sports-034",
     "categoryId": "sports",
     "word": "Críquete",
-    "hint": "Paciência",
+    "hint": "Inglaterra",
     "difficulty": "hard"
   },
   {
     "id": "sports-035",
     "categoryId": "sports",
     "word": "Squash",
-    "hint": "Reação",
+    "hint": "Paredes",
     "difficulty": "hard"
   },
   {
     "id": "sports-036",
     "categoryId": "sports",
     "word": "Pentatlo moderno",
-    "hint": "Versatilidade",
+    "hint": "Cinco provas",
     "difficulty": "hard"
   },
   {
     "id": "sports-037",
     "categoryId": "sports",
     "word": "Hipismo",
-    "hint": "Sintonia",
+    "hint": "Obstáculos",
     "difficulty": "hard"
   },
   {
     "id": "sports-038",
     "categoryId": "sports",
     "word": "Biatlo",
-    "hint": "Contraste",
+    "hint": "Esqui e tiro",
     "difficulty": "hard"
   },
   {
     "id": "sports-039",
     "categoryId": "sports",
     "word": "Halterofilismo",
-    "hint": "Técnica",
+    "hint": "Barra",
     "difficulty": "hard"
   },
   {
     "id": "sports-040",
     "categoryId": "sports",
     "word": "Goalball",
-    "hint": "Escuta",
+    "hint": "Guizo",
     "difficulty": "hard"
   },
   {
     "id": "brazil-001",
     "categoryId": "brazil",
     "word": "Carnaval",
-    "hint": "Expressão",
+    "hint": "Fantasia",
     "difficulty": "easy"
   },
   {
     "id": "brazil-002",
     "categoryId": "brazil",
     "word": "Festa Junina",
-    "hint": "Encontro",
+    "hint": "Quadrilha",
     "difficulty": "easy"
   },
   {
     "id": "brazil-003",
     "categoryId": "brazil",
     "word": "Samba",
-    "hint": "Comunidade",
+    "hint": "Cavaquinho",
     "difficulty": "easy"
   },
   {
     "id": "brazil-004",
     "categoryId": "brazil",
     "word": "Forró",
-    "hint": "Parceria",
+    "hint": "Sanfona",
     "difficulty": "easy"
   },
   {
     "id": "brazil-005",
     "categoryId": "brazil",
     "word": "Bossa nova",
-    "hint": "Suavidade",
+    "hint": "Garota de Ipanema",
     "difficulty": "easy"
   },
   {
     "id": "brazil-006",
     "categoryId": "brazil",
     "word": "Frevo",
-    "hint": "Energia",
+    "hint": "Sombrinha",
     "difficulty": "easy"
   },
   {
     "id": "brazil-007",
     "categoryId": "brazil",
     "word": "Capoeira",
-    "hint": "Roda",
+    "hint": "Berimbau",
     "difficulty": "easy"
   },
   {
     "id": "brazil-008",
     "categoryId": "brazil",
     "word": "Saci",
-    "hint": "Travessura",
+    "hint": "Uma perna",
     "difficulty": "easy"
   },
   {
     "id": "brazil-009",
     "categoryId": "brazil",
     "word": "Curupira",
-    "hint": "Proteção",
+    "hint": "Pés virados",
     "difficulty": "easy"
   },
   {
     "id": "brazil-010",
     "categoryId": "brazil",
     "word": "Iara",
-    "hint": "Mistério",
+    "hint": "Sereia",
     "difficulty": "easy"
   },
   {
     "id": "brazil-011",
     "categoryId": "brazil",
     "word": "Bumba meu boi",
-    "hint": "Renovação",
+    "hint": "Maranhão",
     "difficulty": "easy"
   },
   {
     "id": "brazil-012",
     "categoryId": "brazil",
     "word": "Literatura de cordel",
-    "hint": "Voz",
+    "hint": "Varal",
     "difficulty": "easy"
   },
   {
     "id": "brazil-013",
     "categoryId": "brazil",
     "word": "Turma da Mônica",
-    "hint": "Amizade",
+    "hint": "Dentuça",
     "difficulty": "easy"
   },
   {
     "id": "brazil-014",
     "categoryId": "brazil",
     "word": "Mauricio de Sousa",
-    "hint": "Imaginação",
+    "hint": "Gibis",
     "difficulty": "easy"
   },
   {
     "id": "brazil-015",
     "categoryId": "brazil",
     "word": "Chico Bento",
-    "hint": "Simplicidade",
+    "hint": "Roça",
     "difficulty": "easy"
   },
   {
     "id": "brazil-016",
     "categoryId": "brazil",
     "word": "Pelé",
-    "hint": "Legado",
+    "hint": "Camisa 10",
     "difficulty": "easy"
   },
   {
     "id": "brazil-017",
     "categoryId": "brazil",
     "word": "Ayrton Senna",
-    "hint": "Determinação",
+    "hint": "Fórmula 1",
     "difficulty": "medium"
   },
   {
     "id": "brazil-018",
     "categoryId": "brazil",
     "word": "Tarsila do Amaral",
-    "hint": "Cores",
+    "hint": "Abaporu",
     "difficulty": "medium"
   },
   {
     "id": "brazil-019",
     "categoryId": "brazil",
     "word": "Cândido Portinari",
-    "hint": "Cotidiano",
+    "hint": "Retirantes",
     "difficulty": "medium"
   },
   {
     "id": "brazil-020",
     "categoryId": "brazil",
     "word": "Oscar Niemeyer",
-    "hint": "Curvas",
+    "hint": "Concreto",
     "difficulty": "medium"
   },
   {
     "id": "brazil-021",
     "categoryId": "brazil",
     "word": "Machado de Assis",
-    "hint": "Ironia",
+    "hint": "Capitu",
     "difficulty": "medium"
   },
   {
     "id": "brazil-022",
     "categoryId": "brazil",
     "word": "Clarice Lispector",
-    "hint": "Interior",
+    "hint": "Macabéa",
     "difficulty": "medium"
   },
   {
     "id": "brazil-023",
     "categoryId": "brazil",
     "word": "Cecília Meireles",
-    "hint": "Sensibilidade",
+    "hint": "Ou isto ou aquilo",
     "difficulty": "medium"
   },
   {
     "id": "brazil-024",
     "categoryId": "brazil",
     "word": "Patativa do Assaré",
-    "hint": "Raízes",
+    "hint": "Sertão",
     "difficulty": "medium"
   },
   {
     "id": "brazil-025",
     "categoryId": "brazil",
     "word": "Luiz Gonzaga",
-    "hint": "Saudade",
+    "hint": "Asa Branca",
     "difficulty": "medium"
   },
   {
     "id": "brazil-026",
     "categoryId": "brazil",
     "word": "Pixinguinha",
-    "hint": "Encontro",
+    "hint": "Choro",
     "difficulty": "medium"
   },
   {
     "id": "brazil-027",
     "categoryId": "brazil",
     "word": "Chiquinha Gonzaga",
-    "hint": "Ousadia",
+    "hint": "Maestrina",
     "difficulty": "medium"
   },
   {
     "id": "brazil-028",
     "categoryId": "brazil",
     "word": "Tom Jobim",
-    "hint": "Paisagem",
+    "hint": "Piano",
     "difficulty": "medium"
   },
   {
     "id": "brazil-029",
     "categoryId": "brazil",
     "word": "Maracatu",
-    "hint": "Cortejo",
+    "hint": "Alfaia",
     "difficulty": "medium"
   },
   {
     "id": "brazil-030",
     "categoryId": "brazil",
     "word": "Congada",
-    "hint": "Memória",
+    "hint": "Reis do Congo",
     "difficulty": "medium"
   },
   {
     "id": "brazil-031",
     "categoryId": "brazil",
     "word": "Carimbó",
-    "hint": "Movimento",
+    "hint": "Pará",
     "difficulty": "medium"
   },
   {
     "id": "brazil-032",
     "categoryId": "brazil",
     "word": "Catira",
-    "hint": "Sintonia",
+    "hint": "Palmas e sapateado",
     "difficulty": "medium"
   },
   {
     "id": "brazil-033",
     "categoryId": "brazil",
     "word": "Jongo",
-    "hint": "Ancestralidade",
+    "hint": "Tambores",
     "difficulty": "hard"
   },
   {
     "id": "brazil-034",
     "categoryId": "brazil",
     "word": "Coco de roda",
-    "hint": "Resposta",
+    "hint": "Alagoas",
     "difficulty": "hard"
   },
   {
     "id": "brazil-035",
     "categoryId": "brazil",
     "word": "Ciranda",
-    "hint": "Partilha",
+    "hint": "Roda na praia",
     "difficulty": "hard"
   },
   {
     "id": "brazil-036",
     "categoryId": "brazil",
     "word": "Reisado",
-    "hint": "Visita",
+    "hint": "Seis de janeiro",
     "difficulty": "hard"
   },
   {
     "id": "brazil-037",
     "categoryId": "brazil",
     "word": "Xilogravura",
-    "hint": "Marcas",
+    "hint": "Entalhe",
     "difficulty": "hard"
   },
   {
     "id": "brazil-038",
     "categoryId": "brazil",
     "word": "Renda de bilro",
-    "hint": "Paciência",
+    "hint": "Rendeiras",
     "difficulty": "hard"
   },
   {
     "id": "brazil-039",
     "categoryId": "brazil",
     "word": "Festival de Parintins",
-    "hint": "Celebração",
+    "hint": "Garantido e Caprichoso",
     "difficulty": "hard"
   },
   {
     "id": "brazil-040",
     "categoryId": "brazil",
     "word": "Semana de Arte Moderna",
-    "hint": "Ruptura",
+    "hint": "1922",
     "difficulty": "hard"
   }
 ]

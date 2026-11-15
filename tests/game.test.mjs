@@ -163,3 +163,16 @@ test('ranking sorts by points then name, ignores inherited keys; corrupted score
   assert.deepEqual(cleanScores([1,2]),{});
   assert.deepEqual(cleanScores(null),{});
 });
+test('impostor hints are specific: unique per category and used at most twice in the catalog', () => {
+  const perCategory = new Map(), global = new Map();
+  for (const entry of entries) {
+    const key = normalize(entry.hint);
+    const inCategory = perCategory.get(entry.categoryId) ?? new Map();
+    perCategory.set(entry.categoryId, inCategory);
+    inCategory.set(key, [...(inCategory.get(key) ?? []), entry.word]);
+    global.set(key, [...(global.get(key) ?? []), entry.word]);
+  }
+  const repeated = [...perCategory].flatMap(([category, hints]) => [...hints].filter(([, words]) => words.length > 1).map(([hint, words]) => `${category}: ${hint} <- ${words.join(', ')}`));
+  assert.deepEqual(repeated, []);
+  assert.deepEqual([...global].filter(([, words]) => words.length > 2).map(([hint, words]) => `${hint} (${words.length})`), []);
+});

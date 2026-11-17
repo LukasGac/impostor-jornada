@@ -12,6 +12,7 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./upgrade.css">
   <title>Impostor da Jornada</title>
 </head>
 <body>
@@ -23,12 +24,13 @@
     </button>
     <div class="header-actions"><span id="offline-status" class="status" role="status">Preparando offline…</span><button class="icon-button" data-action="help" aria-label="Como jogar">?</button></div>
   </header>
+  <section id="storage-warning" class="storage-warning" role="status" hidden></section>
   <main id="app" class="app" aria-live="off"><p class="loading">Preparando a próxima suspeita…</p></main>
-  <footer class="footer"><span>Feito para reunir a turma.</span><button class="text-button" data-action="install">Instalar no iPhone ↗</button></footer>
+  <footer class="footer"><span>Feito para reunir a turma.</span><button class="text-button" data-action="settings">Ajustes e backup</button><button class="text-button" data-action="install">Instalar no iPhone ↗</button></footer>
   <div id="toast" class="toast" role="status" hidden></div>
-  <dialog id="modal"><form method="dialog"><div id="modal-content"></div><div class="dialog-actions"><button value="cancel" class="secondary">Cancelar</button><button id="modal-confirm" value="confirm" class="primary">Confirmar</button></div></form></dialog>
+  <dialog id="modal" aria-labelledby="modal-title" aria-describedby="modal-description"><form method="dialog"><div id="modal-content"></div><div class="dialog-actions"><button value="cancel" class="secondary">Cancelar</button><button id="modal-confirm" value="confirm" class="primary">Confirmar</button></div></form></dialog>
   <input id="import-file" type="file" accept="application/json,.json" hidden>
   <noscript>Ative o JavaScript no Safari para jogar. Nenhuma conta é necessária.</noscript>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./main.js"></script>
 </body>
 </html>

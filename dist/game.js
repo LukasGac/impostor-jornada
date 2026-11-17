@@ -25,21 +25,22 @@ export function playerNames(names) {
   return result;
 }
 
-export function eligibleEntries(entries, categories, levels) {
+export function eligibleEntries(entries, categories, levels, hiddenWords = []) {
   const seen = new Set();
+  const hidden = new Set(hiddenWords);
   return entries.filter(entry => {
     const key = normalize(entry.word);
-    if (!categories.includes(entry.categoryId) || !levels.includes(entry.difficulty) || seen.has(key)) return false;
+    if (!categories.includes(entry.categoryId) || !levels.includes(entry.difficulty) || seen.has(key) || hidden.has(key)) return false;
     seen.add(key);
     return true;
   });
 }
 
-export function createRound({ entries, categories, levels, names, hints, usedWords = [], number = 1, impostorCount = 1, categoryNames = {} }, pick = randomIndex) {
+export function createRound({ entries, categories, levels, names, hints, usedWords = [], number = 1, impostorCount = 1, categoryNames = {}, categoryMix = 'proportional', roleHistory = null, hiddenWords = [] }, pick = randomIndex) {
   const players = playerNames(names);
   if (![1, 2].includes(impostorCount)) throw new Error('Escolha 1 ou 2 impostores.');
   if (impostorCount > impostorLimit(players.length)) throw new Error('Dois impostores exigem pelo menos 7 jogadores.');
-  const eligible = eligibleEntries(entries, categories, levels);
+  const eligible = eligibleEntries(entries, categories, levels, hiddenWords);
   if (!eligible.length) throw new Error('Nenhuma palavra nesses filtros. Escolha outra categoria ou dificuldade.');
   let history = new Set(usedWords);
   let available = eligible.filter(entry => !history.has(normalize(entry.word)));
@@ -48,17 +49,35 @@ export function createRound({ entries, categories, levels, names, hints, usedWor
     for (const entry of eligible) history.delete(normalize(entry.word));
     available = eligible;
   }
-  const entry = available[pick(available.length)];
+  let pool = available;
+  if (categoryMix === 'balanced') {
+    const categories = [...new Set(available.map(entry => entry.categoryId))];
+    const selected = categories[pick(categories.length)];
+    pool = available.filter(entry => entry.categoryId === selected);
+  }
+  const entry = pool[pick(pool.length)];
   history.add(normalize(entry.word));
   const category = Object.hasOwn(categoryNames, entry.categoryId) ? String(categoryNames[entry.categoryId]).slice(0, 60) : '';
   return {
     round: {
       players, word: entry.word, hint: entry.hint, entryId: entry.id, category,
-      impostors: pickDistinct(impostorCount, players.length, pick), starter: pick(players.length), hints: Boolean(hints),
+      impostors: roleHistory ? pickBalanced(impostorCount, players.length, roleHistory, pick) : pickDistinct(impostorCount, players.length, pick), starter: pick(players.length), hints: Boolean(hints),
       cursor: 0, phase: 'pass', number, restarted, outcome: null,
     },
     usedWords: [...history],
   };
+}
+
+export function pickBalanced(count, total, history, pick = randomIndex) {
+  const pool = Array.from({ length: total }, (_, index) => ({ index, weight: Math.max(1, Math.round(10000 / (1 + history.slice(-10).filter(list => list.includes(index)).length))) }));
+  const chosen = [];
+  for (let n = 0; n < count; n++) {
+    let ticket = pick(pool.reduce((sum, entry) => sum + entry.weight, 0));
+    let index = 0;
+    while (ticket >= pool[index].weight) ticket -= pool[index++].weight;
+    chosen.push(pool.splice(index, 1)[0].index);
+  }
+  return chosen.sort((a, b) => a - b);
 }
 
 export function roleFor(round, index) {

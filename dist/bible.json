@@ -3,7 +3,7 @@
     "id": "bible-001",
     "categoryId": "bible",
     "word": "Noé",
-    "hint": "Animais",
+    "hint": "Madeira",
     "difficulty": "easy",
     "reference": "Gn 6–9"
   },
@@ -11,7 +11,7 @@
     "id": "bible-002",
     "categoryId": "bible",
     "word": "Moisés",
-    "hint": "Faraó",
+    "hint": "Descalço",
     "difficulty": "easy",
     "reference": "Ex 3–14"
   },
@@ -19,7 +19,7 @@
     "id": "bible-003",
     "categoryId": "bible",
     "word": "Abraão",
-    "hint": "Estrelas",
+    "hint": "Tenda",
     "difficulty": "easy",
     "reference": "Gn 12–22"
   },
@@ -27,7 +27,7 @@
     "id": "bible-004",
     "categoryId": "bible",
     "word": "Sara",
-    "hint": "Riso",
+    "hint": "Visita",
     "difficulty": "easy",
     "reference": "Gn 18; 21"
   },
@@ -35,7 +35,7 @@
     "id": "bible-005",
     "categoryId": "bible",
     "word": "Adão",
-    "hint": "Costela",
+    "hint": "Terra",
     "difficulty": "easy",
     "reference": "Gn 2–3"
   },
@@ -43,7 +43,7 @@
     "id": "bible-006",
     "categoryId": "bible",
     "word": "Eva",
-    "hint": "Fruto",
+    "hint": "Árvore frutífera",
     "difficulty": "easy",
     "reference": "Gn 2–3"
   },
@@ -51,7 +51,7 @@
     "id": "bible-007",
     "categoryId": "bible",
     "word": "Caim",
-    "hint": "Marca",
+    "hint": "Campo",
     "difficulty": "easy",
     "reference": "Gn 4"
   },
@@ -59,7 +59,7 @@
     "id": "bible-008",
     "categoryId": "bible",
     "word": "Abel",
-    "hint": "Rebanho",
+    "hint": "Oferta",
     "difficulty": "easy",
     "reference": "Gn 4"
   },
@@ -67,15 +67,15 @@
     "id": "bible-009",
     "categoryId": "bible",
     "word": "Davi",
-    "hint": "Harpa",
+    "hint": "Música",
     "difficulty": "easy",
-    "reference": "1Sm 17"
+    "reference": "1Sm 16,14–23"
   },
   {
     "id": "bible-010",
     "categoryId": "bible",
     "word": "Golias",
-    "hint": "Gigante",
+    "hint": "Armadura",
     "difficulty": "easy",
     "reference": "1Sm 17"
   },
@@ -83,15 +83,15 @@
     "id": "bible-011",
     "categoryId": "bible",
     "word": "Salomão",
-    "hint": "Templo",
+    "hint": "Construção",
     "difficulty": "easy",
-    "reference": "1Rs 3"
+    "reference": "1Rs 5–8"
   },
   {
     "id": "bible-012",
     "categoryId": "bible",
     "word": "Sansão",
-    "hint": "Cabelo",
+    "hint": "Cordas",
     "difficulty": "easy",
     "reference": "Jz 13–16"
   },
@@ -99,23 +99,23 @@
     "id": "bible-013",
     "categoryId": "bible",
     "word": "Dalila",
-    "hint": "Tesoura",
+    "hint": "Tranças",
     "difficulty": "easy",
-    "reference": "Jz 16"
+    "reference": "Jz 16,4–20"
   },
   {
     "id": "bible-014",
     "categoryId": "bible",
     "word": "Jonas",
-    "hint": "Baleia",
+    "hint": "Embarcação",
     "difficulty": "easy",
-    "reference": "Jn 1–4"
+    "reference": "Jn 1–2"
   },
   {
     "id": "bible-015",
     "categoryId": "bible",
     "word": "Daniel",
-    "hint": "Leões",
+    "hint": "Palácio",
     "difficulty": "easy",
     "reference": "Dn 6"
   },
@@ -123,15 +123,15 @@
     "id": "bible-016",
     "categoryId": "bible",
     "word": "José do Egito",
-    "hint": "Túnica",
+    "hint": "Sonhos",
     "difficulty": "easy",
-    "reference": "Gn 37–45"
+    "reference": "Gn 37; 40–41"
   },
   {
     "id": "bible-017",
     "categoryId": "bible",
     "word": "Maria, mãe de Jesus",
-    "hint": "Magnificat",
+    "hint": "Visitação",
     "difficulty": "easy",
     "reference": "Lc 1–2"
   },
@@ -139,15 +139,15 @@
     "id": "bible-018",
     "categoryId": "bible",
     "word": "Jesus",
-    "hint": "Nazareno",
+    "hint": "Parábolas",
     "difficulty": "easy",
-    "reference": "Lc 4,16–21"
+    "reference": "Mt 13"
   },
   {
     "id": "bible-019",
     "categoryId": "bible",
     "word": "José de Nazaré",
-    "hint": "Carpinteiro",
+    "hint": "Viagem",
     "difficulty": "easy",
     "reference": "Mt 1–2"
   },
@@ -155,7 +155,7 @@
     "id": "bible-020",
     "categoryId": "bible",
     "word": "João Batista",
-    "hint": "Gafanhotos",
+    "hint": "Margens do rio",
     "difficulty": "easy",
     "reference": "Mt 3"
   },
@@ -163,31 +163,31 @@
     "id": "bible-021",
     "categoryId": "bible",
     "word": "Pedro",
-    "hint": "Chaves",
+    "hint": "Barco",
     "difficulty": "easy",
-    "reference": "Lc 22; Jo 21"
+    "reference": "Lc 5,1–11; Jo 21"
   },
   {
     "id": "bible-022",
     "categoryId": "bible",
     "word": "Paulo",
-    "hint": "Cartas",
+    "hint": "Estradas",
     "difficulty": "easy",
-    "reference": "At 9"
+    "reference": "At 13–28"
   },
   {
     "id": "bible-023",
     "categoryId": "bible",
     "word": "Judas Iscariotes",
-    "hint": "Moedas",
+    "hint": "Bolsa",
     "difficulty": "easy",
-    "reference": "Mt 26"
+    "reference": "Jo 12,6; 13,29"
   },
   {
     "id": "bible-024",
     "categoryId": "bible",
     "word": "Tomé",
-    "hint": "Chagas",
+    "hint": "Mãos",
     "difficulty": "easy",
     "reference": "Jo 20"
   },
@@ -195,23 +195,23 @@
     "id": "bible-025",
     "categoryId": "bible",
     "word": "Marta",
-    "hint": "Cozinha",
+    "hint": "Mesa",
     "difficulty": "easy",
-    "reference": "Lc 10,38–42"
+    "reference": "Lc 10,38–42; Jo 12,1–2"
   },
   {
     "id": "bible-026",
     "categoryId": "bible",
     "word": "Maria de Betânia",
-    "hint": "Perfume",
+    "hint": "Óleo perfumado",
     "difficulty": "easy",
-    "reference": "Lc 10,38–42"
+    "reference": "Jo 12,1–8"
   },
   {
     "id": "bible-027",
     "categoryId": "bible",
     "word": "Lázaro",
-    "hint": "Quatro dias",
+    "hint": "Faixas",
     "difficulty": "easy",
     "reference": "Jo 11"
   },
@@ -219,7 +219,7 @@
     "id": "bible-028",
     "categoryId": "bible",
     "word": "Zaqueu",
-    "hint": "Árvore",
+    "hint": "Multidão",
     "difficulty": "easy",
     "reference": "Lc 19,1–10"
   },
@@ -227,7 +227,7 @@
     "id": "bible-029",
     "categoryId": "bible",
     "word": "Maria Madalena",
-    "hint": "Jardineiro",
+    "hint": "Madrugada",
     "difficulty": "easy",
     "reference": "Jo 20"
   },
@@ -235,7 +235,7 @@
     "id": "bible-030",
     "categoryId": "bible",
     "word": "Isabel",
-    "hint": "Prima",
+    "hint": "Casa acolhedora",
     "difficulty": "easy",
     "reference": "Lc 1"
   },
@@ -243,7 +243,7 @@
     "id": "bible-031",
     "categoryId": "bible",
     "word": "Belém",
-    "hint": "Cidade de Davi",
+    "hint": "Hospedagem",
     "difficulty": "easy",
     "reference": "Lc 2"
   },
@@ -251,7 +251,7 @@
     "id": "bible-032",
     "categoryId": "bible",
     "word": "Nazaré",
-    "hint": "Infância",
+    "hint": "Aldeia",
     "difficulty": "easy",
     "reference": "Lc 2,39–52"
   },
@@ -259,7 +259,7 @@
     "id": "bible-033",
     "categoryId": "bible",
     "word": "Jerusalém",
-    "hint": "Ramos",
+    "hint": "Peregrinos",
     "difficulty": "easy",
     "reference": "Lc 19"
   },
@@ -267,7 +267,7 @@
     "id": "bible-034",
     "categoryId": "bible",
     "word": "Rio Jordão",
-    "hint": "Batismo",
+    "hint": "Margem",
     "difficulty": "easy",
     "reference": "Mt 3"
   },
@@ -275,7 +275,7 @@
     "id": "bible-035",
     "categoryId": "bible",
     "word": "Mar Vermelho",
-    "hint": "Carruagens",
+    "hint": "Caminho aberto",
     "difficulty": "easy",
     "reference": "Ex 14"
   },
@@ -283,7 +283,7 @@
     "id": "bible-036",
     "categoryId": "bible",
     "word": "Egito",
-    "hint": "Pirâmides",
+    "hint": "Tijolos",
     "difficulty": "easy",
     "reference": "Ex 12–14"
   },
@@ -291,7 +291,7 @@
     "id": "bible-037",
     "categoryId": "bible",
     "word": "Deserto",
-    "hint": "Quarenta anos",
+    "hint": "Areia",
     "difficulty": "easy",
     "reference": "Ex 16"
   },
@@ -299,15 +299,15 @@
     "id": "bible-038",
     "categoryId": "bible",
     "word": "Jardim do Éden",
-    "hint": "Serpente",
+    "hint": "Rios",
     "difficulty": "easy",
-    "reference": "Gn 2"
+    "reference": "Gn 2,10–14"
   },
   {
     "id": "bible-039",
     "categoryId": "bible",
     "word": "Arca de Noé",
-    "hint": "Pares",
+    "hint": "Abrigo",
     "difficulty": "easy",
     "reference": "Gn 6–9"
   },
@@ -315,7 +315,7 @@
     "id": "bible-040",
     "categoryId": "bible",
     "word": "Maná",
-    "hint": "Pão do céu",
+    "hint": "Orvalho",
     "difficulty": "easy",
     "reference": "Ex 16"
   },
@@ -323,7 +323,7 @@
     "id": "bible-041",
     "categoryId": "bible",
     "word": "Sarça ardente",
-    "hint": "Sandálias",
+    "hint": "Fogo",
     "difficulty": "easy",
     "reference": "Ex 3"
   },
@@ -331,7 +331,7 @@
     "id": "bible-042",
     "categoryId": "bible",
     "word": "Tábuas da Lei",
-    "hint": "Pedra",
+    "hint": "Pedra gravada",
     "difficulty": "easy",
     "reference": "Ex 31,18"
   },
@@ -339,7 +339,7 @@
     "id": "bible-043",
     "categoryId": "bible",
     "word": "Estrela de Belém",
-    "hint": "Magos",
+    "hint": "Noite iluminada",
     "difficulty": "easy",
     "reference": "Mt 2"
   },
@@ -347,7 +347,7 @@
     "id": "bible-044",
     "categoryId": "bible",
     "word": "Manjedoura",
-    "hint": "Feno",
+    "hint": "Recém-nascido",
     "difficulty": "easy",
     "reference": "Lc 2"
   },
@@ -355,7 +355,7 @@
     "id": "bible-045",
     "categoryId": "bible",
     "word": "Cruz",
-    "hint": "Calvário",
+    "hint": "Madeiro",
     "difficulty": "easy",
     "reference": "Jo 19"
   },
@@ -363,7 +363,7 @@
     "id": "bible-046",
     "categoryId": "bible",
     "word": "Túmulo vazio",
-    "hint": "Lençóis",
+    "hint": "Amanhecer",
     "difficulty": "easy",
     "reference": "Jo 20"
   },
@@ -371,7 +371,7 @@
     "id": "bible-047",
     "categoryId": "bible",
     "word": "Dilúvio",
-    "hint": "Chuva",
+    "hint": "Águas",
     "difficulty": "easy",
     "reference": "Gn 6–9"
   },
@@ -379,7 +379,7 @@
     "id": "bible-048",
     "categoryId": "bible",
     "word": "Criação",
-    "hint": "Sete dias",
+    "hint": "Luz",
     "difficulty": "easy",
     "reference": "Gn 1"
   },
@@ -387,7 +387,7 @@
     "id": "bible-049",
     "categoryId": "bible",
     "word": "Multiplicação dos pães",
-    "hint": "Peixes",
+    "hint": "Cestos",
     "difficulty": "easy",
     "reference": "Mc 6,30–44"
   },
@@ -395,7 +395,7 @@
     "id": "bible-050",
     "categoryId": "bible",
     "word": "Bodas de Caná",
-    "hint": "Vinho",
+    "hint": "Festa",
     "difficulty": "easy",
     "reference": "Jo 2,1–11"
   },
@@ -403,7 +403,7 @@
     "id": "bible-051",
     "categoryId": "bible",
     "word": "Última Ceia",
-    "hint": "Cálice",
+    "hint": "Pão repartido",
     "difficulty": "easy",
     "reference": "Lc 22,14–20"
   },
@@ -411,7 +411,7 @@
     "id": "bible-052",
     "categoryId": "bible",
     "word": "Ressurreição",
-    "hint": "Terceiro dia",
+    "hint": "Vida nova",
     "difficulty": "easy",
     "reference": "Mt 28"
   },
@@ -419,7 +419,7 @@
     "id": "bible-053",
     "categoryId": "bible",
     "word": "Bom samaritano",
-    "hint": "Estrada",
+    "hint": "Ferido",
     "difficulty": "easy",
     "reference": "Lc 10,25–37"
   },
@@ -427,7 +427,7 @@
     "id": "bible-054",
     "categoryId": "bible",
     "word": "Filho pródigo",
-    "hint": "Porcos",
+    "hint": "Banquete",
     "difficulty": "easy",
     "reference": "Lc 15,11–32"
   },
@@ -435,7 +435,7 @@
     "id": "bible-055",
     "categoryId": "bible",
     "word": "Ovelha perdida",
-    "hint": "Noventa e nove",
+    "hint": "Procura",
     "difficulty": "easy",
     "reference": "Lc 15,1–7"
   },
@@ -443,7 +443,7 @@
     "id": "bible-056",
     "categoryId": "bible",
     "word": "Bom pastor",
-    "hint": "Cajado",
+    "hint": "Porta",
     "difficulty": "easy",
     "reference": "Jo 10"
   },
@@ -451,7 +451,7 @@
     "id": "bible-057",
     "categoryId": "bible",
     "word": "Semeador",
-    "hint": "Espinhos",
+    "hint": "Sementes",
     "difficulty": "easy",
     "reference": "Mt 13,1–23"
   },
@@ -459,7 +459,7 @@
     "id": "bible-058",
     "categoryId": "bible",
     "word": "Dez mandamentos",
-    "hint": "Não roubarás",
+    "hint": "Monte",
     "difficulty": "easy",
     "reference": "Ex 20"
   },
@@ -467,7 +467,7 @@
     "id": "bible-059",
     "categoryId": "bible",
     "word": "Bem-aventuranças",
-    "hint": "Sermão",
+    "hint": "Colina",
     "difficulty": "easy",
     "reference": "Mt 5,1–12"
   },
@@ -475,7 +475,7 @@
     "id": "bible-060",
     "categoryId": "bible",
     "word": "Monte Sinai",
-    "hint": "Trovões",
+    "hint": "Nuvens",
     "difficulty": "easy",
     "reference": "Ex 19"
   },
@@ -483,7 +483,7 @@
     "id": "bible-061",
     "categoryId": "bible",
     "word": "Pescadores",
-    "hint": "Redes",
+    "hint": "Lago",
     "difficulty": "easy",
     "reference": "Mc 1,16–20"
   },
@@ -491,7 +491,7 @@
     "id": "bible-062",
     "categoryId": "bible",
     "word": "Apóstolos",
-    "hint": "Doze",
+    "hint": "Caminhada",
     "difficulty": "easy",
     "reference": "Mt 10"
   },
@@ -499,7 +499,7 @@
     "id": "bible-063",
     "categoryId": "bible",
     "word": "Evangelhos",
-    "hint": "Quatro",
+    "hint": "Testemunhas",
     "difficulty": "easy",
     "reference": "CIC 125–127"
   },
@@ -507,7 +507,7 @@
     "id": "bible-064",
     "categoryId": "bible",
     "word": "Salmos",
-    "hint": "Louvores",
+    "hint": "Harpa",
     "difficulty": "easy",
     "reference": "CIC 2585–2589"
   },
@@ -515,15 +515,15 @@
     "id": "bible-065",
     "categoryId": "bible",
     "word": "Gênesis",
-    "hint": "Primeiro livro",
+    "hint": "Famílias",
     "difficulty": "easy",
-    "reference": "Gn 1"
+    "reference": "Gn 12–50"
   },
   {
     "id": "bible-066",
     "categoryId": "bible",
     "word": "Êxodo",
-    "hint": "Pragas",
+    "hint": "Travessias",
     "difficulty": "easy",
     "reference": "Ex 1–15"
   },
@@ -531,15 +531,15 @@
     "id": "bible-067",
     "categoryId": "bible",
     "word": "Apocalipse",
-    "hint": "Selos",
+    "hint": "Visões",
     "difficulty": "easy",
-    "reference": "Ap 1–3"
+    "reference": "Ap 1; 4–5"
   },
   {
     "id": "bible-068",
     "categoryId": "bible",
     "word": "Anjo Gabriel",
-    "hint": "Anúncio",
+    "hint": "Mensagem",
     "difficulty": "easy",
     "reference": "Lc 1"
   },
@@ -547,7 +547,7 @@
     "id": "bible-069",
     "categoryId": "bible",
     "word": "Anjo Rafael",
-    "hint": "Remédio",
+    "hint": "Caminho",
     "difficulty": "easy",
     "reference": "Tb 5–12"
   },
@@ -555,7 +555,7 @@
     "id": "bible-070",
     "categoryId": "bible",
     "word": "Arco-íris",
-    "hint": "Cores",
+    "hint": "Aliança",
     "difficulty": "easy",
     "reference": "Gn 9"
   },
@@ -571,15 +571,15 @@
     "id": "bible-072",
     "categoryId": "bible",
     "word": "Jacó",
-    "hint": "Doze filhos",
+    "hint": "Travesseiro",
     "difficulty": "medium",
-    "reference": "Gn 28"
+    "reference": "Gn 28,10–22"
   },
   {
     "id": "bible-073",
     "categoryId": "bible",
     "word": "Esaú",
-    "hint": "Lentilhas",
+    "hint": "Refeição",
     "difficulty": "medium",
     "reference": "Gn 25"
   },
@@ -587,7 +587,7 @@
     "id": "bible-074",
     "categoryId": "bible",
     "word": "Rebeca",
-    "hint": "Poço",
+    "hint": "Cântaros",
     "difficulty": "medium",
     "reference": "Gn 24"
   },
@@ -595,7 +595,7 @@
     "id": "bible-075",
     "categoryId": "bible",
     "word": "Raquel",
-    "hint": "Pastora",
+    "hint": "Rebanhos",
     "difficulty": "medium",
     "reference": "Gn 29–30"
   },
@@ -603,7 +603,7 @@
     "id": "bible-076",
     "categoryId": "bible",
     "word": "Lia",
-    "hint": "Irmã mais velha",
+    "hint": "Filhos pequenos",
     "difficulty": "medium",
     "reference": "Gn 29"
   },
@@ -619,7 +619,7 @@
     "id": "bible-078",
     "categoryId": "bible",
     "word": "Miriam",
-    "hint": "Pandeiro",
+    "hint": "Dança",
     "difficulty": "medium",
     "reference": "Ex 15"
   },
@@ -627,23 +627,23 @@
     "id": "bible-079",
     "categoryId": "bible",
     "word": "Aarão",
-    "hint": "Bezerro de ouro",
+    "hint": "Sacerdócio",
     "difficulty": "medium",
-    "reference": "Ex 4"
+    "reference": "Ex 28–29"
   },
   {
     "id": "bible-080",
     "categoryId": "bible",
     "word": "Josué",
-    "hint": "Sol parado",
+    "hint": "Muralhas",
     "difficulty": "medium",
-    "reference": "Js 1"
+    "reference": "Js 6"
   },
   {
     "id": "bible-081",
     "categoryId": "bible",
     "word": "Caleb",
-    "hint": "Espiões",
+    "hint": "Exploração",
     "difficulty": "medium",
     "reference": "Nm 13–14"
   },
@@ -651,15 +651,15 @@
     "id": "bible-082",
     "categoryId": "bible",
     "word": "Rute",
-    "hint": "Espigas",
+    "hint": "Campo de cevada",
     "difficulty": "medium",
-    "reference": "Rt 1"
+    "reference": "Rt 2"
   },
   {
     "id": "bible-083",
     "categoryId": "bible",
     "word": "Noemi",
-    "hint": "Sogra",
+    "hint": "Retorno",
     "difficulty": "medium",
     "reference": "Rt 1"
   },
@@ -667,7 +667,7 @@
     "id": "bible-084",
     "categoryId": "bible",
     "word": "Booz",
-    "hint": "Colheita",
+    "hint": "Celeiro",
     "difficulty": "medium",
     "reference": "Rt 2"
   },
@@ -675,7 +675,7 @@
     "id": "bible-085",
     "categoryId": "bible",
     "word": "Samuel",
-    "hint": "Sacerdote Eli",
+    "hint": "Voz noturna",
     "difficulty": "medium",
     "reference": "1Sm 3"
   },
@@ -683,7 +683,7 @@
     "id": "bible-086",
     "categoryId": "bible",
     "word": "Ana, mãe de Samuel",
-    "hint": "Voto",
+    "hint": "Santuário",
     "difficulty": "medium",
     "reference": "1Sm 1"
   },
@@ -691,23 +691,23 @@
     "id": "bible-087",
     "categoryId": "bible",
     "word": "Saul",
-    "hint": "Lança",
+    "hint": "Trono",
     "difficulty": "medium",
-    "reference": "1Sm 15"
+    "reference": "1Sm 10–15"
   },
   {
     "id": "bible-088",
     "categoryId": "bible",
     "word": "Jônatas",
-    "hint": "Flechas",
+    "hint": "Arco",
     "difficulty": "medium",
-    "reference": "1Sm 18"
+    "reference": "1Sm 20"
   },
   {
     "id": "bible-089",
     "categoryId": "bible",
     "word": "Betsabé",
-    "hint": "Rainha-mãe",
+    "hint": "Conselho real",
     "difficulty": "medium",
     "reference": "2Sm 11; 1Rs 1–2"
   },
@@ -715,7 +715,7 @@
     "id": "bible-090",
     "categoryId": "bible",
     "word": "Natã",
-    "hint": "Corte",
+    "hint": "História contada",
     "difficulty": "medium",
     "reference": "2Sm 12"
   },
@@ -723,15 +723,15 @@
     "id": "bible-091",
     "categoryId": "bible",
     "word": "Elias",
-    "hint": "Carro de fogo",
+    "hint": "Alimento no deserto",
     "difficulty": "medium",
-    "reference": "1Rs 18"
+    "reference": "1Rs 17; 19"
   },
   {
     "id": "bible-092",
     "categoryId": "bible",
     "word": "Eliseu",
-    "hint": "Porção dobrada",
+    "hint": "Manto",
     "difficulty": "medium",
     "reference": "2Rs 2"
   },
@@ -739,7 +739,7 @@
     "id": "bible-093",
     "categoryId": "bible",
     "word": "Naamã",
-    "hint": "Mergulho",
+    "hint": "Banho",
     "difficulty": "medium",
     "reference": "2Rs 5"
   },
@@ -747,7 +747,7 @@
     "id": "bible-094",
     "categoryId": "bible",
     "word": "Jó",
-    "hint": "Feridas",
+    "hint": "Cinzas",
     "difficulty": "medium",
     "reference": "Jó 1–2"
   },
@@ -755,7 +755,7 @@
     "id": "bible-095",
     "categoryId": "bible",
     "word": "Ester",
-    "hint": "Rainha",
+    "hint": "Coroa",
     "difficulty": "medium",
     "reference": "Est 4–7"
   },
@@ -771,15 +771,15 @@
     "id": "bible-097",
     "categoryId": "bible",
     "word": "Judite",
-    "hint": "Acampamento inimigo",
+    "hint": "Tenda militar",
     "difficulty": "medium",
-    "reference": "Jt 8–13"
+    "reference": "Jt 12–13"
   },
   {
     "id": "bible-098",
     "categoryId": "bible",
     "word": "Tobias",
-    "hint": "Cachorro",
+    "hint": "Companheiro de viagem",
     "difficulty": "medium",
     "reference": "Tb 5–12"
   },
@@ -787,15 +787,15 @@
     "id": "bible-099",
     "categoryId": "bible",
     "word": "Tobit",
-    "hint": "Cegueira",
+    "hint": "Olhos",
     "difficulty": "medium",
-    "reference": "Tb 1–3"
+    "reference": "Tb 2; 11"
   },
   {
     "id": "bible-100",
     "categoryId": "bible",
     "word": "Débora",
-    "hint": "Palmeira",
+    "hint": "Julgamento",
     "difficulty": "medium",
     "reference": "Jz 4"
   },
@@ -803,15 +803,15 @@
     "id": "bible-101",
     "categoryId": "bible",
     "word": "Gedeão",
-    "hint": "Lã",
+    "hint": "Tochas",
     "difficulty": "medium",
-    "reference": "Jz 6–7"
+    "reference": "Jz 7"
   },
   {
     "id": "bible-102",
     "categoryId": "bible",
     "word": "Barac",
-    "hint": "Tabor",
+    "hint": "Batalha",
     "difficulty": "medium",
     "reference": "Jz 4"
   },
@@ -819,7 +819,7 @@
     "id": "bible-103",
     "categoryId": "bible",
     "word": "Zacarias, pai de João Batista",
-    "hint": "Tabuinha",
+    "hint": "Silêncio",
     "difficulty": "medium",
     "reference": "Lc 1"
   },
@@ -827,7 +827,7 @@
     "id": "bible-104",
     "categoryId": "bible",
     "word": "Simeão",
-    "hint": "Ancião",
+    "hint": "Bebê no colo",
     "difficulty": "medium",
     "reference": "Lc 2,25–35"
   },
@@ -835,7 +835,7 @@
     "id": "bible-105",
     "categoryId": "bible",
     "word": "Ana, a profetisa",
-    "hint": "Viúva",
+    "hint": "Jejum",
     "difficulty": "medium",
     "reference": "Lc 2,36–38"
   },
@@ -843,7 +843,7 @@
     "id": "bible-106",
     "categoryId": "bible",
     "word": "Nicodemos",
-    "hint": "Noite",
+    "hint": "Conversa reservada",
     "difficulty": "medium",
     "reference": "Jo 3"
   },
@@ -851,7 +851,7 @@
     "id": "bible-107",
     "categoryId": "bible",
     "word": "Barrabás",
-    "hint": "Prisioneiro",
+    "hint": "Libertação",
     "difficulty": "medium",
     "reference": "Mt 27"
   },
@@ -859,7 +859,7 @@
     "id": "bible-108",
     "categoryId": "bible",
     "word": "Pilatos",
-    "hint": "Bacia",
+    "hint": "Tribunal",
     "difficulty": "medium",
     "reference": "Jo 18–19"
   },
@@ -867,7 +867,7 @@
     "id": "bible-109",
     "categoryId": "bible",
     "word": "Simão de Cirene",
-    "hint": "Madeiro",
+    "hint": "Carregar",
     "difficulty": "medium",
     "reference": "Lc 23,26"
   },
@@ -875,7 +875,7 @@
     "id": "bible-110",
     "categoryId": "bible",
     "word": "Bartimeu",
-    "hint": "Cego",
+    "hint": "À beira do caminho",
     "difficulty": "medium",
     "reference": "Mc 10,46–52"
   },
@@ -883,7 +883,7 @@
     "id": "bible-111",
     "categoryId": "bible",
     "word": "Mulher samaritana",
-    "hint": "Cântaro",
+    "hint": "Água buscada",
     "difficulty": "medium",
     "reference": "Jo 4"
   },
@@ -891,7 +891,7 @@
     "id": "bible-112",
     "categoryId": "bible",
     "word": "Centurião",
-    "hint": "Soldados",
+    "hint": "Servo doente",
     "difficulty": "medium",
     "reference": "Mt 8,5–13"
   },
@@ -899,15 +899,15 @@
     "id": "bible-113",
     "categoryId": "bible",
     "word": "Estêvão",
-    "hint": "Apedrejado",
+    "hint": "Pedras lançadas",
     "difficulty": "medium",
-    "reference": "At 6–7"
+    "reference": "At 7"
   },
   {
     "id": "bible-114",
     "categoryId": "bible",
     "word": "Barnabé",
-    "hint": "Campo vendido",
+    "hint": "Venda de terreno",
     "difficulty": "medium",
     "reference": "At 4,36–37; 9,27"
   },
@@ -915,7 +915,7 @@
     "id": "bible-115",
     "categoryId": "bible",
     "word": "Silas",
-    "hint": "Terremoto",
+    "hint": "Cânticos na prisão",
     "difficulty": "medium",
     "reference": "At 15–16"
   },
@@ -923,7 +923,7 @@
     "id": "bible-116",
     "categoryId": "bible",
     "word": "Timóteo",
-    "hint": "Jovem",
+    "hint": "Viagem missionária",
     "difficulty": "medium",
     "reference": "At 16,1–5"
   },
@@ -931,7 +931,7 @@
     "id": "bible-117",
     "categoryId": "bible",
     "word": "Lídia",
-    "hint": "Púrpura",
+    "hint": "Tecidos",
     "difficulty": "medium",
     "reference": "At 16,11–15"
   },
@@ -939,7 +939,7 @@
     "id": "bible-118",
     "categoryId": "bible",
     "word": "Priscila",
-    "hint": "Tendas",
+    "hint": "Oficina",
     "difficulty": "medium",
     "reference": "At 18"
   },
@@ -947,7 +947,7 @@
     "id": "bible-119",
     "categoryId": "bible",
     "word": "Áquila",
-    "hint": "Corinto",
+    "hint": "Acolhimento em casa",
     "difficulty": "medium",
     "reference": "At 18"
   },
@@ -955,7 +955,7 @@
     "id": "bible-120",
     "categoryId": "bible",
     "word": "Filipe, o diácono",
-    "hint": "Eunuco",
+    "hint": "Estrada deserta",
     "difficulty": "medium",
     "reference": "At 6,1–7; 8"
   },
@@ -963,7 +963,7 @@
     "id": "bible-121",
     "categoryId": "bible",
     "word": "Cafarnaum",
-    "hint": "Telhado",
+    "hint": "Casa cheia",
     "difficulty": "medium",
     "reference": "Mc 2"
   },
@@ -971,15 +971,15 @@
     "id": "bible-122",
     "categoryId": "bible",
     "word": "Jericó",
-    "hint": "Muros caídos",
+    "hint": "Portas da cidade",
     "difficulty": "medium",
-    "reference": "Lc 19"
+    "reference": "Js 2; 6"
   },
   {
     "id": "bible-123",
     "categoryId": "bible",
     "word": "Betânia",
-    "hint": "Três irmãos",
+    "hint": "Casa visitada",
     "difficulty": "medium",
     "reference": "Jo 11–12"
   },
@@ -987,7 +987,7 @@
     "id": "bible-124",
     "categoryId": "bible",
     "word": "Emaús",
-    "hint": "Coração ardente",
+    "hint": "Pão à mesa",
     "difficulty": "medium",
     "reference": "Lc 24,13–35"
   },
@@ -995,7 +995,7 @@
     "id": "bible-125",
     "categoryId": "bible",
     "word": "Nínive",
-    "hint": "Saco",
+    "hint": "Pano áspero",
     "difficulty": "medium",
     "reference": "Jn 3"
   },
@@ -1003,7 +1003,7 @@
     "id": "bible-126",
     "categoryId": "bible",
     "word": "Babilônia",
-    "hint": "Exílio",
+    "hint": "Terra estrangeira",
     "difficulty": "medium",
     "reference": "Sl 137; Dn 1"
   },
@@ -1011,15 +1011,15 @@
     "id": "bible-127",
     "categoryId": "bible",
     "word": "Galileia",
-    "hint": "Lago",
+    "hint": "Povoados",
     "difficulty": "medium",
-    "reference": "Mc 1"
+    "reference": "Mc 1,14–39"
   },
   {
     "id": "bible-128",
     "categoryId": "bible",
     "word": "Monte das Oliveiras",
-    "hint": "Suor de sangue",
+    "hint": "Oração noturna",
     "difficulty": "medium",
     "reference": "Lc 22,39–46"
   },
@@ -1027,7 +1027,7 @@
     "id": "bible-129",
     "categoryId": "bible",
     "word": "Getsêmani",
-    "hint": "Sono",
+    "hint": "Jardim à noite",
     "difficulty": "medium",
     "reference": "Mt 26,36–46"
   },
@@ -1035,7 +1035,7 @@
     "id": "bible-130",
     "categoryId": "bible",
     "word": "Mar da Galileia",
-    "hint": "Tempestade",
+    "hint": "Ondas",
     "difficulty": "medium",
     "reference": "Mc 4,35–41"
   },
@@ -1043,7 +1043,7 @@
     "id": "bible-131",
     "categoryId": "bible",
     "word": "Torre de Babel",
-    "hint": "Línguas",
+    "hint": "Construção alta",
     "difficulty": "medium",
     "reference": "Gn 11"
   },
@@ -1051,7 +1051,7 @@
     "id": "bible-132",
     "categoryId": "bible",
     "word": "Arca da Aliança",
-    "hint": "Levitas",
+    "hint": "Acácia",
     "difficulty": "medium",
     "reference": "Ex 25,10–22"
   },
@@ -1059,15 +1059,15 @@
     "id": "bible-133",
     "categoryId": "bible",
     "word": "Cajado de Moisés",
-    "hint": "Rocha",
+    "hint": "Pastor",
     "difficulty": "medium",
-    "reference": "Ex 4; 17"
+    "reference": "Ex 3–4"
   },
   {
     "id": "bible-134",
     "categoryId": "bible",
     "word": "Funda de Davi",
-    "hint": "Pedrinha",
+    "hint": "Riacho",
     "difficulty": "medium",
     "reference": "1Sm 17"
   },
@@ -1075,7 +1075,7 @@
     "id": "bible-135",
     "categoryId": "bible",
     "word": "Trombetas de Jericó",
-    "hint": "Sete voltas",
+    "hint": "Marcha",
     "difficulty": "medium",
     "reference": "Js 6"
   },
@@ -1083,7 +1083,7 @@
     "id": "bible-136",
     "categoryId": "bible",
     "word": "Manto de Elias",
-    "hint": "Águas divididas",
+    "hint": "Tecido",
     "difficulty": "medium",
     "reference": "2Rs 2"
   },
@@ -1091,7 +1091,7 @@
     "id": "bible-137",
     "categoryId": "bible",
     "word": "Fornalha ardente",
-    "hint": "Três jovens",
+    "hint": "Calor",
     "difficulty": "medium",
     "reference": "Dn 3"
   },
@@ -1099,7 +1099,7 @@
     "id": "bible-138",
     "categoryId": "bible",
     "word": "Cova dos leões",
-    "hint": "Rei Dario",
+    "hint": "Rei preocupado",
     "difficulty": "medium",
     "reference": "Dn 6"
   },
@@ -1107,7 +1107,7 @@
     "id": "bible-139",
     "categoryId": "bible",
     "word": "Escada de Jacó",
-    "hint": "Anjos",
+    "hint": "Sonho noturno",
     "difficulty": "medium",
     "reference": "Gn 28"
   },
@@ -1115,7 +1115,7 @@
     "id": "bible-140",
     "categoryId": "bible",
     "word": "Moeda perdida",
-    "hint": "Vassoura",
+    "hint": "Lamparina",
     "difficulty": "medium",
     "reference": "Lc 15,8–10"
   },
@@ -1123,7 +1123,7 @@
     "id": "bible-141",
     "categoryId": "bible",
     "word": "Grão de mostarda",
-    "hint": "Pássaros",
+    "hint": "Horta",
     "difficulty": "medium",
     "reference": "Mt 13,31–32"
   },
@@ -1131,7 +1131,7 @@
     "id": "bible-142",
     "categoryId": "bible",
     "word": "Fermento",
-    "hint": "Massa",
+    "hint": "Cozinhar",
     "difficulty": "medium",
     "reference": "Mt 13,33"
   },
@@ -1139,7 +1139,7 @@
     "id": "bible-143",
     "categoryId": "bible",
     "word": "Talentos",
-    "hint": "Servos",
+    "hint": "Contas",
     "difficulty": "medium",
     "reference": "Mt 25,14–30"
   },
@@ -1147,7 +1147,7 @@
     "id": "bible-144",
     "categoryId": "bible",
     "word": "Dez virgens",
-    "hint": "Lâmpadas",
+    "hint": "Óleo guardado",
     "difficulty": "medium",
     "reference": "Mt 25,1–13"
   },
@@ -1155,7 +1155,7 @@
     "id": "bible-145",
     "categoryId": "bible",
     "word": "Vinha do Senhor",
-    "hint": "Uvas",
+    "hint": "Frutos",
     "difficulty": "medium",
     "reference": "Is 5; Mt 21,33–46"
   },
@@ -1163,7 +1163,7 @@
     "id": "bible-146",
     "categoryId": "bible",
     "word": "Tesouro escondido",
-    "hint": "Vender tudo",
+    "hint": "Compra de campo",
     "difficulty": "medium",
     "reference": "Mt 13,44"
   },
@@ -1171,7 +1171,7 @@
     "id": "bible-147",
     "categoryId": "bible",
     "word": "Ascensão",
-    "hint": "Nuvem",
+    "hint": "Olhar para o céu",
     "difficulty": "medium",
     "reference": "At 1,6–11"
   },
@@ -1179,7 +1179,7 @@
     "id": "bible-148",
     "categoryId": "bible",
     "word": "Transfiguração",
-    "hint": "Roupas brancas",
+    "hint": "Montanha",
     "difficulty": "medium",
     "reference": "Mt 17,1–8"
   },
@@ -1187,7 +1187,7 @@
     "id": "bible-149",
     "categoryId": "bible",
     "word": "Pentecostes",
-    "hint": "Vento forte",
+    "hint": "Casa reunida",
     "difficulty": "medium",
     "reference": "At 2"
   },
@@ -1195,7 +1195,7 @@
     "id": "bible-150",
     "categoryId": "bible",
     "word": "Lava-pés",
-    "hint": "Toalha",
+    "hint": "Bacia de água",
     "difficulty": "medium",
     "reference": "Jo 13,1–17"
   },
@@ -1203,7 +1203,7 @@
     "id": "bible-151",
     "categoryId": "bible",
     "word": "Melquisedec",
-    "hint": "Pão e vinho",
+    "hint": "Encontro de reis",
     "difficulty": "hard",
     "reference": "Gn 14,18–20"
   },
@@ -1211,7 +1211,7 @@
     "id": "bible-152",
     "categoryId": "bible",
     "word": "Henoc",
-    "hint": "Levado por Deus",
+    "hint": "Vida longa",
     "difficulty": "hard",
     "reference": "Gn 5,21–24"
   },
@@ -1219,15 +1219,15 @@
     "id": "bible-153",
     "categoryId": "bible",
     "word": "Ló",
-    "hint": "Sal",
+    "hint": "Fuga",
     "difficulty": "hard",
-    "reference": "Gn 19"
+    "reference": "Gn 19,15–22"
   },
   {
     "id": "bible-154",
     "categoryId": "bible",
     "word": "Agar",
-    "hint": "Fonte",
+    "hint": "Odre",
     "difficulty": "hard",
     "reference": "Gn 16; 21"
   },
@@ -1235,15 +1235,15 @@
     "id": "bible-155",
     "categoryId": "bible",
     "word": "Ismael",
-    "hint": "Arqueiro",
+    "hint": "Arco e flecha",
     "difficulty": "hard",
-    "reference": "Gn 16; 21"
+    "reference": "Gn 21,20"
   },
   {
     "id": "bible-156",
     "categoryId": "bible",
     "word": "Tamar",
-    "hint": "Véu",
+    "hint": "Estrada de passagem",
     "difficulty": "hard",
     "reference": "Gn 38"
   },
@@ -1251,7 +1251,7 @@
     "id": "bible-157",
     "categoryId": "bible",
     "word": "Sefra",
-    "hint": "Parteira",
+    "hint": "Nascimento",
     "difficulty": "hard",
     "reference": "Ex 1,15–21"
   },
@@ -1259,7 +1259,7 @@
     "id": "bible-158",
     "categoryId": "bible",
     "word": "Fua",
-    "hint": "Recém-nascidos",
+    "hint": "Bebês protegidos",
     "difficulty": "hard",
     "reference": "Ex 1,15–21"
   },
@@ -1267,7 +1267,7 @@
     "id": "bible-159",
     "categoryId": "bible",
     "word": "Bezalel",
-    "hint": "Artesão",
+    "hint": "Trabalho em metal",
     "difficulty": "hard",
     "reference": "Ex 31,1–5"
   },
@@ -1275,15 +1275,15 @@
     "id": "bible-160",
     "categoryId": "bible",
     "word": "Ooliab",
-    "hint": "Bordado",
+    "hint": "Tear",
     "difficulty": "hard",
-    "reference": "Ex 31,6"
+    "reference": "Ex 35,30–35"
   },
   {
     "id": "bible-161",
     "categoryId": "bible",
     "word": "Balaão",
-    "hint": "Jumenta",
+    "hint": "Animal no caminho",
     "difficulty": "hard",
     "reference": "Nm 22"
   },
@@ -1291,7 +1291,7 @@
     "id": "bible-162",
     "categoryId": "bible",
     "word": "Raab",
-    "hint": "Fio escarlate",
+    "hint": "Janela",
     "difficulty": "hard",
     "reference": "Js 2"
   },
@@ -1299,7 +1299,7 @@
     "id": "bible-163",
     "categoryId": "bible",
     "word": "Aod",
-    "hint": "Canhoto",
+    "hint": "Arma escondida",
     "difficulty": "hard",
     "reference": "Jz 3,12–30"
   },
@@ -1307,7 +1307,7 @@
     "id": "bible-164",
     "categoryId": "bible",
     "word": "Jefté",
-    "hint": "Filha",
+    "hint": "Volta da guerra",
     "difficulty": "hard",
     "reference": "Jz 11"
   },
@@ -1315,7 +1315,7 @@
     "id": "bible-165",
     "categoryId": "bible",
     "word": "Jael",
-    "hint": "Estaca",
+    "hint": "Acampamento",
     "difficulty": "hard",
     "reference": "Jz 4"
   },
@@ -1323,7 +1323,7 @@
     "id": "bible-166",
     "categoryId": "bible",
     "word": "Abigail",
-    "hint": "Mantimentos",
+    "hint": "Provisões",
     "difficulty": "hard",
     "reference": "1Sm 25"
   },
@@ -1331,15 +1331,15 @@
     "id": "bible-167",
     "categoryId": "bible",
     "word": "Absalão",
-    "hint": "Carvalho",
+    "hint": "Árvore alta",
     "difficulty": "hard",
-    "reference": "2Sm 15"
+    "reference": "2Sm 18,9–15"
   },
   {
     "id": "bible-168",
     "categoryId": "bible",
     "word": "Huldá",
-    "hint": "Livro encontrado",
+    "hint": "Consulta",
     "difficulty": "hard",
     "reference": "2Rs 22,14–20"
   },
@@ -1347,7 +1347,7 @@
     "id": "bible-169",
     "categoryId": "bible",
     "word": "Ebed-Melec",
-    "hint": "Cisterna",
+    "hint": "Resgate no poço",
     "difficulty": "hard",
     "reference": "Jr 38,7–13"
   },
@@ -1355,7 +1355,7 @@
     "id": "bible-170",
     "categoryId": "bible",
     "word": "Zorobabel",
-    "hint": "Alicerces",
+    "hint": "Reconstrução",
     "difficulty": "hard",
     "reference": "Esd 3"
   },
@@ -1363,7 +1363,7 @@
     "id": "bible-171",
     "categoryId": "bible",
     "word": "Neemias",
-    "hint": "Copeiro",
+    "hint": "Muros",
     "difficulty": "hard",
     "reference": "Ne 2–4"
   },
@@ -1371,7 +1371,7 @@
     "id": "bible-172",
     "categoryId": "bible",
     "word": "Esdras",
-    "hint": "Leitura pública",
+    "hint": "Praça",
     "difficulty": "hard",
     "reference": "Ne 8"
   },
@@ -1379,7 +1379,7 @@
     "id": "bible-173",
     "categoryId": "bible",
     "word": "Susana",
-    "hint": "Anciãos",
+    "hint": "Testemunho falso",
     "difficulty": "hard",
     "reference": "Dn 13"
   },
@@ -1387,7 +1387,7 @@
     "id": "bible-174",
     "categoryId": "bible",
     "word": "Holofernes",
-    "hint": "General",
+    "hint": "Exército",
     "difficulty": "hard",
     "reference": "Jt 12–13"
   },
@@ -1395,7 +1395,7 @@
     "id": "bible-175",
     "categoryId": "bible",
     "word": "Judas Macabeu",
-    "hint": "Martelo",
+    "hint": "Libertar o povo",
     "difficulty": "hard",
     "reference": "1Mc 3–4"
   },
@@ -1403,7 +1403,7 @@
     "id": "bible-176",
     "categoryId": "bible",
     "word": "Eleazar, o escriba",
-    "hint": "Carne proibida",
+    "hint": "Carne à força",
     "difficulty": "hard",
     "reference": "2Mc 6,18–31"
   },
@@ -1411,7 +1411,7 @@
     "id": "bible-177",
     "categoryId": "bible",
     "word": "Sete irmãos macabeus",
-    "hint": "Mãe e filhos",
+    "hint": "Ordem do rei",
     "difficulty": "hard",
     "reference": "2Mc 7"
   },
@@ -1419,15 +1419,15 @@
     "id": "bible-178",
     "categoryId": "bible",
     "word": "Serafins",
-    "hint": "Seis asas",
+    "hint": "Altar celeste",
     "difficulty": "hard",
-    "reference": "Is 6"
+    "reference": "Is 6,1–7"
   },
   {
     "id": "bible-179",
     "categoryId": "bible",
     "word": "Querubins",
-    "hint": "Espada flamejante",
+    "hint": "Entrada guardada",
     "difficulty": "hard",
     "reference": "Gn 3,24"
   },
@@ -1435,7 +1435,7 @@
     "id": "bible-180",
     "categoryId": "bible",
     "word": "Vale dos ossos secos",
-    "hint": "Esqueletos",
+    "hint": "Sopro",
     "difficulty": "hard",
     "reference": "Ez 37,1–14"
   },
@@ -1443,7 +1443,7 @@
     "id": "bible-181",
     "categoryId": "bible",
     "word": "Monte Carmelo",
-    "hint": "Baal",
+    "hint": "Altar preparado",
     "difficulty": "hard",
     "reference": "1Rs 18"
   },
@@ -1451,7 +1451,7 @@
     "id": "bible-182",
     "categoryId": "bible",
     "word": "Cédron",
-    "hint": "Torrente",
+    "hint": "Riacho próximo",
     "difficulty": "hard",
     "reference": "Jo 18,1"
   },
@@ -1459,7 +1459,7 @@
     "id": "bible-183",
     "categoryId": "bible",
     "word": "Ilha de Patmos",
-    "hint": "Mar Egeu",
+    "hint": "Exílio distante",
     "difficulty": "hard",
     "reference": "Ap 1,9"
   },
@@ -1467,7 +1467,7 @@
     "id": "bible-184",
     "categoryId": "bible",
     "word": "Areópago",
-    "hint": "Atenas",
+    "hint": "Debate",
     "difficulty": "hard",
     "reference": "At 17,16–34"
   },
@@ -1475,7 +1475,7 @@
     "id": "bible-185",
     "categoryId": "bible",
     "word": "Cesareia de Filipe",
-    "hint": "Pergunta de Jesus",
+    "hint": "Conversa com discípulos",
     "difficulty": "hard",
     "reference": "Mt 16,13–20"
   },
@@ -1483,7 +1483,7 @@
     "id": "bible-186",
     "categoryId": "bible",
     "word": "Azeite da viúva",
-    "hint": "Vasilhas",
+    "hint": "Jarras",
     "difficulty": "hard",
     "reference": "2Rs 4,1–7"
   },
@@ -1491,7 +1491,7 @@
     "id": "bible-187",
     "categoryId": "bible",
     "word": "Serpente de bronze",
-    "hint": "Haste",
+    "hint": "Deserto perigoso",
     "difficulty": "hard",
     "reference": "Nm 21,4–9"
   },
@@ -1499,7 +1499,7 @@
     "id": "bible-188",
     "categoryId": "bible",
     "word": "Vara de Aarão",
-    "hint": "Amêndoas",
+    "hint": "Ramo florido",
     "difficulty": "hard",
     "reference": "Nm 17"
   },
@@ -1507,7 +1507,7 @@
     "id": "bible-189",
     "categoryId": "bible",
     "word": "Urim e Tumim",
-    "hint": "Peitoral",
+    "hint": "Decisão sacerdotal",
     "difficulty": "hard",
     "reference": "Ex 28,30"
   },
@@ -1515,7 +1515,7 @@
     "id": "bible-190",
     "categoryId": "bible",
     "word": "Pedra de Ebenézer",
-    "hint": "Marco",
+    "hint": "Memorial",
     "difficulty": "hard",
     "reference": "1Sm 7,12"
   },
@@ -1523,7 +1523,7 @@
     "id": "bible-191",
     "categoryId": "bible",
     "word": "Leão de Judá",
-    "hint": "Tribo",
+    "hint": "Realeza prometida",
     "difficulty": "hard",
     "reference": "Ap 5,5"
   },
@@ -1531,7 +1531,7 @@
     "id": "bible-192",
     "categoryId": "bible",
     "word": "Livro da Sabedoria",
-    "hint": "Rei sábio",
+    "hint": "Governar",
     "difficulty": "hard",
     "reference": "Sb 1–9"
   },
@@ -1539,15 +1539,15 @@
     "id": "bible-193",
     "categoryId": "bible",
     "word": "Eclesiástico",
-    "hint": "Sirácida",
+    "hint": "Conselhos à mesa",
     "difficulty": "hard",
-    "reference": "Eclo 1–6"
+    "reference": "Eclo 31–32"
   },
   {
     "id": "bible-194",
     "categoryId": "bible",
     "word": "Livro de Baruc",
-    "hint": "Escriba",
+    "hint": "Volta para casa",
     "difficulty": "hard",
     "reference": "Br 4–5"
   },
@@ -1555,7 +1555,7 @@
     "id": "bible-195",
     "categoryId": "bible",
     "word": "Cântico dos Cânticos",
-    "hint": "Amada",
+    "hint": "Vozes no jardim",
     "difficulty": "hard",
     "reference": "Ct 1–8"
   },
@@ -1563,7 +1563,7 @@
     "id": "bible-196",
     "categoryId": "bible",
     "word": "Deuteronômio",
-    "hint": "Ouve, Israel",
+    "hint": "Caminho recordado",
     "difficulty": "hard",
     "reference": "Dt 6–8"
   },
@@ -1571,15 +1571,15 @@
     "id": "bible-197",
     "categoryId": "bible",
     "word": "Eclesiastes",
-    "hint": "Vaidade",
+    "hint": "Estações",
     "difficulty": "hard",
-    "reference": "Ecl 1–3"
+    "reference": "Ecl 3,1–8"
   },
   {
     "id": "bible-198",
     "categoryId": "bible",
     "word": "Lamentações",
-    "hint": "Ruínas",
+    "hint": "Cidade ferida",
     "difficulty": "hard",
     "reference": "Lm 1–5"
   },
@@ -1587,16 +1587,16 @@
     "id": "bible-199",
     "categoryId": "bible",
     "word": "Carta a Filemon",
-    "hint": "Escravo",
+    "hint": "Prisioneiro que escreve",
     "difficulty": "hard",
-    "reference": "Fm 1"
+    "reference": "Fm 1,1–10"
   },
   {
     "id": "bible-200",
     "categoryId": "bible",
     "word": "Carta aos Hebreus",
-    "hint": "Sumo sacerdote",
+    "hint": "Santuário celeste",
     "difficulty": "hard",
-    "reference": "Hb 10–12"
+    "reference": "Hb 8–10"
   }
 ]

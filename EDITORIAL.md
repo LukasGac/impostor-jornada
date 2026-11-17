@@ -15,19 +15,20 @@
 
 - Palavras e expressões identificáveis e próprias para conversa. “Difícil” inclui termos menos familiares, sem transformar a brincadeira em prova de catequese.
 - Dicas concretas e do mundo da palavra: objeto, lugar, ação, cena ou característica que alguém que conhece a palavra diria como pista. Nada de virtude abstrata ("Confiança", "Encontro"), que não ajuda o impostor a entrar na conversa.
-- Teste das 3 a 5: sabendo só a categoria e a dica, devem caber de 3 a 5 palavras plausíveis. Se só cabe uma, a dica é óbvia; se cabe qualquer uma, é vaga. Palavras difíceis podem ter dica um pouco mais próxima.
+- Teste de associação: sabendo só a categoria e a dica, devem caber várias palavras plausíveis. É uma avaliação editorial, não uma garantia de quantidade exata. Se só cabe uma, a dica é óbvia; se cabe qualquer uma, é vaga. Palavras difíceis podem ter dica um pouco mais próxima.
 - Cada dica é única na categoria e aparece no máximo 2 vezes no catálogo inteiro (verificado por teste).
 - Dicas não são definições, citações nem afirmações de doutrina, e devem ser fiéis ao texto ou à biografia do campo `reference`.
 
-| Palavra | Dica | Candidatas que a dica sugere |
+| Palavra | Dica revisada | Associação de jogo |
 |---|---|---|
-| Paulo | Cartas | Paulo, Pedro, João, Tiago |
-| Noé | Animais | Noé, Jonas, Daniel |
-| Pizza | Forno | pizza, pão, bolo, lasanha |
-| Frozen | Irmãs | Frozen, Encanto, Valente |
+| Jonas | Embarcação | Cena compartilhada por diversas narrativas bíblicas |
+| Gênesis | Famílias | Assunto presente em diferentes livros |
+| São Jorge | Armadura | Elemento que também lembra outros santos e personagens |
+| Paris | Café na calçada | Cena de cidade que permite diferentes associações |
+
 - Sem resposta contida na dica, sem dica contida na resposta e sem duplicatas normalizadas. Os testes verificam essas condições em todo o catálogo.
 - Bíblia: personagens, acontecimentos, lugares, objetos e livros da tradição católica, incluindo deuterocanônicos. Livros e personagens homônimos são distinguidos quando necessário.
-- Santos: priorizados santos posteriores ao período bíblico. Referências oficiais específicas aparecem em cada registro; canonizações recentes foram conferidas em fontes oficiais.
+- Santos: priorizados santos posteriores ao período bíblico. Referências oficiais ou temáticas aparecem nos registros; referências gerais não comprovam cada detalhe de uma biografia.
 - Maria e devoções: títulos, orações e práticas católicas. Referências temáticas não significam declaração sobre aprovação de uma aparição.
 - Vida da Igreja: comunidade, ministérios e vivência pastoral. Não foram inventadas atividades ou tradições particulares do retiro Jornada Jovem.
 
@@ -41,3 +42,7 @@
 - Documentos, biografias e celebrações da Santa Sé indicados individualmente no catálogo católico.
 
 Referências bíblicas usam abreviações usuais em português; as dicas não reproduzem versículos de traduções comerciais. A conferência é editorial, sem pretensão de aprovação eclesiástica. O projeto tem identidade e conteúdo próprios e não reutiliza ativos ou dados do aplicativo citado como referência de mecânica.
+
+## Revisão da versão 1.1.0
+
+As 720 associações foram revistas; 714 dicas foram alteradas, preservando palavras, IDs e dificuldades. O jogo oferece uma dica equilibrada por entrada, com opção de desligá-la. Não há intensidade alternativa. Referências foram corrigidas ou ampliadas quando necessário. A conferência de fontes foi seletiva: não representa auditoria individual de todos os links nem aprovação eclesiástica. Alguns sites podem restringir acesso automatizado. O jogador pode marcar dica óbvia, confusa ou palavra desconhecida e ocultar a palavra no próprio aparelho.

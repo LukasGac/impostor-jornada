@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "impostor-da-jornada",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {"enabled": true},
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Keep exact file URLs: the service worker precaches ./sala.html and a
+    // redirect to /sala would break offline navigation.
+    "html_handling": "none",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "impostor-da-jornada",
+      "database_id": "3f0323d8-d1e0-4d16-a808-6cd8eb79038d",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}

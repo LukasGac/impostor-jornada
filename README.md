@@ -2,23 +2,29 @@
 
 Jogo em português para 3 a 15 pessoas, com 720 palavras e dicas. Escolha jogar presencialmente, passando o celular, ou entre em uma sala online pelo navegador.
 
-Site: https://impostor-da-jornada.scholarlykid1.chatgpt.site/
+Site: https://impostor-da-jornada.jornadajovemfoz.workers.dev
+
+Quer contribuir? Veja o [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Rodar, verificar e publicar
 
-Use Node.js 24 para rodar o servidor e os testes com SQLite. Não é necessário instalar pacotes.
+Use Node.js 24. Jogar, testar e gerar os arquivos não exige instalar pacotes:
 
 ~~~powershell
-npm start
+npm start        # prévia com SQLite em memória
 npm test
-npm run prepare
+npm run build    # regenera release.js, release.json e sw.js
 ~~~
+
+Para rodar exatamente como na Cloudflare (Worker, arquivos estáticos e D1 local), instale as dependências uma vez com `npm ci` e use `npx wrangler d1 migrations apply DB --local` seguido de `npm run dev`.
+
+**Publicação automática.** Todo push na `main` (inclusive um PR aceito) roda os testes, confere se `dist/` está em dia e publica na Cloudflare Workers: aplica as migrações em `drizzle/` no D1 e faz o deploy. PRs rodam só a verificação; nada é publicado a partir deles. A configuração está em `wrangler.jsonc` e `.github/workflows/ci.yml`; os cabeçalhos de segurança do site ficam em `dist/_headers`.
 
 A prévia atende em http://127.0.0.1:4173. Para testar em aparelhos na mesma rede, defina `$env:HOST = "0.0.0.0"` no PowerShell antes de iniciar e abra o IP do computador na porta 4173. As salas da prévia ficam em memória até o servidor encerrar.
 
 No modo online, o anfitrião cria a sala e compartilha o link ou código. Cada pessoa usa um apelido e recebe uma carta privada. Recarregar a mesma aba recupera a identidade. Depois das pistas, o anfitrião abre a votação. Cada participante confirma um voto secreto escolhendo um suspeito, ou dois em rodadas com dois impostores. Quando todos votam, a sala mostra os totais por suspeito e revela os impostores. Se houver empate na última vaga, todos votam de novo somente entre os empatados. Os suspeitos já escolhidos mantêm suas vagas. A sala repete o desempate enquanto for preciso e revela os papéis ao final. O anfitrião pode sortear outra rodada. As salas expiram 12 horas após a última ação de jogo. A publicação usa um Worker com o banco D1 para compartilhar a sala entre aparelhos.
 
-Antes de publicar qualquer mudança em dist/ ou no template do service worker, execute npm run prepare e npm test. O script gera release.js, release.json e sw.js com a versão, um hash do conteúdo e a lista completa de arquivos offline. Não edite os arquivos gerados manualmente. O helper do Sites empacota dist/ a partir deste checkout; preserve o projeto de .openai/hosting.json e o endereço público existente.
+Depois de qualquer mudança em dist/ ou no template do service worker, execute npm run build e npm test e faça commit do resultado. O script gera release.js, release.json e sw.js com a versão, um hash do conteúdo e a lista completa de arquivos offline. Não edite os arquivos gerados manualmente; a verificação do PR falha se eles estiverem desatualizados.
 
 ## Instalar ou atualizar no iPhone
 

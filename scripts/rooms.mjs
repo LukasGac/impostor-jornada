@@ -1,0 +1,152 @@
+import {createRound, roleFor, LEVELS, normalize, randomIndex} from '../dist/game.js';
+import {CATEGORIES} from '../dist/categories.js';
+
+const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const categories = CATEGORIES.map(c => c.id);
+const categoryNames = Object.fromEntries(CATEGORIES.map(c => [c.id,c.cardName || c.name]));
+const expiry = () => Date.now() + 12 * 3600000;
+const json = (data,status=200) => Response.json(data,{status,headers:{'Cache-Control':'private, no-store'}});
+function countVotes(round) {
+  const votes = round.players.map(() => 0);
+  for (const ballot of round.ballots) {
+    for (const candidate of ballot) votes[candidate]++;
+  }
+  const fixed = round.runoff?.fixed || [];
+  const pool = round.runoff?.candidates || round.players.map((_,i) => i);
+  const ranked = [...pool].sort((a,b) => votes[b]-votes[a]);
+  const seats = round.impostors.length-fixed.length;
+  const cutoff = votes[ranked[seats-1]];
+  const tied = ranked.filter(i => votes[i]===cutoff);
+  const ahead = ranked.filter(i => votes[i]>cutoff);
+  return {
+    fixed:[...fixed,...ahead],
+    tied:tied.length > seats-ahead.length ? tied : [],
+    accused:[...fixed,...ranked.slice(0,seats)],
+    counts:ranked.map(i => ({name:round.players[i], votes:votes[i]}))
+  };
+}
+function finishBallot(room) {
+  const round = room.round;
+  const {fixed,tied} = countVotes(round);
+  if (!tied.length) {room.phase='result'; return;}
+  round.runoff = {pass:(round.runoff?.pass || 0)+1, candidates:tied, fixed};
+  round.ballots = round.players.map(() => null);
+}
+function view(room, index) {
+  const {players,code,phase,round} = room;
+  const result = {names:players.map(p=>p.name),code,phase,host:index===0,me:players[index].name};
+  if (round) Object.assign(result,{number:round.number,starter:round.players[round.starter],clues:round.clues || []});
+  if (phase==='playing') result.card = roleFor(round,index);
+  if (phase==='voting') result.voting = {
+    choices:round.impostors.length-(round.runoff?.fixed.length || 0), submitted:round.ballots.filter(Boolean).length,
+    ...(round.runoff || {}),
+    mine:round.ballots[index]
+  };
+  if (phase==='result') result.result = {word:round.word,impostors:round.impostors.map(i=>round.players[i])};
+  if (phase==='result' && round.ballots) {
+    const {counts,accused,tied} = countVotes(round);
+    const found = round.impostors.every(i => accused.includes(i));
+    result.result.election = {counts,outcome:tied.length ? 'tie' : found ? 'crew' : 'impostors'};
+    if (round.runoff) result.result.election.accused = accused.map(i => round.players[i]);
+  }
+  return result;
+}
+export async function handleRoom(request,db,entries) {
+  const error = (status,message) => json({error:message},status);
+  if (request.method!=='POST') return error(405,'Use POST.');
+  const origin=request.headers.get('origin');
+  if (origin && origin!==new URL(request.url).origin) return error(403,'Origem inválida.');
+  if (!request.headers.get('content-type')?.startsWith('application/json')) return error(415,'Envie JSON.');
+  const raw=await request.text();
+  if (raw.length>2048) return error(413,'Pedido muito grande.');
+  let input;
+  try {input=JSON.parse(raw);} catch {return error(400,'Pedido inválido.');}
+  if (!input || typeof input!=='object') return error(400,'Pedido inválido.');
+  const {action,code}=input;
+  const name=typeof input.name==='string' ? input.name.trim() : '';
+  if (['create','join'].includes(action) && (!name || name.length>24)) return error(400,'Use um apelido de até 24 caracteres.');
+  const token=request.headers.get('authorization')?.replace(/^Bearer /,'');
+  if (action==='create') {
+    await db.prepare('DELETE FROM rooms WHERE expires<=?').bind(Date.now()).run();
+    for (let attempt=0;attempt<5;attempt++) {
+      const code=Array.from({length:6},()=>alphabet[randomIndex(alphabet.length)]).join('');
+      const player={name,token:crypto.randomUUID()};
+      const room={code,players:[player],phase:'lobby',usedWords:[]};
+      const saved=await db.prepare('INSERT OR IGNORE INTO rooms(code,data,expires) VALUES(?,?,?)').bind(code,JSON.stringify(room),expiry()).run();
+      if (saved.meta.changes) return json({...view(room,0),token:player.token});
+    }
+    return error(503,'Tente criar a sala novamente.');
+  }
+  if (!/^[A-Z2-9]{6}$/.test(code)) return error(400,'Confira o código de seis caracteres.');
+  for (let retry=0;retry<12;retry++) {
+    const row=await db.prepare('SELECT data,revision FROM rooms WHERE code=? AND expires>?').bind(code,Date.now()).first();
+    if (!row) return error(404,'Sala encerrada ou código incorreto.');
+    const room=JSON.parse(row.data);
+    let index=room.players.findIndex(p=>p.token===token);
+    if (action==='join') {
+      if (['playing','voting'].includes(room.phase)) return error(409,'Aguarde o fim desta rodada para entrar.');
+      if (room.players.length>=15) return error(409,'A sala está cheia.');
+      if (room.players.some(p=>normalize(p.name)===normalize(name))) return error(409,'Esse apelido já está na sala.');
+      index=room.players.push({name,token:crypto.randomUUID()})-1;
+    } else {
+      if (index<0) return error(403,'Entre na sala com seu apelido.');
+      if (action==='state') return json(view(room,index));
+      if (!['clue','vote'].includes(action) && index!==0) return error(403,'Só quem criou a sala pode fazer isso.');
+      if (input.number!==(room.round?.number || 0)) return error(409,'A rodada mudou. Atualize a sala.');
+      if (action==='clue') {
+        if (room.phase!=='playing') return error(409,'Envie sua pista durante a rodada.');
+        const text=typeof input.text==='string' ? input.text.trim() : '';
+        if (!text || text.length>80) return error(400,'Escreva uma pista de até 80 caracteres.');
+        const clues=room.round.clues ??= [];
+        const author=room.players[index].name;
+        const prior=clues.find(clue=>clue.author===author);
+        if (prior) {
+          if (prior.text===text) return json(view(room,index));
+          return error(409,'Você já enviou sua pista nesta rodada.');
+        }
+        clues.push({author,text});
+      } else if (action==='open-vote' && room.phase==='playing') {
+        room.round.ballots = room.round.players.map(() => null);
+        room.phase = 'voting';
+      } else if (action==='vote') {
+        const round = room.round;
+        if (!round?.ballots || !['voting','result'].includes(room.phase)) return error(409,'A votação está fechada.');
+        if ((input.pass ?? 0)!==(round.runoff?.pass || 0)) return error(409,'A votação mudou. Confira os candidatos do desempate.');
+        const picks = input.picks;
+        const choices = round.impostors.length-(round.runoff?.fixed.length || 0);
+        if (!Array.isArray(picks) || picks.length !== choices ||
+            new Set(picks).size !== picks.length || picks.some(i => !Number.isInteger(i) || i<0 || i>=round.players.length || i===index || (round.runoff && !round.runoff.candidates.includes(i))))
+          return error(400,'Escolha a quantidade indicada de outros participantes.');
+        const sorted = picks.slice().sort((a,b) => a-b);
+        const prior = round.ballots[index];
+        if (prior) {
+          if (prior.every((candidate,i) => candidate===sorted[i])) return json(view(room,index));
+          return error(409,'Seu voto já foi confirmado.');
+        }
+        if (room.phase!=='voting') return error(409,'A votação está fechada.');
+        round.ballots[index] = sorted;
+        if (round.ballots.every(Boolean)) finishBallot(room);
+      } else if (action==='start' && ['lobby','result'].includes(room.phase)) {
+        try {
+          Object.assign(room,createRound({entries,categories,categoryNames,levels:LEVELS,names:room.players.map(p=>p.name),
+            hints:input.hints!==false,impostorCount:input.impostorCount??1,usedWords:room.usedWords,number:input.number+1,categoryMix:'balanced'}));
+        } catch (err) {return error(400,err.message);}
+        room.phase='playing';
+      } else if (action==='reveal' && room.phase==='playing') room.phase='result';
+      else if (action==='cancel-vote' && room.phase==='voting') {
+        if ((input.pass ?? 0)!==(room.round.runoff?.pass || 0)) return error(409,'A votação mudou. Confira o desempate.');
+        delete room.round.ballots;
+        room.phase='result';
+      }
+      else return error(409,'Ação indisponível nesta fase.');
+    }
+    const saved=await db.prepare('UPDATE rooms SET data=?,expires=?,revision=revision+1 WHERE code=? AND revision=?')
+      .bind(JSON.stringify(room),expiry(),code,row.revision).run();
+    if (saved.meta.changes) {
+      const response=view(room,index);
+      if (action==='join') response.token=room.players[index].token;
+      return json(response);
+    }
+  }
+  return error(409,'A sala mudou. Tente novamente.');
+}

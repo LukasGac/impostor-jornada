@@ -1,0 +1,192 @@
+const el = id => document.getElementById(id);
+const form = el('entry');
+let code = (new URLSearchParams(location.search).get('sala') || '').toUpperCase();
+let token = sessionStorage.getItem('sala-' + code);
+let state, busy = false;
+let pendingPoll;
+form.elements.code.value = code;
+function notice(message) { el('notice').textContent = message; }
+function hideCard() {
+  el('card').hidden = true;
+  for (const id of ['word','role','category']) el(id).textContent = '';
+  el('toggle').textContent = 'Ver minha carta';
+}
+function renderClues(next) {
+  const list = el('clues');
+  if (state?.number !== next.number || state?.code !== next.code) {
+    list.replaceChildren();
+    el('clue-form').reset();
+  }
+  const clues = next.clues || [];
+  for (const clue of clues.slice(list.childElementCount)) {
+    const item = document.createElement('li');
+    const author = document.createElement('strong');
+    author.textContent = clue.author;
+    const text = document.createElement('span');
+    text.textContent = clue.text;
+    item.append(author, text);
+    list.append(item);
+  }
+  el('chat').hidden = !next.number;
+  el('empty-clues').hidden = clues.length > 0;
+  el('clue-form').hidden = next.phase !== 'playing' || clues.some(clue => clue.author === next.me);
+}
+function selectedCandidates() {
+  return [...el('candidates').querySelectorAll('input:checked')].map(input => Number(input.value));
+}
+function renderVoting(next) {
+  const vote = next.voting;
+  el('open-vote').hidden = next.phase !== 'playing' || !next.host;
+  el('voting').hidden = !vote;
+  if (vote) {
+    if (state?.phase !== 'voting' || state.number !== next.number || state.code !== next.code || state.voting.pass !== vote.pass) {
+      el('voting-title').textContent = vote.pass ? 'Desempate ' + vote.pass : 'Votação da rodada';
+      el('runoff-info').hidden = !vote.pass;
+      if (vote.pass) {
+        const tied = vote.candidates.map(i => next.names[i]).join(', ');
+        const fixed = vote.fixed.map(i => next.names[i]).join(', ');
+        el('runoff-info').textContent = 'Empate entre ' + tied + '. Todo mundo vota outra vez.' +
+          (fixed ? ' A turma já escolheu ' + fixed + ' para a primeira vaga.' : '');
+      }
+      el('vote-prompt').textContent = vote.choices === 1 ? 'Quem você acha que é o impostor?' : 'Quem são os dois suspeitos? Escolha duas pessoas.';
+      const options = next.names.flatMap((name,index) => {
+        if (name === next.me || (vote.candidates && !vote.candidates.includes(index))) return [];
+        const label = document.createElement('label');
+        const input = document.createElement('input');
+        input.type = vote.choices === 1 ? 'radio' : 'checkbox';
+        input.name = 'suspect';
+        input.value = String(index);
+        label.append(input, name);
+        return [label];
+      });
+      el('candidates').replaceChildren(...options);
+      el('submit-vote').disabled = true;
+    }
+    el('vote-form').hidden = Boolean(vote.mine);
+    el('my-vote').hidden = !vote.mine;
+    el('my-vote').textContent = vote.mine ? 'Você votou em ' + vote.mine.map(i => next.names[i]).join(' e ') + '.' : '';
+    el('vote-progress').textContent = vote.submitted + ' de ' + next.names.length + ' participantes votaram.';
+  }
+  const election = next.result?.election;
+  el('tally').hidden = !election;
+  if (election && (state?.code !== next.code || state.number !== next.number || !state.result?.election)) {
+    el('outcome').textContent = {crew:'A turma acertou!', impostors:'O impostor escapou!', tie:'Empate na votação'}[election.outcome];
+    if (election.outcome === 'impostors' && next.result.impostors.length === 2) el('outcome').textContent = 'Os impostores venceram!';
+    el('final-accused').hidden = !election.accused;
+    el('final-accused').textContent = election.accused ? 'A turma escolheu ' + election.accused.join(' e ') + '. Votos do último desempate abaixo.' : '';
+    el('vote-counts').replaceChildren(...election.counts.map(({name,votes}) => {
+      const item = document.createElement('li');
+      item.textContent = name + ' · ' + votes + (votes === 1 ? ' voto' : ' votos');
+      return item;
+    }));
+  }
+}
+function render(next) {
+  renderVoting(next);
+  renderClues(next);
+  if (state?.number !== next.number || next.phase !== 'playing') hideCard();
+  state = next;
+  form.hidden = true; el('room').hidden = false;
+  el('code').textContent = next.code;
+  el('names').replaceChildren(...next.names.map((name, i) => {
+    const li = document.createElement('li');
+    li.textContent = name + (name === next.me ? ' (você)' : '') + (i === 0 ? ' · anfitrião' : '');
+    return li;
+  }));
+  const playing = next.phase === 'playing';
+  el('phase').textContent = playing ? 'Rodada ' + next.number + ' · ' + next.starter + ' começa a conversa.' :
+    next.voting ? 'Rodada ' + next.number + ' · Votação aberta.' : next.result ? 'Rodada encerrada.' : next.names.length < 3 ? 'Aguardando pelo menos 3 participantes.' : 'Aguardando o início da rodada.';
+  el('settings').hidden = el('start').hidden = playing || Boolean(next.voting) || !next.host;
+  el('start').textContent = next.number ? 'Sortear nova rodada' : 'Iniciar rodada';
+  el('start').disabled = next.names.length < 3;
+  el('two').disabled = next.names.length < 7;
+  el('reveal').hidden = (!playing && !next.voting) || !next.host; el('toggle').hidden = !playing;
+  el('reveal').textContent = next.voting ? 'Cancelar votação e revelar' : 'Revelar sem votação';
+  el('result').hidden = !next.result;
+  el('result').textContent = next.result ? 'Palavra: ' + next.result.word + ' · Impostor(es): ' + next.result.impostors.join(' e ') : '';
+}
+async function run(action, data = {}) {
+  if (pendingPoll && action !== 'state') await pendingPoll;
+  if (busy) return;
+  busy = true;
+  let finishPoll;
+  if (action === 'state') pendingPoll = new Promise(resolve => { finishPoll = resolve; });
+  try {
+    const response = await fetch('./api/sala', {method:'POST', cache:'no-store',
+      headers:{'Content-Type':'application/json', ...(token ? {Authorization:'Bearer ' + token} : {})},
+      body:JSON.stringify({action,code,...data}), signal:AbortSignal.timeout(8000)});
+    const next = await response.json();
+    if (!response.ok) {
+      if (action === 'state' && [403,404].includes(response.status)) {
+        sessionStorage.removeItem('sala-' + code); token = null; hideCard(); el('room').hidden = true; form.hidden = false;
+      }
+      throw new Error(next.error);
+    }
+    if (next.token) {
+      token = next.token; code = next.code; sessionStorage.setItem('sala-' + code, token);
+      history.replaceState(null, '', '?sala=' + code);
+    }
+    if (action !== 'state' || el('notice').dataset.connection) notice('');
+    delete el('notice').dataset.connection;
+    render(next);
+  } catch (err) {
+    el('notice').dataset.connection = '1';
+    notice(err instanceof TypeError || err instanceof SyntaxError || err.name === 'TimeoutError' ? 'Sem conexão com a sala. Confira sua internet.' : err.message);
+  } finally {
+    busy = false;
+    if (finishPoll) { pendingPoll = null; finishPoll(); }
+  }
+}
+form.onsubmit = event => {
+  event.preventDefault();
+  run(event.submitter?.value || 'join', {name:form.elements.name.value, code:form.elements.code.value.trim().toUpperCase()});
+};
+el('start').onclick = () => run('start', {number:state.number || 0, hints:el('hints').checked, impostorCount:el('two').checked ? 2 : 1});
+el('clue-form').onsubmit = async event => {
+  event.preventDefault();
+  const input = el('clue-text');
+  if (!input.value.trim()) { input.focus(); notice('Escreva sua pista antes de enviar.'); return; }
+  el('send-clue').disabled = true;
+  try { await run('clue', {number:state.number, text:input.value.trim()}); }
+  finally { el('send-clue').disabled = false; }
+};
+el('open-vote').onclick = () => run('open-vote', {number:state.number});
+el('vote-form').onchange = () => {
+  const count = selectedCandidates().length;
+  el('submit-vote').disabled = count !== state.voting.choices;
+  for (const input of el('candidates').querySelectorAll('input[type=checkbox]')) {
+    input.disabled = !input.checked && count >= state.voting.choices;
+  }
+};
+el('vote-form').onsubmit = async event => {
+  event.preventDefault();
+  const picks = selectedCandidates();
+  if (!state.voting || picks.length !== state.voting.choices) return;
+  el('submit-vote').disabled = true;
+  try { await run('vote', {number:state.number, pass:state.voting.pass || 0, picks}); }
+  finally { if (state.voting && !state.voting.mine) el('vote-form').onchange(); }
+};
+el('reveal').onclick = () => {
+  if (state.phase === 'voting') {
+    if (confirm('Descartar os votos e revelar os impostores sem apuração?')) run('cancel-vote', {number:state.number, pass:state.voting.pass || 0});
+    return;
+  }
+  if (confirm('Mostrar a palavra e a identidade dos impostores para todos?')) run('reveal', {number:state.number});
+};
+el('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); notice('Convite copiado.'); }
+  catch { prompt('Copie o link da sala', location.href); }
+};
+el('toggle').onclick = () => {
+  if (!el('card').hidden) return hideCard();
+  const card = state.card;
+  el('role').textContent = card.impostor ? 'VOCÊ É O IMPOSTOR' : 'SUA PALAVRA';
+  el('word').textContent = card.text || 'Sem dica nesta rodada';
+  el('category').textContent = 'Categoria: ' + card.category;
+  el('card').hidden = false; el('toggle').textContent = 'Ocultar minha carta';
+};
+window.addEventListener('blur', hideCard);
+window.addEventListener('pagehide', hideCard);
+document.addEventListener('visibilitychange', () => { if (document.hidden) hideCard(); else if (token) run('state'); });
+if (token) { form.hidden = true; run('state'); }
+setInterval(() => { if (token && !document.hidden) run('state'); }, 2500);

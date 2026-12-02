@@ -2,3 +2,5 @@ node_modules/
 artifacts/
 *.tar.gz
 *.log
+dist/server/
+dist/.openai/

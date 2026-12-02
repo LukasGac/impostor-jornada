@@ -1,0 +1,142 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {localDatabase} from '../scripts/local-db.mjs';
+import {handleRoom} from '../scripts/rooms.mjs';
+import {readFile} from 'node:fs/promises';
+const entries=JSON.parse(await readFile(new URL('../dist/bible.json',import.meta.url)));
+function roomClient() {
+  const db=localDatabase();
+  let code;
+  return async function api(action,data={},token='') {
+    const request=new Request('http://localhost/api/sala',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({action,code,...data})});
+    const response=await handleRoom(request,db,entries);
+    const state=await response.json();
+    if (action==='create') code=state.code;
+    return {status:response.status,...state};
+  };
+}
+test('sala sincroniza membros, preserva cartas privadas e protege comandos do anfitrião',async()=>{
+  const api=roomClient();
+  const host=await api('create',{name:'Ana'});
+  const guests=await Promise.all(['Bia','Caio','Dani','Eva','Fê','Gil'].map(name=>api('join',{name})));
+  assert.ok(guests.every(g=>g.status===200));
+  assert.equal((await api('join',{name:'fé'})).status,409);
+  assert.equal((await api('state')).status,403);
+  assert.equal((await api('start',{number:0},guests[0].token)).status,403);
+  const start=await api('start',{number:0,impostorCount:2,hints:false},host.token);
+  assert.equal(start.names.length,7);
+  assert.equal((await api('join',{name:'Rui'})).status,409);
+  const states=await Promise.all([host,...guests].map(p=>api('state',{},p.token)));
+  const civilians=states.filter(s=>!s.card.impostor);
+  assert.equal(civilians.length,5);
+  assert.equal(new Set(civilians.map(s=>s.card.text)).size,1);
+  for (const s of states) {
+    assert.ok(!('result' in s || 'token' in s || 'round' in s));
+    if(s.card.impostor) {assert.equal(s.card.text,null);assert.ok(!JSON.stringify(s).includes(civilians[0].card.text));}
+  }
+  assert.deepEqual((await api('state',{},host.token)).card,start.card);
+  const clue=(token,text,number=1)=>api('clue',{number,text,name:'Nome inventado'},token);
+  assert.equal((await clue('', 'amanhecer')).status,403);
+  assert.equal((await clue(host.token,'   ')).status,400);
+  assert.equal((await clue(host.token,'x'.repeat(81))).status,400);
+  const submitted=await Promise.all([clue(host.token,' manhã '),clue(guests[0].token,'brisa')]);
+  assert.ok(submitted.every(s=>s.status===200));
+  const chat=(await api('state',{},guests[1].token)).clues;
+  assert.deepEqual(chat.map(c=>[c.author,c.text]).sort(),[['Ana','manhã'],['Bia','brisa']]);
+  assert.deepEqual((await clue(host.token,'manhã')).clues,chat);
+  assert.equal((await clue(host.token,'outra')).status,409);
+  assert.equal((await api('reveal',{number:1},guests[0].token)).status,403);
+  const end=await api('reveal',{number:1},host.token);
+  assert.equal(end.result.impostors.length,2);
+  assert.equal(end.result.word,civilians[0].card.text);
+  assert.deepEqual(end.clues,chat);
+  assert.equal((await clue(guests[1].token,'tarde')).status,409);
+  const next=await api('start',{number:1},host.token);
+  assert.equal(next.number,2);
+  assert.deepEqual(next.clues,[]);
+  assert.equal((await clue(host.token,'atrasada')).status,409);
+  assert.equal((await clue(host.token,'noite',2)).status,200);
+  assert.equal((await api('reveal',{number:1},host.token)).status,409);
+});
+
+for (const choices of [1,2]) test('votação privada com '+choices+' suspeito(s)',async()=>{
+  const api=roomClient();
+  const host=await api('create',{name:'Ana'});
+  const names=choices===1 ? ['Bia','Caio'] : ['Bia','Caio','Dani','Eva','Fê','Gil'];
+  const members=[host,...await Promise.all(names.map(name=>api('join',{name})))];
+  const action=(kind,who=0,data={})=>api(kind,{number:1,...data},members[who].token);
+  await action('start',0,{number:0,impostorCount:choices});
+  assert.equal((await action('vote',1,{picks:[0]})).status,409);
+  assert.equal((await action('open-vote',1)).status,403);
+  const open=await action('open-vote');
+  assert.equal(open.voting.choices,choices);
+  assert.equal((await action('start')).status,409);
+  assert.equal((await api('join',{name:'João'})).status,409);
+  assert.equal((await action('clue',1,{text:'agora'})).status,409);
+  for (const picks of [[],[0],[999],['1'],[1,1]]) {
+    assert.equal((await action('vote',0,{picks})).status,400);
+  }
+  const indices=members.map((_,i)=>i);
+  const picksFor=i=>indices.filter(j=>j!==i).slice(0,choices);
+  const first=picksFor(0);
+  const cast=(i,picks=picksFor(i))=>action('vote',i,{picks});
+  const sent=await cast(0);
+  assert.deepEqual(sent.voting.mine,first);
+  assert.deepEqual((await cast(0)).voting,sent.voting);
+  assert.equal((await cast(0,indices.slice(-choices))).status,409);
+  assert.deepEqual((await action('state',1)).voting,{choices,submitted:1,mine:null});
+  assert.ok(!('result' in sent || 'ballots' in sent || 'counts' in sent));
+  assert.ok((await Promise.all(indices.slice(1).map(i=>cast(i)))).every(v=>v.status===200));
+  const end=await action('state');
+  assert.equal(end.phase,'result');
+  assert.equal(end.result.election.counts.reduce((total,row)=>total+row.votes,0),members.length*choices);
+  const expected=indices.slice(0,choices).every(i=>end.result.impostors.includes(end.names[i])) ? 'crew' : 'impostors';
+  assert.equal(end.result.election.outcome,expected);
+  assert.deepEqual((await cast(0)).result,end.result);
+  await action('start',0,{impostorCount:choices});
+  await action('open-vote',0,{number:2});
+  assert.equal((await cast(0)).status,409);
+  const ties=indices.map(i=>Array.from({length:choices},(_,j)=>(i+j+1)%members.length));
+  for (const i of indices) await action('vote',i,{number:2,picks:ties[i]});
+  const runoff=await action('state');
+  assert.equal(runoff.phase,'voting');
+  assert.deepEqual(runoff.voting.candidates,indices);
+  assert.deepEqual(runoff.voting.fixed,[]);
+  assert.equal(runoff.voting.choices,choices);
+  assert.equal(runoff.voting.submitted,0);
+  assert.equal(runoff.voting.pass,1);
+  assert.ok(!runoff.result && !runoff.card);
+  for (const i of indices) await action('vote',i,{number:2,pass:1,picks:ties[i]});
+  assert.equal((await action('state')).voting.pass,2);
+  assert.equal((await action('vote',0,{number:2,pass:1,picks:first})).status,409);
+  const final=await Promise.all(indices.map(i=>action('vote',i,{number:2,pass:2,picks:picksFor(i)})));
+  assert.ok(final.every(response=>response.status===200));
+  assert.deepEqual((await action('state')).result.election.accused,end.names.slice(0,choices));
+});
+
+test('desempate da segunda vaga mantém o primeiro suspeito e restringe os votos aos empatados',async()=>{
+  const api=roomClient();
+  const host=await api('create',{name:'Ana'});
+  const members=[host];
+  for (const name of ['Bia','Caio','Dani','Eva','Fê','Gil']) members.push(await api('join',{name}));
+  await api('start',{number:0,impostorCount:2},host.token);
+  await api('open-vote',{number:1},host.token);
+  const cast=(voter,picks,pass)=>api('vote',{number:1,picks,pass},members[voter].token);
+  const initial=[[1,2],[0,2],[0,1],[0,2],[0,1],[0,3],[0,4]];
+  for (const [i,picks] of initial.entries()) await cast(i,picks,0);
+  const get=()=>api('state',{},host.token);
+  assert.deepEqual((await get()).voting,{choices:1,submitted:0,pass:1,candidates:[1,2],fixed:[0],mine:null});
+  assert.equal((await cast(3,[0],1)).status,400);
+  assert.equal((await cast(1,[1],1)).status,400);
+  assert.equal((await cast(0,[1,2],0)).status,409);
+  assert.equal((await api('cancel-vote',{number:1,pass:0},host.token)).status,409);
+  const sent=await cast(0,[1],1);
+  assert.deepEqual(sent.voting.mine,[1]);
+  assert.deepEqual((await get()).voting,sent.voting);
+  assert.equal((await cast(0,[1],1)).voting.submitted,1);
+  for (let i=1;i<members.length;i++) await cast(i,[i===1 ? 2 : 1],1);
+  const {result}=await get();
+  assert.deepEqual(result.election.accused,['Ana','Bia']);
+  assert.deepEqual(result.election.counts,[{name:'Bia',votes:6},{name:'Caio',votes:1}]);
+  assert.equal(result.election.outcome,result.impostors.every(n=>['Ana','Bia'].includes(n)) ? 'crew' : 'impostors');
+});

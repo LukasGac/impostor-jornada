@@ -5,14 +5,7 @@ import { createPwa,createWakeLock } from './pwa.js';
 import { renderView } from './views.js';
 import { escapeHtml as e,scoreView } from './views-extra.js';
 
-const CATEGORIES=[
-  {id:'bible',name:'BÍBLIA',cardName:'Bíblia',icon:'✦',faith:true},
-  {id:'saints',name:'Santos e Santas',icon:'☀',faith:true},{id:'mass',name:'Missa e Sacramentos',icon:'✧',faith:true},
-  {id:'mary',name:'Maria e Devoções',icon:'❀',faith:true},{id:'community',name:'Igreja e Comunidade',icon:'⌂',faith:true},
-  {id:'animals',name:'Animais',icon:'♧'},{id:'food',name:'Comidas',icon:'◒'},{id:'objects',name:'Objetos',icon:'◇'},
-  {id:'jobs',name:'Profissões',icon:'▣'},{id:'places',name:'Lugares',icon:'⌖'},{id:'screen',name:'Filmes e Séries',icon:'▷'},
-  {id:'sports',name:'Esportes',icon:'◎'},{id:'brazil',name:'Cultura Brasileira',icon:'✺'},
-];
+import { CATEGORIES } from './categories.js';
 const app=document.querySelector('#app'),modal=document.querySelector('#modal');
 let initialized=false,externalConflict=false,storageIssue='',builtins=[],page='home',previousPage='home',revealed=false,draft=null,draftIndex=-1,importPreview=null;
 let pwaStatus={},draftTimer,toastTimer,lastRenderedPage='';

@@ -95,11 +95,12 @@ function render(next) {
     const away = next.away?.includes(i);
     li.textContent = name + (name === next.me ? ' (você)' : '') + (i === next.hostIndex ? ' · anfitrião' : '') + (away ? ' · saiu' : '');
     li.classList.toggle('away', Boolean(away));
-    if (next.host && name !== next.me && !away) {
+    const playerId = next.playerIds?.[i];
+    if (next.host && name !== next.me && !away && playerId) {
       const remove = document.createElement('button');
       remove.type = 'button'; remove.className = 'text-button remove';
       remove.textContent = 'Remover'; remove.setAttribute('aria-label', 'Remover ' + name);
-      remove.onclick = () => { if (confirm('Remover ' + name + ' da sala?')) run('kick', {player:i}); };
+      remove.onclick = () => { if (confirm('Remover ' + name + ' da sala?')) run('kick', {playerId}); };
       li.append(' ', remove);
     }
     return li;

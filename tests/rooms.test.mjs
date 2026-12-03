@@ -243,3 +243,26 @@ test('depois de três desempates sem decisão, o impostor escapa',async()=>{
   assert.equal(end.phase,'result');
   assert.equal(end.result.election.outcome,'tie');
 });
+
+test('placar online soma só rodadas votadas e o anfitrião pode zerar',async()=>{
+  const api=roomClient();
+  const members=[await api('create',{name:'Ana'})];
+  for (const name of ['__proto__','Caio']) members.push(await api('join',{name}));
+  const host=members[0].token;
+  await api('start',{number:0},host);
+  await api('open-vote',{number:1},host);
+  const {names}=await api('state',{},host);
+  await Promise.all(members.map((m,i)=>api('vote',{number:1,picks:[i===2 ? 0 : 2]},m.token)));
+  const final=await api('state',{},host);
+  const impostor=names.indexOf(final.result.impostors[0]);
+  const points=Object.fromEntries(final.scores.map(s=>[s.name,s.points]));
+  if (final.result.election.outcome==='crew') names.forEach((n,i)=>assert.equal(points[n],i===impostor ? 0 : 1));
+  else names.forEach((n,i)=>assert.equal(points[n],i===impostor ? 2 : 0));
+  assert.equal(Object.getPrototypeOf(points),Object.prototype);
+  assert.deepEqual((await api('vote',{number:1,picks:[2]},host)).scores,final.scores);
+  await api('start',{number:1},host);
+  assert.equal((await api('reveal',{number:2},host)).scores.length,3);
+  assert.deepEqual((await api('state',{},host)).scores,final.scores);
+  assert.equal((await api('reset-scores',{number:2},members[1].token)).status,403);
+  assert.deepEqual((await api('reset-scores',{number:2},host)).scores,[]);
+});

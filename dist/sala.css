@@ -25,3 +25,8 @@
 .option-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:0 1rem;}
 .sala label:has(> input[type=checkbox]) {display:flex;gap:.6rem;align-items:center;min-height:44px;margin:0;}
 .sala label > input[type=checkbox] {width:1.15rem;height:1.15rem;min-height:0;margin:0;flex:none;accent-color:#a98af9;}
+#scoreboard {border-top:1px solid #786693;padding-top:1.25rem;}
+.score-rule {font-size:.875rem;}
+#score-list {list-style:none;padding:0;display:grid;gap:.5rem;}
+#score-list li {display:flex;justify-content:space-between;gap:1rem;}
+#score-list li strong {color:var(--gold);}

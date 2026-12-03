@@ -74,7 +74,8 @@ function renderVoting(next) {
         const tied = vote.candidates.map(i => next.names[i]).join(', ');
         const fixed = vote.fixed.map(i => next.names[i]).join(', ');
         el('runoff-info').textContent = 'Empate entre ' + tied + '. Todo mundo vota outra vez.' +
-          (fixed ? ' A turma já escolheu ' + fixed + ' para a primeira vaga.' : '');
+          (fixed ? ' A turma já escolheu ' + fixed + ' para a primeira vaga.' : '') +
+          (vote.last ? ' Último desempate: se empatar de novo, o impostor escapa.' : '');
       }
       el('vote-prompt').textContent = vote.choices === 1 ? 'Quem você acha que é o impostor?' : 'Quem são os dois suspeitos? Escolha duas pessoas.';
       const options = next.names.flatMap((name,index) => {
@@ -98,8 +99,8 @@ function renderVoting(next) {
   const election = next.result?.election;
   el('tally').hidden = !election;
   if (election && (state?.code !== next.code || state.number !== next.number || !state.result?.election)) {
-    el('outcome').textContent = {crew:'A turma acertou!', impostors:'O impostor escapou!', tie:'Empate na votação'}[election.outcome];
-    if (election.outcome === 'impostors' && next.result.impostors.length === 2) el('outcome').textContent = 'Os impostores venceram!';
+    el('outcome').textContent = {crew:'A turma acertou!', impostors:'O impostor escapou!', tie:'Empate sem decisão: o impostor escapou!'}[election.outcome];
+    if (election.outcome !== 'crew' && next.result.impostors.length === 2) el('outcome').textContent = election.outcome === 'tie' ? 'Empate sem decisão: os impostores escaparam!' : 'Os impostores venceram!';
     el('final-accused').hidden = !election.accused;
     el('final-accused').textContent = election.accused ? 'A turma escolheu ' + election.accused.join(' e ') + '. Votos do último desempate abaixo.' : '';
     el('vote-counts').replaceChildren(...election.counts.map(({name,votes}) => {

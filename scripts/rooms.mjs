@@ -56,10 +56,16 @@ function countVotes(round) {
     counts:ranked.map(i => ({name:round.players[i], votes:votes[i]}))
   };
 }
+// Depois de três desempates sem decisão, a turma perde a chance e o impostor escapa.
+export const MAX_RUNOFFS = 3;
+// Remove caracteres de controle e invisíveis (como espaço de largura zero), que
+// faziam "Bia" e "Bia\u200b" passarem por apelidos diferentes ou escondiam a
+// palavra secreta dentro de uma pista.
+export const cleanText = value => typeof value==='string' ? value.replace(/\p{C}/gu,'').replace(/\s+/g,' ').trim() : '';
 function finishBallot(room) {
   const round = room.round;
   const {fixed,tied} = countVotes(round);
-  if (!tied.length) {room.phase='result'; return;}
+  if (!tied.length || (round.runoff?.pass || 0) >= MAX_RUNOFFS) {room.phase='result'; return;}
   round.runoff = {pass:(round.runoff?.pass || 0)+1, candidates:tied, fixed};
   round.ballots = round.players.map(() => null);
 }
@@ -75,7 +81,7 @@ async function view(room, index) {
   if (phase==='voting') result.voting = {
     choices:round.impostors.length-(round.runoff?.fixed.length || 0), submitted:round.ballots.filter(Boolean).length,
     voters:round.ballots.filter((ballot,i) => ballot || !players[i]?.gone).length,
-    ...(round.runoff || {}),
+    ...(round.runoff ? {...round.runoff,last:round.runoff.pass>=MAX_RUNOFFS} : {}),
     mine:round.ballots[index]
   };
   if (phase==='result') result.result = {word:round.word,impostors:round.impostors.map(i=>round.players[i])};
@@ -99,7 +105,7 @@ export async function handleRoom(request,db,entries) {
   try {input=JSON.parse(raw);} catch {return error(400,'Pedido inválido.');}
   if (!input || typeof input!=='object') return error(400,'Pedido inválido.');
   const {action,code}=input;
-  const name=typeof input.name==='string' ? input.name.trim() : '';
+  const name=cleanText(input.name);
   if (['create','join'].includes(action) && (!name || name.length>24)) return error(400,'Use um apelido de até 24 caracteres.');
   const token=request.headers.get('authorization')?.replace(/^Bearer /,'');
   if (action==='create') {
@@ -138,7 +144,7 @@ export async function handleRoom(request,db,entries) {
         if (room.phase==='voting' && allVoted(room)) finishBallot(room);
       } else if (action==='clue') {
         if (room.phase!=='playing') return error(409,'Envie sua pista durante a rodada.');
-        const text=typeof input.text==='string' ? input.text.trim() : '';
+        const text=cleanText(input.text);
         if (!text || text.length>80) return error(400,'Escreva uma pista de até 80 caracteres.');
         const clues=room.round.clues ??= [];
         const author=room.players[index].name;

@@ -7,7 +7,7 @@ const categories = CATEGORIES.map(c => c.id);
 const categoryNames = Object.fromEntries(CATEGORIES.map(c => [c.id,c.cardName || c.name]));
 const expiry = () => Date.now() + 12 * 3600000;
 const json = (data,status=200) => Response.json(data,{status,headers:{'Cache-Control':'private, no-store'}});
-const inRound = room => ['playing','voting'].includes(room.phase);
+const inRound = room => ['playing','voting','guess'].includes(room.phase);
 // Quem saiu fica marcado durante a rodada, para os índices da rodada continuarem
 // valendo; fora dela, é retirado da lista. O anfitrião é o primeiro que ficou.
 const hostOf = room => room.players.findIndex(p => !p.gone);
@@ -54,8 +54,28 @@ export const MAX_RUNOFFS = 3;
 // palavra secreta dentro de uma pista.
 export const cleanText = value => typeof value==='string' ? value.replace(/\p{C}/gu,'').replace(/\s+/g,' ').trim() : '';
 function outcomeOf(round) {
+  if (round.guess?.hit) return 'stolen';
   const {accused,tied} = countVotes(round);
   return tied.length ? 'tie' : round.impostors.every(i => accused.includes(i)) ? 'crew' : 'impostors';
+}
+// Última chance: quando a turma acha os impostores, cada um pode chutar a
+// palavra uma vez antes da revelação. Acertou, rouba a vitória ('stolen').
+function closeBallot(room) {
+  if (outcomeOf(room.round)==='crew' && room.settings?.lastChance!==false) {
+    room.phase = 'guess';
+    room.round.guess = {attempts:[]};
+    return;
+  }
+  room.phase = 'result';
+  award(room);
+}
+function guessDone(room) {
+  const {round} = room;
+  return round.guess.hit || round.impostors.every(i => room.players[i]?.gone || round.guess.attempts.some(a => a.author===round.players[i]));
+}
+function closeGuess(room) {
+  room.phase = 'result';
+  award(room);
 }
 // Mesma regra do placar presencial: acerto da turma dá +1 a cada civil; fuga
 // (inclusive por empate) dá +2 a cada impostor. Só rodadas votadas pontuam.
@@ -75,7 +95,7 @@ function award(room) {
 function finishBallot(room) {
   const round = room.round;
   const {fixed,tied} = countVotes(round);
-  if (!tied.length || (round.runoff?.pass || 0) >= MAX_RUNOFFS) {room.phase='result'; award(room); return;}
+  if (!tied.length || (round.runoff?.pass || 0) >= MAX_RUNOFFS) {closeBallot(room); return;}
   round.runoff = {pass:(round.runoff?.pass || 0)+1, candidates:tied, fixed};
   round.ballots = round.players.map(() => null);
 }
@@ -114,6 +134,13 @@ function tick(room, now=Date.now()) {
     round.timer = room.phase==='voting' ? {key:'vote-'+round.runoff.pass,ends:now+settings.voteSeconds*1000} : null;
     return true;
   }
+  if (room.phase==='guess' && settings.voteSeconds) {
+    if (round.timer?.key!=='guess') {round.timer = {key:'guess',ends:now+settings.voteSeconds*1000}; return true;}
+    if (round.timer.ends>now) return false;
+    round.timer = null;
+    closeGuess(room);
+    return true;
+  }
   if (round?.timer && !inRound(room)) {round.timer = null; return true;}
   return false;
 }
@@ -124,7 +151,7 @@ function view(room, index) {
     .sort((a,b) => b.points-a.points || a.name.localeCompare(b.name,'pt-BR'));
   const result = {settings:room.settings,scores,chat:(room.chat?.messages || []).slice(-50),names:players.map(p=>p.name),away:players.flatMap((p,i)=>p.gone ? [i] : []),code,phase,
     host:index===host,hostIndex:host,me:players[index].name};
-  if (round?.timer && inRound(room)) result.timer = {remaining:Math.max(0,round.timer.ends-Date.now()),total:(phase==='voting' ? room.settings.voteSeconds : room.settings.turnSeconds)*1000};
+  if (round?.timer && inRound(room)) result.timer = {remaining:Math.max(0,round.timer.ends-Date.now()),total:(phase==='playing' ? room.settings.turnSeconds : room.settings.voteSeconds)*1000};
   if (round) Object.assign(result,{number:round.number,starter:round.players[round.starter],clues:round.clues || []});
   if (phase==='playing') Object.assign(result,{card:roleFor(round,index),turn:turnOf(room)});
   if (phase==='voting') result.voting = {
@@ -133,7 +160,13 @@ function view(room, index) {
     ...(round.runoff ? {...round.runoff,last:round.runoff.pass>=MAX_RUNOFFS} : {}),
     mine:round.ballots[index]
   };
-  if (phase==='result') result.result = {word:round.word,impostors:round.impostors.map(i=>round.players[i])};
+  if (phase==='guess') {
+    const impostor = round.impostors.includes(index);
+    result.guess = {impostors:round.impostors.map(i=>round.players[i]),attempts:round.guess.attempts.map(({author,text})=>({author,text})),
+      canGuess:impostor && !round.guess.attempts.some(a=>a.author===players[index].name)};
+    if (impostor) result.card = roleFor(round,index);
+  }
+  if (phase==='result') result.result = {word:round.word,impostors:round.impostors.map(i=>round.players[i]),guesses:round.guess?.attempts || []};
   if (phase==='result' && round.ballots) {
     const {counts,accused} = countVotes(round);
     result.result.election = {counts,outcome:outcomeOf(round)};
@@ -184,7 +217,7 @@ export async function handleRoom(request,db,entries) {
       const ticked=tick(room);
       if (action==='state' && !ticked) return json(view(room,index));
       if (action!=='state') {
-      if (!['clue','vote','leave','chat'].includes(action) && index!==hostOf(room)) return error(403,'Só quem comanda a sala pode fazer isso.');
+      if (!['clue','vote','leave','chat','guess'].includes(action) && index!==hostOf(room)) return error(403,'Só quem comanda a sala pode fazer isso.');
       if (!['leave','kick','chat'].includes(action) && input.number!==(room.round?.number || 0)) return error(409,'A rodada mudou. Atualize a sala.');
       if (action==='leave' || action==='kick') {
         const target = action==='leave' ? index : input.player;
@@ -192,6 +225,7 @@ export async function handleRoom(request,db,entries) {
           return error(400,'Escolha outro participante da sala.');
         room.players[target].gone = true;
         if (room.phase==='voting' && allVoted(room)) finishBallot(room);
+        if (room.phase==='guess' && guessDone(room)) closeGuess(room);
       } else if (action==='chat') {
         const sticker=input.sticker;
         if (sticker!==undefined && !STICKERS.some(item=>item.id===sticker)) return error(400,'Figurinha desconhecida.');
@@ -258,14 +292,26 @@ export async function handleRoom(request,db,entries) {
         index=room.players.findIndex(p=>p.token===token);
         const turnSeconds=input.turnSeconds ?? 0, voteSeconds=input.voteSeconds ?? 0;
         if (!TURN_SECONDS.includes(turnSeconds) || !VOTE_SECONDS.includes(voteSeconds)) return error(400,'Escolha um tempo da lista.');
-        const settings={categories:chosen,levels,hints:input.hints!==false,impostorCount:input.impostorCount??1,turnSeconds,voteSeconds};
+        const settings={categories:chosen,levels,hints:input.hints!==false,impostorCount:input.impostorCount??1,turnSeconds,voteSeconds,lastChance:input.lastChance!==false};
         try {
           Object.assign(room,createRound({entries,categories:chosen,categoryNames,levels,names:room.players.map(p=>p.name),
             hints:settings.hints,impostorCount:settings.impostorCount,usedWords:room.usedWords,number:input.number+1,categoryMix:'balanced'}));
         } catch (err) {return error(400,err.message);}
         room.settings=settings;
         room.phase='playing';
-      } else if (action==='reveal' && room.phase==='playing') room.phase='result';
+      } else if (action==='guess') {
+        if (room.phase!=='guess') return error(409,'A última chance não está aberta.');
+        if (!room.round.impostors.includes(index)) return error(403,'Só o impostor pode chutar a palavra.');
+        const text=cleanText(input.text);
+        if (!text || text.length>80) return error(400,'Escreva um chute de até 80 caracteres.');
+        const {round}=room, author=room.players[index].name;
+        if (round.guess.attempts.some(a=>a.author===author)) return error(409,'Você já usou sua última chance.');
+        const hit=normalize(text)===normalize(round.word);
+        round.guess.attempts.push({author,text,hit});
+        if (hit) round.guess.hit=true;
+        if (guessDone(room)) closeGuess(room);
+      } else if (action==='end-guess' && room.phase==='guess') closeGuess(room);
+      else if (action==='reveal' && room.phase==='playing') room.phase='result';
       else if (action==='reset-scores' && !inRound(room)) delete room.scores;
       else if (action==='cancel-vote' && room.phase==='voting') {
         if ((input.pass ?? 0)!==(room.round.runoff?.pass || 0)) return error(409,'A votação mudou. Confira o desempate.');

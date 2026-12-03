@@ -70,7 +70,7 @@ for (const choices of [1,2]) test('votação privada com '+choices+' suspeito(s)
   const names=choices===1 ? ['Bia','Caio'] : ['Bia','Caio','Dani','Eva','Fê','Gil'];
   const members=[host,...await Promise.all(names.map(name=>api('join',{name})))];
   const action=(kind,who=0,data={})=>api(kind,{number:1,...data},members[who].token);
-  await action('start',0,{number:0,impostorCount:choices});
+  await action('start',0,{number:0,impostorCount:choices,lastChance:false});
   assert.equal((await action('vote',1,{picks:[0]})).status,409);
   assert.equal((await action('open-vote',1)).status,403);
   const open=await action('open-vote');
@@ -97,7 +97,7 @@ for (const choices of [1,2]) test('votação privada com '+choices+' suspeito(s)
   const expected=indices.slice(0,choices).every(i=>end.result.impostors.includes(end.names[i])) ? 'crew' : 'impostors';
   assert.equal(end.result.election.outcome,expected);
   assert.deepEqual((await cast(0)).result,end.result);
-  await action('start',0,{impostorCount:choices});
+  await action('start',0,{impostorCount:choices,lastChance:false});
   await action('open-vote',0,{number:2});
   assert.equal((await cast(0)).status,409);
   const ties=indices.map(i=>Array.from({length:choices},(_,j)=>(i+j+1)%members.length));
@@ -123,7 +123,7 @@ test('desempate da segunda vaga mantém o primeiro suspeito e restringe os votos
   const host=await api('create',{name:'Ana'});
   const members=[host];
   for (const name of ['Bia','Caio','Dani','Eva','Fê','Gil']) members.push(await api('join',{name}));
-  await api('start',{number:0,impostorCount:2},host.token);
+  await api('start',{number:0,impostorCount:2,lastChance:false},host.token);
   await api('open-vote',{number:1},host.token);
   const cast=(voter,picks,pass)=>api('vote',{number:1,picks,pass},members[voter].token);
   const initial=[[1,2],[0,2],[0,1],[0,2],[0,1],[0,3],[0,4]];
@@ -156,7 +156,7 @@ test('participante sai, anfitrião remove, comando passa adiante e a votação n
   assert.equal((await api('state',{},dani.token)).status,403);
   const dani2=await api('join',{name:'Dani'});
   assert.equal(dani2.status,200);
-  await api('start',{number:0},host.token);
+  await api('start',{number:0,lastChance:false},host.token);
   await api('open-vote',{number:1},host.token);
   const left=await api('leave',{},caio.token);
   assert.deepEqual(left,{status:200,left:true});
@@ -200,7 +200,7 @@ test('anfitrião escolhe categorias e dificuldade, e pode trocar a palavra no me
   for (const name of ['Bia','Caio']) guests.push(await api('join',{name}));
   for (const bad of [{categories:[]},{categories:['nada']},{categories:['bible','bible']},{levels:[]},{levels:['facil']},{categories:'bible'}])
     assert.equal((await api('start',{number:0,...bad},host.token)).status,400);
-  const settings={categories:['bible'],levels:['easy'],hints:false,impostorCount:1,turnSeconds:0,voteSeconds:0};
+  const settings={categories:['bible'],levels:['easy'],hints:false,impostorCount:1,turnSeconds:0,voteSeconds:0,lastChance:true};
   const first=await api('start',{number:0,...settings},host.token);
   assert.deepEqual(first.settings,settings);
   assert.equal(first.card.category,'Bíblia');
@@ -249,7 +249,7 @@ test('placar online soma só rodadas votadas e o anfitrião pode zerar',async()=
   const members=[await api('create',{name:'Ana'})];
   for (const name of ['__proto__','Caio']) members.push(await api('join',{name}));
   const host=members[0].token;
-  await api('start',{number:0},host);
+  await api('start',{number:0,lastChance:false},host);
   await api('open-vote',{number:1},host);
   const {names}=await api('state',{},host);
   await Promise.all(members.map((m,i)=>api('vote',{number:1,picks:[i===2 ? 0 : 2]},m.token)));
@@ -299,7 +299,7 @@ test('timer: vez esgotada pula a pista, votação esgotada conta como abstençã
   const host=members[0].token;
   for (const bad of [{turnSeconds:5},{voteSeconds:-1},{turnSeconds:'30'}])
     assert.equal((await api('start',{number:0,...bad},host)).status,400);
-  const start=await api('start',{number:0,turnSeconds:30,voteSeconds:60},host);
+  const start=await api('start',{number:0,turnSeconds:30,voteSeconds:60,lastChance:false},host);
   assert.deepEqual(start.timer,{remaining:40000,total:30000});
   const first=start.turn;
   now+=39000;
@@ -343,4 +343,53 @@ test('figurinhas: só as do jogo entram na conversa',async()=>{
   for (const bad of ['../x','<svg>','nada',7,null]) assert.equal((await api('chat',{sticker:bad},ana.token)).status,400);
   const sent=await api('chat',{sticker:'lupa',text:'ignorado'},ana.token);
   assert.deepEqual(sent.chat,[{id:1,author:'Ana',sticker:'lupa'}]);
+});
+
+test('última chance: impostor achado chuta a palavra uma vez e pode roubar a vitória',async()=>{
+  for (const acerta of [true,false]) {
+    const api=roomClient();
+    const members=[await api('create',{name:'Ana'})];
+    for (const name of ['Bia','Caio']) members.push(await api('join',{name}));
+    const host=members[0].token;
+    const start=await api('start',{number:0},host);
+    const states=await Promise.all(members.map(m=>api('state',{},m.token)));
+    const imp=states.findIndex(s=>s.card.impostor);
+    const word=states.find(s=>!s.card.impostor).card.text;
+    await api('open-vote',{number:1},host);
+    await Promise.all(members.map((m,i)=>api('vote',{number:1,picks:[i===imp ? (imp+1)%3 : imp]},m.token)));
+    const civil=members[(imp+1)%3].token, impostor=members[imp].token;
+    const guess=await api('state',{},civil);
+    assert.equal(guess.phase,'guess');
+    assert.deepEqual(guess.guess,{impostors:[start.names[imp]],attempts:[],canGuess:false});
+    assert.ok(!guess.result && !JSON.stringify(guess).includes(word));
+    assert.equal((await api('guess',{number:1,text:word},civil)).status,403);
+    assert.equal((await api('state',{},impostor)).guess.canGuess,true);
+    assert.equal((await api('chat',{text:word},civil)).status,400);
+    const end=await api('guess',{number:1,text:acerta ? ' '+word.toUpperCase()+' ' : 'nada a ver'},impostor);
+    assert.equal(end.phase,'result');
+    assert.equal(end.result.election.outcome,acerta ? 'stolen' : 'crew');
+    const points=Object.fromEntries(end.scores.map(s=>[s.name,s.points]));
+    start.names.forEach((n,i)=>assert.equal(points[n],acerta ? (i===imp ? 2 : 0) : (i===imp ? 0 : 1)));
+    assert.equal((await api('guess',{number:1,text:word},impostor)).status,409);
+  }
+});
+
+test('última chance: anfitrião encerra e o impostor que sai não trava',async()=>{
+  const api=roomClient();
+  const members=[await api('create',{name:'Ana'})];
+  for (const name of ['Bia','Caio','Dani']) members.push(await api('join',{name}));
+  const host=members[0].token;
+  await api('start',{number:0},host);
+  const states=await Promise.all(members.map(m=>api('state',{},m.token)));
+  const imp=states.findIndex(s=>s.card.impostor);
+  await api('open-vote',{number:1},host);
+  await Promise.all(members.map((m,i)=>api('vote',{number:1,picks:[i===imp ? (imp+1)%4 : imp]},m.token)));
+  assert.equal((await api('state',{},host)).phase,'guess');
+  if (imp===0) {
+    assert.equal((await api('leave',{},host)).left,true);
+    assert.equal((await api('state',{},members[1].token)).phase,'result');
+  } else {
+    assert.equal((await api('end-guess',{number:1},members[imp].token)).status,403);
+    assert.equal((await api('end-guess',{number:1},host)).phase,'result');
+  }
 });

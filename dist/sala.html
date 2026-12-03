@@ -5,6 +5,7 @@
 <section class="panel" hidden id="room"><div><span class="eyebrow">CÓDIGO DA SALA</span><h2 id="code"></h2><button class="secondary" id="copy">Copiar convite</button></div><div><h2>Participantes</h2><ul id="names"></ul></div><p id="phase" role="status"></p>
 <div id="timer" hidden><span id="timer-text"></span><div class="timer-track"><i id="timer-bar"></i></div></div>
 <div id="settings"><label><input id="hints" type="checkbox" checked> Dica para o impostor</label><label><input id="two" type="checkbox"> Dois impostores (7+ pessoas)</label>
+<label><input id="last-chance-setting" type="checkbox" checked> Última chance: impostor achado pode chutar a palavra</label>
 <div class="timer-settings"><label>Tempo para cada pista<select id="turn-seconds"><option value="0">Sem limite</option><option value="30">30 segundos</option><option value="45">45 segundos</option><option value="60">1 minuto</option><option value="90">1 min e meio</option><option value="120">2 minutos</option></select></label>
 <label>Tempo para votar<select id="vote-seconds"><option value="0">Sem limite</option><option value="30">30 segundos</option><option value="60">1 minuto</option><option value="90">1 min e meio</option><option value="120">2 minutos</option></select></label></div>
 <details id="word-settings"><summary>Categorias e dificuldade</summary>
@@ -35,6 +36,15 @@
     <button class="primary" id="submit-vote" disabled>Confirmar voto</button>
   </form>
   <p id="my-vote" hidden></p>
+</section>
+<section id="last-chance" aria-labelledby="last-chance-title" hidden>
+  <h2 id="last-chance-title">Última chance</h2>
+  <p id="guess-info"></p>
+  <ul id="guess-attempts"></ul>
+  <form id="guess-form" hidden><label for="guess-text">Qual é a palavra?</label>
+    <input id="guess-text" maxlength="80" autocomplete="off" placeholder="Seu chute">
+    <button class="primary">Chutar a palavra</button></form>
+  <button class="text-button" id="end-guess" hidden>Encerrar e revelar</button>
 </section>
 <section id="tally" hidden><h2 id="outcome"></h2><p id="final-accused" hidden></p><ol id="vote-counts" aria-label="Apuração da votação final"></ol></section>
 <p id="result"></p>

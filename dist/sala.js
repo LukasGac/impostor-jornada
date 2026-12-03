@@ -129,7 +129,7 @@ function renderVoting(next) {
   el('tally').hidden = !election;
   if (election && (state?.code !== next.code || state.number !== next.number || !state.result?.election)) {
     el('outcome').textContent = {crew:'A turma acertou!', impostors:'O impostor escapou!', tie:'Empate sem decisão: o impostor escapou!', stolen:'O impostor acertou a palavra e roubou a vitória!'}[election.outcome];
-    if (election.outcome !== 'crew' && next.result.impostors.length === 2) el('outcome').textContent = election.outcome === 'tie' ? 'Empate sem decisão: os impostores escaparam!' : 'Os impostores venceram!';
+    if (next.result.impostors.length === 2 && ['tie','impostors'].includes(election.outcome)) el('outcome').textContent = election.outcome === 'tie' ? 'Empate sem decisão: os impostores escaparam!' : 'Os impostores venceram!';
     el('final-accused').hidden = !election.accused;
     el('final-accused').textContent = election.accused ? 'A turma escolheu ' + election.accused.join(' e ') + '. Votos do último desempate abaixo.' : '';
     el('vote-counts').replaceChildren(...election.counts.map(({name,votes}) => {
@@ -163,7 +163,7 @@ function renderChat(next) {
 function renderScores(next) {
   const scores = next.scores || [];
   el('scoreboard').hidden = !scores.length;
-  el('reset-scores').hidden = !next.host || next.phase === 'playing' || next.phase === 'voting';
+  el('reset-scores').hidden = !next.host || !['lobby','result'].includes(next.phase);
   el('score-list').replaceChildren(...scores.map(({name, points}) => {
     const item = document.createElement('li');
     const who = document.createElement('span');
@@ -220,11 +220,12 @@ function render(next) {
     const away = next.away?.includes(i);
     li.textContent = name + (name === next.me ? ' (você)' : '') + (i === next.hostIndex ? ' · anfitrião' : '') + (away ? ' · saiu' : '');
     li.classList.toggle('away', Boolean(away));
-    if (next.host && name !== next.me && !away) {
+    const playerId = next.playerIds?.[i];
+    if (next.host && name !== next.me && !away && playerId) {
       const remove = document.createElement('button');
       remove.type = 'button'; remove.className = 'text-button remove';
       remove.textContent = 'Remover'; remove.setAttribute('aria-label', 'Remover ' + name);
-      remove.onclick = () => { if (confirm('Remover ' + name + ' da sala?')) run('kick', {player:i}); };
+      remove.onclick = () => { if (confirm('Remover ' + name + ' da sala?')) run('kick', {playerId}); };
       li.append(' ', remove);
     }
     return li;
@@ -232,10 +233,12 @@ function render(next) {
   const playing = next.phase === 'playing';
   el('phase').textContent = playing ? 'Rodada ' + next.number + ' · ' + next.starter + ' começa a conversa.' :
     next.voting ? 'Rodada ' + next.number + ' · Votação aberta.' : next.guess ? 'Rodada ' + next.number + ' · Última chance do impostor.' : next.result ? 'Rodada encerrada.' : next.names.length < 3 ? 'Aguardando pelo menos 3 participantes.' : 'Aguardando o início da rodada.';
-  el('settings').hidden = el('start').hidden = playing || Boolean(next.voting) || !next.host;
+  el('settings').hidden = el('start').hidden = playing || Boolean(next.voting || next.guess) || !next.host;
   el('start').textContent = next.number ? 'Sortear nova rodada' : 'Iniciar rodada';
-  el('start').disabled = next.names.length < 3;
-  el('two').disabled = next.names.length < 7;
+  const activeCount = next.names.length - (next.away?.length || 0);
+  el('start').disabled = el('skip-round').disabled = activeCount < 3;
+  el('two').disabled = activeCount < 7;
+  if (el('two').disabled) el('two').checked = false;
   el('reveal').hidden = el('skip-round').hidden = (!playing && !next.voting) || !next.host; el('toggle').hidden = !next.card;
   el('reveal').textContent = next.voting ? 'Cancelar votação e revelar' : 'Revelar sem votação';
   el('result').hidden = !next.result;
@@ -296,8 +299,8 @@ el('clue-form').onsubmit = async event => {
 };
 el('leave').onclick = () => { if (confirm('Sair desta sala? Para voltar, entre de novo com um apelido.')) run('leave'); };
 el('skip-turn').onclick = () => {
-  const name = state.names[state.turn];
-  if (confirm('Pular a vez de ' + name + '?')) run('skip-turn', {number:state.number});
+  const {names, number, turn} = state;
+  if (confirm('Pular a vez de ' + names[turn] + '?')) run('skip-turn', {number, turn});
 };
 el('reset-scores').onclick = () => { if (confirm('Zerar o placar de todos?')) run('reset-scores', {number:state.number || 0}); };
 el('talk-form').onsubmit = async event => {

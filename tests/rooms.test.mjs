@@ -39,12 +39,17 @@ test('sala sincroniza membros, preserva cartas privadas e protege comandos do an
   assert.equal((await clue('', 'amanhecer')).status,403);
   assert.equal((await clue(host.token,'   ')).status,400);
   assert.equal((await clue(host.token,'x'.repeat(81))).status,400);
-  const submitted=await Promise.all([clue(host.token,' manhã '),clue(guests[0].token,'brisa')]);
-  assert.ok(submitted.every(s=>s.status===200));
-  const chat=(await api('state',{},guests[1].token)).clues;
-  assert.deepEqual(chat.map(c=>[c.author,c.text]).sort(),[['Ana','manhã'],['Bia','brisa']]);
-  assert.deepEqual((await clue(host.token,'manhã')).clues,chat);
-  assert.equal((await clue(host.token,'outra')).status,409);
+  const tokens=[host,...guests].map(p=>p.token);
+  const seat=k=>(start.names.indexOf(start.starter)+k)%7;
+  assert.equal(start.turn,seat(0));
+  assert.equal((await clue(tokens[seat(1)],'brisa')).status,409);
+  assert.equal((await clue(tokens[seat(0)],' manhã ')).status,200);
+  assert.equal((await clue(tokens[seat(1)],'brisa')).status,200);
+  const chat=(await api('state',{},tokens[seat(2)])).clues;
+  assert.deepEqual(chat.map(c=>[c.author,c.text]),[[start.names[seat(0)],'manhã'],[start.names[seat(1)],'brisa']]);
+  assert.deepEqual((await clue(tokens[seat(0)],'manhã')).clues,chat);
+  assert.equal((await clue(tokens[seat(0)],'outra')).status,409);
+  assert.equal((await api('skip-turn',{number:1},tokens[seat(2)])).status,seat(2)===0 ? 200 : 403);
   assert.equal((await api('reveal',{number:1},guests[0].token)).status,403);
   const end=await api('reveal',{number:1},host.token);
   assert.equal(end.result.impostors.length,2);
@@ -55,7 +60,7 @@ test('sala sincroniza membros, preserva cartas privadas e protege comandos do an
   assert.equal(next.number,2);
   assert.deepEqual(next.clues,[]);
   assert.equal((await clue(host.token,'atrasada')).status,409);
-  assert.equal((await clue(host.token,'noite',2)).status,200);
+  assert.equal((await clue(tokens[next.names.indexOf(next.starter)],'noite',2)).status,200);
   assert.equal((await api('reveal',{number:1},host.token)).status,409);
 });
 
@@ -170,4 +175,20 @@ test('participante sai, anfitrião remove, comando passa adiante e a votação n
   assert.equal(end.phase,'result');
   assert.deepEqual(end.names,['Bia','Dani']);
   assert.equal(end.result.election.counts.reduce((total,row)=>total+row.votes,0),3);
+});
+
+test('fila de pistas: vez segue a roda, pula quem saiu, anfitrião pula a vez e civil não escreve a palavra',async()=>{
+  const api=roomClient();
+  const members=[await api('create',{name:'Ana'})];
+  for (const name of ['Bia','Caio','Dani']) members.push(await api('join',{name}));
+  const start=await api('start',{number:0},members[0].token);
+  const seat=k=>(start.names.indexOf(start.starter)+k)%4;
+  const first=await api('state',{},members[seat(0)].token);
+  const word=first.card.impostor ? null : first.card.text;
+  if (word) assert.equal((await api('clue',{number:1,text:'é '+word.toUpperCase()},members[seat(0)].token)).status,400);
+  const skip=await api('skip-turn',{number:1},members[0].token);
+  assert.deepEqual(skip.clues[0],{author:start.names[seat(0)],text:'',skipped:true});
+  assert.equal(skip.turn,seat(1));
+  await api('leave',{},members[seat(1)].token);
+  assert.equal((await api('state',{},members[seat(2)].token)).turn,seat(2));
 });

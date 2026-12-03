@@ -66,7 +66,9 @@ function finishBallot(room) {
 async function view(room, index) {
   const {players,code,phase,round} = room;
   const host = hostOf(room);
-  const result = {names:players.map(p=>p.name),playerIds:await playerIds(players),away:players.flatMap((p,i)=>p.gone ? [i] : []),code,phase,
+  const away = players.flatMap((p,i)=>p.gone ? [i] : []);
+  const settings = room.settings && players.length-away.length<7 ? {...room.settings,impostorCount:1} : room.settings;
+  const result = {settings,names:players.map(p=>p.name),playerIds:await playerIds(players),away,code,phase,
     host:index===host,hostIndex:host,me:players[index].name};
   if (round) Object.assign(result,{number:round.number,starter:round.players[round.starter],clues:round.clues || []});
   if (phase==='playing') Object.assign(result,{card:roleFor(round,index),turn:turnOf(room)});
@@ -177,13 +179,20 @@ export async function handleRoom(request,db,entries) {
         if (room.phase!=='voting') return error(409,'A votação está fechada.');
         round.ballots[index] = sorted;
         if (allVoted(room)) finishBallot(room);
-      } else if (action==='start' && ['lobby','result'].includes(room.phase)) {
-        compact(room);
+      } else if (action==='start') {
+        // Começar no meio de uma rodada descarta a palavra atual sem revelar.
+        const subset=(list,all)=>Array.isArray(list) && list.length>0 && new Set(list).size===list.length && list.every(item=>all.includes(item));
+        const chosen=input.categories ?? categories, levels=input.levels ?? LEVELS;
+        if (!subset(chosen,categories)) return error(400,'Escolha pelo menos uma categoria.');
+        if (!subset(levels,LEVELS)) return error(400,'Escolha pelo menos uma dificuldade.');
+        room.players=room.players.filter(p=>!p.gone);
         index=room.players.findIndex(p=>p.token===token);
+        const settings={categories:chosen,levels,hints:input.hints!==false,impostorCount:input.impostorCount??1};
         try {
-          Object.assign(room,createRound({entries,categories,categoryNames,levels:LEVELS,names:room.players.map(p=>p.name),
-            hints:input.hints!==false,impostorCount:input.impostorCount??1,usedWords:room.usedWords,number:input.number+1,categoryMix:'balanced'}));
+          Object.assign(room,createRound({entries,categories:chosen,categoryNames,levels,names:room.players.map(p=>p.name),
+            hints:settings.hints,impostorCount:settings.impostorCount,usedWords:room.usedWords,number:input.number+1,categoryMix:'balanced'}));
         } catch (err) {return error(400,err.message);}
+        room.settings=settings;
         room.phase='playing';
       } else if (action==='reveal' && room.phase==='playing') room.phase='result';
       else if (action==='cancel-vote' && room.phase==='voting') {

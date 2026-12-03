@@ -3,7 +3,11 @@
 <body><header class="topbar"><a class="brand" href="./"><img src="./icon.svg" width="40" alt=""> impostor <span class="brand-sub">DA JORNADA</span></a></header><main class="setup narrow sala"><a class="back-button" href="./">← Início</a><h1>Sala online</h1>
 <form class="panel" id="entry"><label>Seu apelido<input name="name" required maxlength="24" autocomplete="nickname"></label><button class="primary" value="create">Criar sala</button><label>Código da sala<input name="code" maxlength="6" autocapitalize="characters" placeholder="ABC234"></label><button class="secondary" value="join">Entrar com código</button></form>
 <section class="panel" hidden id="room"><div><span class="eyebrow">CÓDIGO DA SALA</span><h2 id="code"></h2><button class="secondary" id="copy">Copiar convite</button></div><div><h2>Participantes</h2><ul id="names"></ul></div><p id="phase" role="status"></p>
-<div id="settings"><label><input id="hints" type="checkbox" checked> Dica para o impostor</label><label><input id="two" type="checkbox"> Dois impostores (7+ pessoas)</label></div>
+<div id="settings"><label><input id="hints" type="checkbox" checked> Dica para o impostor</label><label><input id="two" type="checkbox"> Dois impostores (7+ pessoas)</label>
+<details id="word-settings"><summary>Categorias e dificuldade</summary>
+<fieldset><legend>Categorias</legend><div id="room-categories" class="option-grid"></div></fieldset>
+<fieldset><legend>Dificuldade</legend><div id="room-levels" class="option-grid"></div></fieldset>
+</details></div>
 <button class="primary" id="start">Iniciar rodada</button><button class="primary" id="toggle">Ver minha carta</button>
 <section id="card" hidden><span class="eyebrow" id="role"></span><h2 id="word"></h2><p id="category"></p></section>
 <section id="chat" aria-labelledby="chat-title" hidden>
@@ -30,4 +34,4 @@
   <p id="my-vote" hidden></p>
 </section>
 <section id="tally" hidden><h2 id="outcome"></h2><p id="final-accused" hidden></p><ol id="vote-counts" aria-label="Apuração da votação final"></ol></section>
-<p id="result"></p><button class="text-button" id="reveal">Revelar sem votação</button><button class="text-button" id="leave">Sair da sala</button></section><p id="notice" role="status"></p></main><script type="module" src="./sala.js"></script></body></html>
+<p id="result"></p><button class="text-button" id="reveal">Revelar sem votação</button><button class="text-button" id="skip-round" hidden>Sortear outra palavra</button><button class="text-button" id="leave">Sair da sala</button></section><p id="notice" role="status"></p></main><script type="module" src="./sala.js"></script></body></html>

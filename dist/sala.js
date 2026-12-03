@@ -1,4 +1,23 @@
+import {CATEGORIES} from './categories.js';
 const el = id => document.getElementById(id);
+const LEVEL_NAMES = {easy:'Fácil', medium:'Média', hard:'Difícil'};
+function checkbox(name, value, text) {
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  input.type = 'checkbox'; input.name = name; input.value = value; input.checked = true;
+  label.append(input, ' ' + text);
+  return label;
+}
+el('room-categories').replaceChildren(...CATEGORIES.map(c => checkbox('category', c.id, c.cardName || c.name)));
+el('room-levels').replaceChildren(...Object.entries(LEVEL_NAMES).map(([id, text]) => checkbox('level', id, text)));
+const checked = name => [...el('settings').querySelectorAll('input[name=' + name + ']:checked')].map(input => input.value);
+function applySettings(settings) {
+  if (!settings) return;
+  for (const input of el('settings').querySelectorAll('input[name=category]')) input.checked = settings.categories.includes(input.value);
+  for (const input of el('settings').querySelectorAll('input[name=level]')) input.checked = settings.levels.includes(input.value);
+  el('hints').checked = settings.hints;
+  el('two').checked = settings.impostorCount === 2;
+}
 const form = el('entry');
 let code = (new URLSearchParams(location.search).get('sala') || '').toUpperCase();
 // localStorage mantém a identidade ao fechar a aba ou o navegador; sair da sala apaga.
@@ -91,6 +110,7 @@ function renderVoting(next) {
   }
 }
 function render(next) {
+  if (JSON.stringify(state?.settings) !== JSON.stringify(next.settings)) applySettings(next.settings);
   renderVoting(next);
   renderClues(next);
   if (state?.number !== next.number || next.phase !== 'playing') hideCard();
@@ -117,9 +137,11 @@ function render(next) {
     next.voting ? 'Rodada ' + next.number + ' · Votação aberta.' : next.result ? 'Rodada encerrada.' : next.names.length < 3 ? 'Aguardando pelo menos 3 participantes.' : 'Aguardando o início da rodada.';
   el('settings').hidden = el('start').hidden = playing || Boolean(next.voting) || !next.host;
   el('start').textContent = next.number ? 'Sortear nova rodada' : 'Iniciar rodada';
-  el('start').disabled = next.names.length < 3;
-  el('two').disabled = next.names.length < 7;
-  el('reveal').hidden = (!playing && !next.voting) || !next.host; el('toggle').hidden = !playing;
+  const activeCount = next.names.length - (next.away?.length || 0);
+  el('start').disabled = el('skip-round').disabled = activeCount < 3;
+  el('two').disabled = activeCount < 7;
+  if (el('two').disabled) el('two').checked = false;
+  el('reveal').hidden = el('skip-round').hidden = (!playing && !next.voting) || !next.host; el('toggle').hidden = !playing;
   el('reveal').textContent = next.voting ? 'Cancelar votação e revelar' : 'Revelar sem votação';
   el('result').hidden = !next.result;
   el('result').textContent = next.result ? 'Palavra: ' + next.result.word + ' · Impostor(es): ' + next.result.impostors.join(' e ') : '';
@@ -163,7 +185,11 @@ form.onsubmit = event => {
   event.preventDefault();
   run(event.submitter?.value || 'join', {name:form.elements.name.value, code:form.elements.code.value.trim().toUpperCase()});
 };
-el('start').onclick = () => run('start', {number:state.number || 0, hints:el('hints').checked, impostorCount:el('two').checked ? 2 : 1});
+const settings = () => ({hints:el('hints').checked, impostorCount:el('two').checked ? 2 : 1, categories:checked('category'), levels:checked('level')});
+el('start').onclick = () => run('start', {number:state.number || 0, ...settings()});
+el('skip-round').onclick = () => {
+  if (confirm('Descartar esta palavra sem revelar e sortear outra rodada?')) run('start', {number:state.number, ...(state.settings || settings())});
+};
 el('clue-form').onsubmit = async event => {
   event.preventDefault();
   const input = el('clue-text');

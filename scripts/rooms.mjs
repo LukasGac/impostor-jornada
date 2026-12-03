@@ -88,6 +88,44 @@ function finishBallot(room) {
   round.runoff = {pass:(round.runoff?.pass || 0)+1, candidates:tied, fixed};
   round.ballots = round.players.map(() => null);
 }
+export const TURN_SECONDS = [0,30,45,60,90,120];
+export const VOTE_SECONDS = [0,30,60,90,120];
+// O primeiro da rodada ganha um tempo extra para ver a carta antes de escrever.
+const READ_SECONDS = 10;
+// O relógio avança a cada pedido (as telas consultam a sala a cada 2,5 s): ao
+// esgotar a vez, a pista é pulada; ao esgotar a votação, quem não votou se
+// abstém. Devolve true quando mudou a sala, que então precisa ser salva.
+function tick(room, now=Date.now()) {
+  const round = room.round, settings = room.settings || {};
+  if (room.phase==='playing' && settings.turnSeconds) {
+    let turn = turnOf(room), changed = false;
+    if (turn>=0 && round.timer?.key!==turn) {
+      round.timer = {key:turn,ends:now+(settings.turnSeconds+((round.clues || []).length ? 0 : READ_SECONDS))*1000};
+      changed = true;
+    }
+    while (turn>=0 && round.timer.ends<=now) {
+      (round.clues ??= []).push({author:round.players[turn],text:'',skipped:true,timeout:true});
+      const base = round.timer.ends;
+      turn = turnOf(room);
+      round.timer = turn>=0 ? {key:turn,ends:base+settings.turnSeconds*1000} : null;
+      changed = true;
+    }
+    if (turn<0 && round.timer) {round.timer = null; changed = true;}
+    return changed;
+  }
+  if (room.phase==='voting' && settings.voteSeconds) {
+    const key = 'vote-'+(round.runoff?.pass || 0);
+    if (round.timer?.key!==key) {round.timer = {key,ends:now+settings.voteSeconds*1000}; return true;}
+    if (round.timer.ends>now) return false;
+    round.ballots = round.ballots.map((ballot,i) => ballot || (room.players[i]?.gone ? null : []));
+    if (round.ballots.some(ballot => ballot?.length)) finishBallot(room);
+    else {room.phase='result'; award(room);}
+    round.timer = room.phase==='voting' ? {key:'vote-'+round.runoff.pass,ends:now+settings.voteSeconds*1000} : null;
+    return true;
+  }
+  if (round?.timer && !inRound(room)) {round.timer = null; return true;}
+  return false;
+}
 async function view(room, index) {
   const {players,code,phase,round} = room;
   const host = hostOf(room);
@@ -97,6 +135,7 @@ async function view(room, index) {
   const settings = room.settings && players.length-away.length<7 ? {...room.settings,impostorCount:1} : room.settings;
   const result = {settings,scores,chat:(room.chat?.messages || []).slice(-50),names:players.map(p=>p.name),playerIds:await playerIds(players),away,code,phase,
     host:index===host,hostIndex:host,me:players[index].name};
+  if (round?.timer && inRound(room)) result.timer = {remaining:Math.max(0,round.timer.ends-Date.now()),total:(phase==='voting' ? room.settings.voteSeconds : room.settings.turnSeconds)*1000};
   if (round) Object.assign(result,{number:round.number,starter:round.players[round.starter],clues:round.clues || []});
   if (phase==='playing') Object.assign(result,{card:roleFor(round,index),turn:turnOf(room)});
   if (phase==='voting') result.voting = {
@@ -153,7 +192,9 @@ export async function handleRoom(request,db,entries) {
       index=room.players.push(newPlayer(name))-1;
     } else {
       if (index<0) return error(403,'Entre na sala com seu apelido.');
-      if (action==='state') return json(await view(room,index));
+      const ticked=tick(room);
+      if (action==='state' && !ticked) return json(await view(room,index));
+      if (action!=='state') {
       if (!['clue','vote','leave','chat'].includes(action) && index!==hostOf(room)) return error(403,'Só quem comanda a sala pode fazer isso.');
       if (!['leave','kick','chat'].includes(action) && input.number!==(room.round?.number || 0)) return error(409,'A rodada mudou. Atualize a sala.');
       if (action==='leave' || action==='kick') {
@@ -225,7 +266,9 @@ export async function handleRoom(request,db,entries) {
         if (!subset(levels,LEVELS)) return error(400,'Escolha pelo menos uma dificuldade.');
         room.players=room.players.filter(p=>!p.gone);
         index=room.players.findIndex(p=>p.token===token);
-        const settings={categories:chosen,levels,hints:input.hints!==false,impostorCount:input.impostorCount??1};
+        const turnSeconds=input.turnSeconds ?? 0, voteSeconds=input.voteSeconds ?? 0;
+        if (!TURN_SECONDS.includes(turnSeconds) || !VOTE_SECONDS.includes(voteSeconds)) return error(400,'Escolha um tempo da lista.');
+        const settings={categories:chosen,levels,hints:input.hints!==false,impostorCount:input.impostorCount??1,turnSeconds,voteSeconds};
         try {
           Object.assign(room,createRound({entries,categories:chosen,categoryNames,levels,names:room.players.map(p=>p.name),
             hints:settings.hints,impostorCount:settings.impostorCount,usedWords:room.usedWords,number:input.number+1,categoryMix:'balanced'}));
@@ -240,6 +283,8 @@ export async function handleRoom(request,db,entries) {
         room.phase='result';
       }
       else return error(409,'Ação indisponível nesta fase.');
+      }
+      tick(room);
     }
     const me=room.players[index];
     compact(room);

@@ -38,3 +38,9 @@
 #talk-form {display:flex;gap:.5rem;align-items:stretch;}
 #talk-form input {margin:0;flex:1;}
 #talk-form button {min-height:47px;padding:0 1rem;}
+.timer-settings {display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:0 1rem;}
+.timer-settings select {display:block;width:100%;margin-top:.5rem;}
+#timer {display:grid;gap:.4rem;font-weight:650;font-variant-numeric:tabular-nums;color:var(--gold);}
+#timer.urgent {color:var(--pink,#f0a3b4);}
+.timer-track {height:4px;border-radius:4px;background:#33263e;overflow:hidden;}
+#timer-bar {display:block;height:100%;background:currentColor;transition:width .25s linear;}

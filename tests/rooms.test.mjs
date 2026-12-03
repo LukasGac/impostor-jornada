@@ -266,3 +266,26 @@ test('placar online soma só rodadas votadas e o anfitrião pode zerar',async()=
   assert.equal((await api('reset-scores',{number:2},members[1].token)).status,403);
   assert.deepEqual((await api('reset-scores',{number:2},host)).scores,[]);
 });
+
+test('conversa da sala: todos falam em qualquer fase, sem a palavra secreta e sem enxurrada',async()=>{
+  const api=roomClient();
+  const host=await api('create',{name:'Ana'});
+  const bia=await api('join',{name:'Bia'});
+  const caio=await api('join',{name:'Caio'});
+  assert.equal((await api('chat',{text:'oi'},'')).status,403);
+  assert.equal((await api('chat',{text:'  '},bia.token)).status,400);
+  assert.equal((await api('chat',{text:'x'.repeat(201)},bia.token)).status,400);
+  const first=await api('chat',{text:' oi,  gente '},bia.token);
+  assert.deepEqual(first.chat,[{id:1,author:'Bia',text:'oi, gente'}]);
+  assert.equal((await api('chat',{text:'de novo'},bia.token)).status,429);
+  const start=await api('start',{number:0},host.token);
+  const cards=await Promise.all([host,bia,caio].map(p=>api('state',{},p.token)));
+  const civil=[host,caio][[cards[0],cards[2]].findIndex(s=>!s.card.impostor)];
+  const word=cards.find(s=>!s.card.impostor).card.text;
+  assert.equal((await api('chat',{text:'é '+word},civil.token)).status,400);
+  assert.equal((await api('chat',{text:'boa sorte'},caio.token)).status,200);
+  const seen=await api('state',{},host.token);
+  assert.deepEqual(seen.chat.map(m=>[m.author,m.text]),[['Bia','oi, gente'],['Caio','boa sorte']]);
+  assert.ok(!JSON.stringify(seen).includes('lastChat'));
+  assert.equal(start.number,1);
+});

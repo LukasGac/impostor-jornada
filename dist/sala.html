@@ -36,4 +36,12 @@
 <section id="tally" hidden><h2 id="outcome"></h2><p id="final-accused" hidden></p><ol id="vote-counts" aria-label="Apuração da votação final"></ol></section>
 <p id="result"></p>
 <section id="scoreboard" aria-labelledby="score-title" hidden><h2 id="score-title">Placar da sala</h2><p class="score-rule">Turma acerta: +1 para cada civil. Impostor escapa: +2 para cada impostor. Só rodadas votadas contam.</p><ol id="score-list"></ol><button class="text-button" id="reset-scores" hidden>Zerar placar</button></section>
-<button class="text-button" id="reveal">Revelar sem votação</button><button class="text-button" id="skip-round" hidden>Sortear outra palavra</button><button class="text-button" id="leave">Sair da sala</button></section><p id="notice" role="status"></p></main><script type="module" src="./sala.js"></script></body></html>
+<button class="text-button" id="reveal">Revelar sem votação</button><button class="text-button" id="skip-round" hidden>Sortear outra palavra</button><section id="talk" aria-labelledby="talk-title">
+  <h2 id="talk-title">Conversa da sala</h2>
+  <p id="empty-messages">Ninguém falou ainda. Diga oi!</p>
+  <ol id="messages" aria-label="Mensagens da sala" aria-live="polite" aria-relevant="additions"></ol>
+  <form id="talk-form"><label class="sr-only" for="talk-text">Mensagem</label>
+    <input id="talk-text" maxlength="200" autocomplete="off" placeholder="Escreva para a sala">
+    <button class="secondary" id="send-talk">Enviar</button></form>
+</section>
+<button class="text-button" id="leave">Sair da sala</button></section><p id="notice" role="status"></p></main><script type="module" src="./sala.js"></script></body></html>

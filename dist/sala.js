@@ -110,6 +110,27 @@ function renderVoting(next) {
     }));
   }
 }
+function renderChat(next) {
+  const list = el('messages');
+  if (state?.code !== next.code) list.replaceChildren();
+  const last = Number(list.lastElementChild?.dataset.id || 0);
+  const fresh = (next.chat || []).filter(message => message.id > last);
+  const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 40;
+  for (const message of fresh) {
+    const item = document.createElement('li');
+    item.dataset.id = message.id;
+    item.classList.toggle('mine', message.author === next.me);
+    const author = document.createElement('strong');
+    author.textContent = message.author;
+    const text = document.createElement('span');
+    text.textContent = message.text;
+    item.append(author, text);
+    list.append(item);
+  }
+  while (list.childElementCount > 100) list.firstElementChild.remove();
+  if (fresh.length && (nearBottom || fresh.some(message => message.author === next.me))) list.scrollTop = list.scrollHeight;
+  el('empty-messages').hidden = list.childElementCount > 0;
+}
 function renderScores(next) {
   const scores = next.scores || [];
   el('scoreboard').hidden = !scores.length;
@@ -126,6 +147,7 @@ function renderScores(next) {
 }
 function render(next) {
   renderScores(next);
+  renderChat(next);
   if (JSON.stringify(state?.settings) !== JSON.stringify(next.settings)) applySettings(next.settings);
   renderVoting(next);
   renderClues(next);
@@ -217,6 +239,17 @@ el('skip-turn').onclick = () => {
   if (confirm('Pular a vez de ' + name + '?')) run('skip-turn', {number:state.number});
 };
 el('reset-scores').onclick = () => { if (confirm('Zerar o placar de todos?')) run('reset-scores', {number:state.number || 0}); };
+el('talk-form').onsubmit = async event => {
+  event.preventDefault();
+  const input = el('talk-text');
+  const text = input.value.trim();
+  if (!text) { input.focus(); return; }
+  el('send-talk').disabled = true;
+  try {
+    await run('chat', {text});
+    if (!el('notice').dataset.connection) { input.value = ''; }
+  } finally { el('send-talk').disabled = false; input.focus(); }
+};
 el('open-vote').onclick = () => run('open-vote', {number:state.number});
 el('vote-form').onchange = () => {
   const count = selectedCandidates().length;

@@ -95,7 +95,7 @@ async function view(room, index) {
     .sort((a,b) => b.points-a.points || a.name.localeCompare(b.name,'pt-BR'));
   const away = players.flatMap((p,i)=>p.gone ? [i] : []);
   const settings = room.settings && players.length-away.length<7 ? {...room.settings,impostorCount:1} : room.settings;
-  const result = {settings,scores,names:players.map(p=>p.name),playerIds:await playerIds(players),away,code,phase,
+  const result = {settings,scores,chat:(room.chat?.messages || []).slice(-50),names:players.map(p=>p.name),playerIds:await playerIds(players),away,code,phase,
     host:index===host,hostIndex:host,me:players[index].name};
   if (round) Object.assign(result,{number:round.number,starter:round.players[round.starter],clues:round.clues || []});
   if (phase==='playing') Object.assign(result,{card:roleFor(round,index),turn:turnOf(room)});
@@ -154,14 +154,26 @@ export async function handleRoom(request,db,entries) {
     } else {
       if (index<0) return error(403,'Entre na sala com seu apelido.');
       if (action==='state') return json(await view(room,index));
-      if (!['clue','vote','leave'].includes(action) && index!==hostOf(room)) return error(403,'Só quem comanda a sala pode fazer isso.');
-      if (!['leave','kick'].includes(action) && input.number!==(room.round?.number || 0)) return error(409,'A rodada mudou. Atualize a sala.');
+      if (!['clue','vote','leave','chat'].includes(action) && index!==hostOf(room)) return error(403,'Só quem comanda a sala pode fazer isso.');
+      if (!['leave','kick','chat'].includes(action) && input.number!==(room.round?.number || 0)) return error(409,'A rodada mudou. Atualize a sala.');
       if (action==='leave' || action==='kick') {
         const target = action==='leave' ? index : (await playerIds(room.players)).indexOf(input.playerId);
         if (!room.players[target] || room.players[target].gone || (action==='kick' && target===index))
           return error(400,'Escolha outro participante da sala.');
         room.players[target].gone = true;
         if (room.phase==='voting' && allVoted(room)) finishBallot(room);
+      } else if (action==='chat') {
+        const text=cleanText(input.text);
+        if (!text || text.length>200) return error(400,'Escreva uma mensagem de até 200 caracteres.');
+        const me=room.players[index], now=Date.now();
+        if (now-(me.lastChat || 0)<800) return error(429,'Espere um instante para mandar outra mensagem.');
+        // Durante a rodada, a conversa segue a regra das pistas: civil não escreve a palavra.
+        if (inRound(room) && !room.round.impostors.includes(index) && normalize(text).includes(normalize(room.round.word)))
+          return error(400,'A mensagem não pode conter a palavra secreta.');
+        me.lastChat=now;
+        const chat=room.chat ??= {next:1,messages:[]};
+        chat.messages.push({id:chat.next++,author:me.name,text});
+        chat.messages=chat.messages.slice(-100);
       } else if (action==='clue') {
         if (room.phase!=='playing') return error(409,'Envie sua pista durante a rodada.');
         const text=cleanText(input.text);

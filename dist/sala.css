@@ -30,3 +30,11 @@
 #score-list {list-style:none;padding:0;display:grid;gap:.5rem;}
 #score-list li {display:flex;justify-content:space-between;gap:1rem;}
 #score-list li strong {color:var(--gold);}
+#talk {border-top:1px solid #786693;padding-top:1.25rem;}
+#messages {list-style:none;padding:0;margin:0 0 .75rem;display:grid;gap:.5rem;max-height:18rem;overflow-y:auto;}
+#messages li {border:0;display:grid;gap:.15rem;padding:.5rem .75rem;border-radius:12px;background:#ffffff0a;overflow-wrap:anywhere;}
+#messages li.mine {background:#a98af91f;}
+#messages strong {font-size:.8rem;color:#e0cdfc;}
+#talk-form {display:flex;gap:.5rem;align-items:stretch;}
+#talk-form input {margin:0;flex:1;}
+#talk-form button {min-height:47px;padding:0 1rem;}

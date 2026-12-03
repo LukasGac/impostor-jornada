@@ -1,7 +1,9 @@
 const el = id => document.getElementById(id);
 const form = el('entry');
 let code = (new URLSearchParams(location.search).get('sala') || '').toUpperCase();
-let token = sessionStorage.getItem('sala-' + code);
+// localStorage mantém a identidade ao fechar a aba ou o navegador; sair da sala apaga.
+const saved = c => localStorage.getItem('sala-' + c) || sessionStorage.getItem('sala-' + c);
+let token = saved(code);
 let state, busy = false;
 let pendingPoll;
 form.elements.code.value = code;
@@ -65,7 +67,7 @@ function renderVoting(next) {
     el('vote-form').hidden = Boolean(vote.mine);
     el('my-vote').hidden = !vote.mine;
     el('my-vote').textContent = vote.mine ? 'Você votou em ' + vote.mine.map(i => next.names[i]).join(' e ') + '.' : '';
-    el('vote-progress').textContent = vote.submitted + ' de ' + next.names.length + ' participantes votaram.';
+    el('vote-progress').textContent = vote.submitted + ' de ' + (vote.voters ?? next.names.length) + ' participantes votaram.';
   }
   const election = next.result?.election;
   el('tally').hidden = !election;
@@ -90,7 +92,16 @@ function render(next) {
   el('code').textContent = next.code;
   el('names').replaceChildren(...next.names.map((name, i) => {
     const li = document.createElement('li');
-    li.textContent = name + (name === next.me ? ' (você)' : '') + (i === 0 ? ' · anfitrião' : '');
+    const away = next.away?.includes(i);
+    li.textContent = name + (name === next.me ? ' (você)' : '') + (i === next.hostIndex ? ' · anfitrião' : '') + (away ? ' · saiu' : '');
+    li.classList.toggle('away', Boolean(away));
+    if (next.host && name !== next.me && !away) {
+      const remove = document.createElement('button');
+      remove.type = 'button'; remove.className = 'text-button remove';
+      remove.textContent = 'Remover'; remove.setAttribute('aria-label', 'Remover ' + name);
+      remove.onclick = () => { if (confirm('Remover ' + name + ' da sala?')) run('kick', {player:i}); };
+      li.append(' ', remove);
+    }
     return li;
   }));
   const playing = next.phase === 'playing';
@@ -105,6 +116,10 @@ function render(next) {
   el('result').hidden = !next.result;
   el('result').textContent = next.result ? 'Palavra: ' + next.result.word + ' · Impostor(es): ' + next.result.impostors.join(' e ') : '';
 }
+function leaveRoom() {
+  localStorage.removeItem('sala-' + code); sessionStorage.removeItem('sala-' + code);
+  token = null; state = null; hideCard(); el('room').hidden = true; form.hidden = false;
+}
 async function run(action, data = {}) {
   if (pendingPoll && action !== 'state') await pendingPoll;
   if (busy) return;
@@ -117,13 +132,12 @@ async function run(action, data = {}) {
       body:JSON.stringify({action,code,...data}), signal:AbortSignal.timeout(8000)});
     const next = await response.json();
     if (!response.ok) {
-      if (action === 'state' && [403,404].includes(response.status)) {
-        sessionStorage.removeItem('sala-' + code); token = null; hideCard(); el('room').hidden = true; form.hidden = false;
-      }
+      if (action === 'state' && [403,404].includes(response.status)) leaveRoom();
       throw new Error(next.error);
     }
+    if (next.left) { leaveRoom(); notice('Você saiu da sala.'); return; }
     if (next.token) {
-      token = next.token; code = next.code; sessionStorage.setItem('sala-' + code, token);
+      token = next.token; code = next.code; localStorage.setItem('sala-' + code, token);
       history.replaceState(null, '', '?sala=' + code);
     }
     if (action !== 'state' || el('notice').dataset.connection) notice('');
@@ -150,6 +164,7 @@ el('clue-form').onsubmit = async event => {
   try { await run('clue', {number:state.number, text:input.value.trim()}); }
   finally { el('send-clue').disabled = false; }
 };
+el('leave').onclick = () => { if (confirm('Sair desta sala? Para voltar, entre de novo com um apelido.')) run('leave'); };
 el('open-vote').onclick = () => run('open-vote', {number:state.number});
 el('vote-form').onchange = () => {
   const count = selectedCandidates().length;

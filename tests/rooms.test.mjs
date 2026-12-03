@@ -4,8 +4,7 @@ import {localDatabase} from '../scripts/local-db.mjs';
 import {handleRoom} from '../scripts/rooms.mjs';
 import {readFile} from 'node:fs/promises';
 const entries=JSON.parse(await readFile(new URL('../dist/bible.json',import.meta.url)));
-function roomClient() {
-  const db=localDatabase();
+function roomClient(db=localDatabase()) {
   let code;
   return async function api(action,data={},token='') {
     const request=new Request('http://localhost/api/sala',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({action,code,...data})});
@@ -15,6 +14,47 @@ function roomClient() {
     return {status:response.status,...state};
   };
 }
+test('remoção usa a mesma pessoa quando a lista muda, inclusive em salas antigas',async()=>{
+  const db=localDatabase(), api=roomClient(db);
+  const host=await api('create',{name:'Ana'});
+  const bia=await api('join',{name:'Bia'});
+  const caio=await api('join',{name:'Caio'});
+  const duda=await api('join',{name:'Duda'});
+  const row=await db.prepare('SELECT data,revision FROM rooms WHERE code=? AND expires>?').bind(host.code,Date.now()).first();
+  const room=JSON.parse(row.data);
+  for (const player of room.players) delete player.id;
+  await db.prepare('UPDATE rooms SET data=?,expires=?,revision=revision+1 WHERE code=? AND revision=?')
+    .bind(JSON.stringify(room),Date.now()+3600000,host.code,row.revision).run();
+
+  const before=await api('state',{},host.token);
+  const playerId=before.playerIds[before.names.indexOf('Caio')];
+  assert.ok(playerId && playerId!==caio.token);
+  await api('leave',{},bia.token);
+  const kicked=await api('kick',{playerId},host.token);
+  assert.deepEqual(kicked.names,['Ana','Duda']);
+  assert.equal((await api('state',{},caio.token)).status,403);
+  assert.equal((await api('state',{},duda.token)).status,200);
+  await api('join',{name:'Caio'});
+  assert.equal((await api('kick',{playerId},host.token)).status,400);
+  assert.deepEqual((await api('state',{},host.token)).names,['Ana','Duda','Caio']);
+});
+
+test('confirmar pulo depois que uma pista chega preserva a vez seguinte',async()=>{
+  const api=roomClient();
+  const members=[await api('create',{name:'Ana'})];
+  for (const name of ['Bia','Caio']) members.push(await api('join',{name}));
+  const start=await api('start',{number:0},members[0].token);
+  const clue=await api('clue',{number:1,text:'🧩'},members[start.turn].token);
+  assert.equal(clue.status,200);
+  assert.notEqual(clue.turn,start.turn);
+
+  const skip=await api('skip-turn',{number:1,turn:start.turn},members[0].token);
+  assert.equal(skip.status,409);
+  const current=await api('state',{},members[0].token);
+  assert.equal(current.turn,clue.turn);
+  assert.deepEqual(current.clues,clue.clues);
+});
+
 test('sala sincroniza membros, preserva cartas privadas e protege comandos do anfitrião',async()=>{
   const api=roomClient();
   const host=await api('create',{name:'Ana'});
@@ -49,7 +89,7 @@ test('sala sincroniza membros, preserva cartas privadas e protege comandos do an
   assert.deepEqual(chat.map(c=>[c.author,c.text]),[[start.names[seat(0)],'manhã'],[start.names[seat(1)],'brisa']]);
   assert.deepEqual((await clue(tokens[seat(0)],'manhã')).clues,chat);
   assert.equal((await clue(tokens[seat(0)],'outra')).status,409);
-  assert.equal((await api('skip-turn',{number:1},tokens[seat(2)])).status,seat(2)===0 ? 200 : 403);
+  assert.equal((await api('skip-turn',{number:1,turn:seat(2)},tokens[seat(2)])).status,seat(2)===0 ? 200 : 403);
   assert.equal((await api('reveal',{number:1},guests[0].token)).status,403);
   const end=await api('reveal',{number:1},host.token);
   assert.equal(end.result.impostors.length,2);
@@ -150,9 +190,9 @@ test('participante sai, anfitrião remove, comando passa adiante e a votação n
   const api=roomClient();
   const host=await api('create',{name:'Ana'});
   const [bia,caio,dani]=await Promise.all(['Bia','Caio','Dani'].map(name=>api('join',{name})));
-  assert.equal((await api('kick',{player:0},bia.token)).status,403);
-  assert.equal((await api('kick',{player:0},host.token)).status,400);
-  const kicked=await api('kick',{player:3},host.token);
+  assert.equal((await api('kick',{playerId:host.playerIds[0]},bia.token)).status,403);
+  assert.equal((await api('kick',{playerId:host.playerIds[0]},host.token)).status,400);
+  const kicked=await api('kick',{playerId:dani.playerIds[3]},host.token);
   assert.deepEqual(kicked.names,['Ana','Bia','Caio']);
   assert.equal((await api('state',{},dani.token)).status,403);
   const dani2=await api('join',{name:'Dani'});
@@ -186,7 +226,7 @@ test('fila de pistas: vez segue a roda, pula quem saiu, anfitrião pula a vez e 
   const first=await api('state',{},members[seat(0)].token);
   const word=first.card.impostor ? null : first.card.text;
   if (word) assert.equal((await api('clue',{number:1,text:'é '+word.toUpperCase()},members[seat(0)].token)).status,400);
-  const skip=await api('skip-turn',{number:1},members[0].token);
+  const skip=await api('skip-turn',{number:1,turn:seat(0)},members[0].token);
   assert.deepEqual(skip.clues[0],{author:start.names[seat(0)],text:'',skipped:true});
   assert.equal(skip.turn,seat(1));
   await api('leave',{},members[seat(1)].token);

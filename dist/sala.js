@@ -102,11 +102,12 @@ function render(next) {
     const away = next.away?.includes(i);
     li.textContent = name + (name === next.me ? ' (você)' : '') + (i === next.hostIndex ? ' · anfitrião' : '') + (away ? ' · saiu' : '');
     li.classList.toggle('away', Boolean(away));
-    if (next.host && name !== next.me && !away) {
+    const playerId = next.playerIds?.[i];
+    if (next.host && name !== next.me && !away && playerId) {
       const remove = document.createElement('button');
       remove.type = 'button'; remove.className = 'text-button remove';
       remove.textContent = 'Remover'; remove.setAttribute('aria-label', 'Remover ' + name);
-      remove.onclick = () => { if (confirm('Remover ' + name + ' da sala?')) run('kick', {player:i}); };
+      remove.onclick = () => { if (confirm('Remover ' + name + ' da sala?')) run('kick', {playerId}); };
       li.append(' ', remove);
     }
     return li;
@@ -173,8 +174,8 @@ el('clue-form').onsubmit = async event => {
 };
 el('leave').onclick = () => { if (confirm('Sair desta sala? Para voltar, entre de novo com um apelido.')) run('leave'); };
 el('skip-turn').onclick = () => {
-  const name = state.names[state.turn];
-  if (confirm('Pular a vez de ' + name + '?')) run('skip-turn', {number:state.number});
+  const {names, number, turn} = state;
+  if (confirm('Pular a vez de ' + names[turn] + '?')) run('skip-turn', {number, turn});
 };
 el('open-vote').onclick = () => run('open-vote', {number:state.number});
 el('vote-form').onchange = () => {

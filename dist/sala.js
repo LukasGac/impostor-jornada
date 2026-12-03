@@ -1,5 +1,31 @@
 import {CATEGORIES} from './categories.js';
+import {STICKERS} from './stickers.js';
 const el = id => document.getElementById(id);
+const SVG = 'http://www.w3.org/2000/svg';
+function sticker(id) {
+  const info = STICKERS.find(item => item.id === id);
+  const svg = document.createElementNS(SVG, 'svg');
+  svg.setAttribute('class', 'sticker'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Figurinha: ' + (info?.label || id));
+  const use = document.createElementNS(SVG, 'use');
+  use.setAttribute('href', './figurinhas.svg#' + id);
+  svg.append(use);
+  return svg;
+}
+el('sticker-grid').replaceChildren(...STICKERS.map(({id, label}) => {
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'sticker-button'; button.title = label;
+  button.setAttribute('aria-label', 'Enviar figurinha ' + label);
+  button.append(sticker(id));
+  button.onclick = async () => {
+    el('sticker-picker').hidden = true; el('show-stickers').setAttribute('aria-expanded', 'false');
+    await run('chat', {sticker:id});
+  };
+  return button;
+}));
+el('show-stickers').onclick = () => {
+  const open = el('sticker-picker').hidden;
+  el('sticker-picker').hidden = !open; el('show-stickers').setAttribute('aria-expanded', String(open));
+};
 const LEVEL_NAMES = {easy:'Fácil', medium:'Média', hard:'Difícil'};
 function checkbox(name, value, text) {
   const label = document.createElement('label');
@@ -125,7 +151,7 @@ function renderChat(next) {
     const author = document.createElement('strong');
     author.textContent = message.author;
     const text = document.createElement('span');
-    text.textContent = message.text;
+    if (message.sticker) text.append(sticker(message.sticker)); else text.textContent = message.text;
     item.append(author, text);
     list.append(item);
   }

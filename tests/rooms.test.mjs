@@ -75,7 +75,6 @@ for (const choices of [1,2]) test('votação privada com '+choices+' suspeito(s)
   assert.equal((await action('open-vote',1)).status,403);
   const open=await action('open-vote');
   assert.equal(open.voting.choices,choices);
-  assert.equal((await action('start')).status,409);
   assert.equal((await api('join',{name:'João'})).status,409);
   assert.equal((await action('clue',1,{text:'agora'})).status,409);
   for (const picks of [[],[0],[999],['1'],[1,1]]) {
@@ -191,4 +190,27 @@ test('fila de pistas: vez segue a roda, pula quem saiu, anfitrião pula a vez e 
   assert.equal(skip.turn,seat(1));
   await api('leave',{},members[seat(1)].token);
   assert.equal((await api('state',{},members[seat(2)].token)).turn,seat(2));
+});
+
+test('anfitrião escolhe categorias e dificuldade, e pode trocar a palavra no meio da rodada',async()=>{
+  const api=roomClient();
+  const host=await api('create',{name:'Ana'});
+  const guests=[];
+  for (const name of ['Bia','Caio']) guests.push(await api('join',{name}));
+  for (const bad of [{categories:[]},{categories:['nada']},{categories:['bible','bible']},{levels:[]},{levels:['facil']},{categories:'bible'}])
+    assert.equal((await api('start',{number:0,...bad},host.token)).status,400);
+  const settings={categories:['bible'],levels:['easy'],hints:false,impostorCount:1};
+  const first=await api('start',{number:0,...settings},host.token);
+  assert.deepEqual(first.settings,settings);
+  assert.equal(first.card.category,'Bíblia');
+  const cards=await Promise.all([host,...guests].map(p=>api('state',{},p.token)));
+  const word=cards.find(s=>!s.card.impostor).card.text;
+  assert.equal(entries.find(e=>e.word===word).difficulty,'easy');
+  await api('open-vote',{number:1},host.token);
+  assert.equal((await api('start',{number:1,...settings},guests[0].token)).status,403);
+  const skipped=await api('start',{number:1,...settings},host.token);
+  assert.equal(skipped.phase,'playing');
+  assert.equal(skipped.number,2);
+  assert.deepEqual(skipped.clues,[]);
+  assert.ok(!skipped.voting);
 });

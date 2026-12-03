@@ -45,6 +45,8 @@
   <ol id="messages" aria-label="Mensagens da sala" aria-live="polite" aria-relevant="additions"></ol>
   <form id="talk-form"><label class="sr-only" for="talk-text">Mensagem</label>
     <input id="talk-text" maxlength="200" autocomplete="off" placeholder="Escreva para a sala">
+    <button type="button" class="secondary" id="show-stickers" aria-expanded="false" aria-controls="sticker-picker" aria-label="Figurinhas">☺</button>
     <button class="secondary" id="send-talk">Enviar</button></form>
+  <div id="sticker-picker" hidden><div id="sticker-grid" role="group" aria-label="Figurinhas"></div></div>
 </section>
 <button class="text-button" id="leave">Sair da sala</button></section><p id="notice" role="status"></p></main><script type="module" src="./sala.js"></script></body></html>

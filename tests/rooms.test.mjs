@@ -397,3 +397,11 @@ test('timer: votação sem nenhum voto termina sem decisão e o impostor escapa'
   assert.equal(end.result.election.outcome,'tie');
   assert.ok(end.scores.every(s=>s.points===(end.result.impostors.includes(s.name) ? 2 : 0)));
 });
+
+test('figurinhas: só as do jogo entram na conversa',async()=>{
+  const api=roomClient();
+  const ana=await api('create',{name:'Ana'});
+  for (const bad of ['../x','<svg>','nada',7,null]) assert.equal((await api('chat',{sticker:bad},ana.token)).status,400);
+  const sent=await api('chat',{sticker:'lupa',text:'ignorado'},ana.token);
+  assert.deepEqual(sent.chat,[{id:1,author:'Ana',sticker:'lupa'}]);
+});

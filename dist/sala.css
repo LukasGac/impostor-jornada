@@ -44,3 +44,11 @@
 #timer.urgent {color:var(--pink,#f0a3b4);}
 .timer-track {height:4px;border-radius:4px;background:#33263e;overflow:hidden;}
 #timer-bar {display:block;height:100%;background:currentColor;transition:width .25s linear;}
+.sticker {display:block;width:5.5rem;height:5.5rem;}
+#messages li:has(.sticker) {background:transparent;padding-left:0;}
+#sticker-picker {margin-top:.75rem;}
+#sticker-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(4rem,1fr));gap:.5rem;}
+.sticker-button {background:transparent;border:0;padding:.25rem;border-radius:16px;min-height:44px;}
+.sticker-button:hover {background:#ffffff0f;}
+.sticker-button .sticker {width:100%;height:auto;aspect-ratio:1;}
+#show-stickers {min-height:47px;padding:0 .9rem;font-size:1.25rem;}

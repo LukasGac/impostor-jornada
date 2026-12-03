@@ -1,5 +1,6 @@
 import {createRound, roleFor, LEVELS, normalize, randomIndex} from '../dist/game.js';
 import {CATEGORIES} from '../dist/categories.js';
+import {STICKERS} from '../dist/stickers.js';
 
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const categories = CATEGORIES.map(c => c.id);
@@ -204,8 +205,10 @@ export async function handleRoom(request,db,entries) {
         room.players[target].gone = true;
         if (room.phase==='voting' && allVoted(room)) finishBallot(room);
       } else if (action==='chat') {
-        const text=cleanText(input.text);
-        if (!text || text.length>200) return error(400,'Escreva uma mensagem de até 200 caracteres.');
+        const sticker=input.sticker;
+        if (sticker!==undefined && !STICKERS.some(item=>item.id===sticker)) return error(400,'Figurinha desconhecida.');
+        const text=sticker ? '' : cleanText(input.text);
+        if (!sticker && (!text || text.length>200)) return error(400,'Escreva uma mensagem de até 200 caracteres.');
         const me=room.players[index], now=Date.now();
         if (now-(me.lastChat || 0)<800) return error(429,'Espere um instante para mandar outra mensagem.');
         // Durante a rodada, a conversa segue a regra das pistas: civil não escreve a palavra.
@@ -213,7 +216,7 @@ export async function handleRoom(request,db,entries) {
           return error(400,'A mensagem não pode conter a palavra secreta.');
         me.lastChat=now;
         const chat=room.chat ??= {next:1,messages:[]};
-        chat.messages.push({id:chat.next++,author:me.name,text});
+        chat.messages.push(sticker ? {id:chat.next++,author:me.name,sticker} : {id:chat.next++,author:me.name,text});
         chat.messages=chat.messages.slice(-100);
       } else if (action==='clue') {
         if (room.phase!=='playing') return error(409,'Envie sua pista durante a rodada.');

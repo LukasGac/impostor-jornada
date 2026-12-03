@@ -123,11 +123,12 @@ function render(next) {
     const away = next.away?.includes(i);
     li.textContent = name + (name === next.me ? ' (você)' : '') + (i === next.hostIndex ? ' · anfitrião' : '') + (away ? ' · saiu' : '');
     li.classList.toggle('away', Boolean(away));
-    if (next.host && name !== next.me && !away) {
+    const playerId = next.playerIds?.[i];
+    if (next.host && name !== next.me && !away && playerId) {
       const remove = document.createElement('button');
       remove.type = 'button'; remove.className = 'text-button remove';
       remove.textContent = 'Remover'; remove.setAttribute('aria-label', 'Remover ' + name);
-      remove.onclick = () => { if (confirm('Remover ' + name + ' da sala?')) run('kick', {player:i}); };
+      remove.onclick = () => { if (confirm('Remover ' + name + ' da sala?')) run('kick', {playerId}); };
       li.append(' ', remove);
     }
     return li;
@@ -137,8 +138,10 @@ function render(next) {
     next.voting ? 'Rodada ' + next.number + ' · Votação aberta.' : next.result ? 'Rodada encerrada.' : next.names.length < 3 ? 'Aguardando pelo menos 3 participantes.' : 'Aguardando o início da rodada.';
   el('settings').hidden = el('start').hidden = playing || Boolean(next.voting) || !next.host;
   el('start').textContent = next.number ? 'Sortear nova rodada' : 'Iniciar rodada';
-  el('start').disabled = next.names.length < 3;
-  el('two').disabled = next.names.length < 7;
+  const activeCount = next.names.length - (next.away?.length || 0);
+  el('start').disabled = el('skip-round').disabled = activeCount < 3;
+  el('two').disabled = activeCount < 7;
+  if (el('two').disabled) el('two').checked = false;
   el('reveal').hidden = el('skip-round').hidden = (!playing && !next.voting) || !next.host; el('toggle').hidden = !playing;
   el('reveal').textContent = next.voting ? 'Cancelar votação e revelar' : 'Revelar sem votação';
   el('result').hidden = !next.result;
@@ -198,8 +201,8 @@ el('clue-form').onsubmit = async event => {
 };
 el('leave').onclick = () => { if (confirm('Sair desta sala? Para voltar, entre de novo com um apelido.')) run('leave'); };
 el('skip-turn').onclick = () => {
-  const name = state.names[state.turn];
-  if (confirm('Pular a vez de ' + name + '?')) run('skip-turn', {number:state.number});
+  const {names, number, turn} = state;
+  if (confirm('Pular a vez de ' + names[turn] + '?')) run('skip-turn', {number, turn});
 };
 el('open-vote').onclick = () => run('open-vote', {number:state.number});
 el('vote-form').onchange = () => {

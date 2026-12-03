@@ -3,7 +3,10 @@
 <body><header class="topbar"><a class="brand" href="./"><img src="./icon.svg" width="40" alt=""> impostor <span class="brand-sub">DA JORNADA</span></a></header><main class="setup narrow sala"><a class="back-button" href="./">← Início</a><h1>Sala online</h1>
 <form class="panel" id="entry"><label>Seu apelido<input name="name" required maxlength="24" autocomplete="nickname"></label><button class="primary" value="create">Criar sala</button><label>Código da sala<input name="code" maxlength="6" autocapitalize="characters" placeholder="ABC234"></label><button class="secondary" value="join">Entrar com código</button></form>
 <section class="panel" hidden id="room"><div><span class="eyebrow">CÓDIGO DA SALA</span><h2 id="code"></h2><button class="secondary" id="copy">Copiar convite</button></div><div><h2>Participantes</h2><ul id="names"></ul></div><p id="phase" role="status"></p>
+<div id="timer" hidden><span id="timer-text"></span><div class="timer-track"><i id="timer-bar"></i></div></div>
 <div id="settings"><label><input id="hints" type="checkbox" checked> Dica para o impostor</label><label><input id="two" type="checkbox"> Dois impostores (7+ pessoas)</label>
+<div class="timer-settings"><label>Tempo para cada pista<select id="turn-seconds"><option value="0">Sem limite</option><option value="30">30 segundos</option><option value="45">45 segundos</option><option value="60">1 minuto</option><option value="90">1 min e meio</option><option value="120">2 minutos</option></select></label>
+<label>Tempo para votar<select id="vote-seconds"><option value="0">Sem limite</option><option value="30">30 segundos</option><option value="60">1 minuto</option><option value="90">1 min e meio</option><option value="120">2 minutos</option></select></label></div>
 <details id="word-settings"><summary>Categorias e dificuldade</summary>
 <fieldset><legend>Categorias</legend><div id="room-categories" class="option-grid"></div></fieldset>
 <fieldset><legend>Dificuldade</legend><div id="room-levels" class="option-grid"></div></fieldset>

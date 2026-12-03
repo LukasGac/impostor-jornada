@@ -200,7 +200,7 @@ test('anfitrião escolhe categorias e dificuldade, e pode trocar a palavra no me
   for (const name of ['Bia','Caio']) guests.push(await api('join',{name}));
   for (const bad of [{categories:[]},{categories:['nada']},{categories:['bible','bible']},{levels:[]},{levels:['facil']},{categories:'bible'}])
     assert.equal((await api('start',{number:0,...bad},host.token)).status,400);
-  const settings={categories:['bible'],levels:['easy'],hints:false,impostorCount:1};
+  const settings={categories:['bible'],levels:['easy'],hints:false,impostorCount:1,turnSeconds:0,voteSeconds:0};
   const first=await api('start',{number:0,...settings},host.token);
   assert.deepEqual(first.settings,settings);
   assert.equal(first.card.category,'Bíblia');
@@ -288,4 +288,51 @@ test('conversa da sala: todos falam em qualquer fase, sem a palavra secreta e se
   assert.deepEqual(seen.chat.map(m=>[m.author,m.text]),[['Bia','oi, gente'],['Caio','boa sorte']]);
   assert.ok(!JSON.stringify(seen).includes('lastChat'));
   assert.equal(start.number,1);
+});
+
+test('timer: vez esgotada pula a pista, votação esgotada conta como abstenção',async(t)=>{
+  let now=Date.parse('2026-12-03T12:00:00Z');
+  t.mock.method(Date,'now',()=>now);
+  const api=roomClient();
+  const members=[await api('create',{name:'Ana'})];
+  for (const name of ['Bia','Caio']) members.push(await api('join',{name}));
+  const host=members[0].token;
+  for (const bad of [{turnSeconds:5},{voteSeconds:-1},{turnSeconds:'30'}])
+    assert.equal((await api('start',{number:0,...bad},host)).status,400);
+  const start=await api('start',{number:0,turnSeconds:30,voteSeconds:60},host);
+  assert.deepEqual(start.timer,{remaining:40000,total:30000});
+  const first=start.turn;
+  now+=39000;
+  assert.equal((await api('state',{},host)).turn,first);
+  now+=2000;
+  const late=await api('state',{},host);
+  assert.deepEqual(late.clues[0],{author:start.names[first],text:'',skipped:true,timeout:true});
+  assert.equal(late.timer.remaining,29000);
+  now+=29000+30000;
+  const all=await api('state',{},host);
+  assert.equal(all.clues.length,3);
+  assert.equal(all.turn,-1);
+  assert.ok(!all.timer);
+  await api('open-vote',{number:1},host);
+  assert.equal((await api('vote',{number:1,picks:[2]},members[1].token)).status,200);
+  now+=61000;
+  const end=await api('state',{},members[2].token);
+  assert.equal(end.phase,'result');
+  assert.equal(end.result.election.counts.reduce((sum,row)=>sum+row.votes,0),1);
+  assert.equal(end.result.election.outcome,end.result.impostors.includes('Caio') ? 'crew' : 'impostors');
+});
+
+test('timer: votação sem nenhum voto termina sem decisão e o impostor escapa',async(t)=>{
+  let now=Date.parse('2026-12-03T12:00:00Z');
+  t.mock.method(Date,'now',()=>now);
+  const api=roomClient();
+  const members=[await api('create',{name:'Ana'})];
+  for (const name of ['Bia','Caio']) members.push(await api('join',{name}));
+  await api('start',{number:0,voteSeconds:30},members[0].token);
+  const open=await api('open-vote',{number:1},members[0].token);
+  assert.equal(open.timer.remaining,30000);
+  now+=31000;
+  const end=await api('state',{},members[1].token);
+  assert.equal(end.result.election.outcome,'tie');
+  assert.ok(end.scores.every(s=>s.points===(end.result.impostors.includes(s.name) ? 2 : 0)));
 });

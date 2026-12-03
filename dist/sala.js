@@ -16,6 +16,8 @@ function applySettings(settings) {
   for (const input of el('settings').querySelectorAll('input[name=category]')) input.checked = settings.categories.includes(input.value);
   for (const input of el('settings').querySelectorAll('input[name=level]')) input.checked = settings.levels.includes(input.value);
   el('hints').checked = settings.hints;
+  el('turn-seconds').value = String(settings.turnSeconds || 0);
+  el('vote-seconds').value = String(settings.voteSeconds || 0);
   el('two').checked = settings.impostorCount === 2;
 }
 const form = el('entry');
@@ -44,7 +46,7 @@ function renderClues(next) {
     const author = document.createElement('strong');
     author.textContent = clue.author;
     const text = document.createElement('span');
-    text.textContent = clue.skipped ? 'passou a vez' : clue.text;
+    text.textContent = clue.timeout ? 'tempo esgotado' : clue.skipped ? 'passou a vez' : clue.text;
     if (clue.skipped) item.className = 'skipped';
     item.append(author, text);
     list.append(item);
@@ -93,7 +95,7 @@ function renderVoting(next) {
     }
     el('vote-form').hidden = Boolean(vote.mine);
     el('my-vote').hidden = !vote.mine;
-    el('my-vote').textContent = vote.mine ? 'Você votou em ' + vote.mine.map(i => next.names[i]).join(' e ') + '.' : '';
+    el('my-vote').textContent = !vote.mine ? '' : vote.mine.length ? 'Você votou em ' + vote.mine.map(i => next.names[i]).join(' e ') + '.' : 'O tempo acabou antes do seu voto.';
     el('vote-progress').textContent = vote.submitted + ' de ' + (vote.voters ?? next.names.length) + ' participantes votaram.';
   }
   const election = next.result?.election;
@@ -145,7 +147,22 @@ function renderScores(next) {
     return item;
   }));
 }
+// O servidor manda quanto falta, não a hora final: assim o relógio do aparelho não importa.
+let timerEnd = 0, timerTotal = 0;
+function paintTimer() {
+  const left = Math.max(0, timerEnd - Date.now());
+  const box = el('timer');
+  if (!timerEnd || !state || !['playing','voting'].includes(state.phase)) { box.hidden = true; return; }
+  const seconds = Math.ceil(left / 1000);
+  const who = state.phase === 'voting' ? 'para votar' : state.turn >= 0 ? 'para ' + (state.names[state.turn] === state.me ? 'você' : state.names[state.turn]) + ' escrever' : '';
+  el('timer-text').textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') + ' ' + who;
+  el('timer-bar').style.width = (timerTotal ? Math.min(100, left / timerTotal * 100) : 0) + '%';
+  box.classList.toggle('urgent', seconds <= 10);
+  box.hidden = false;
+}
 function render(next) {
+  timerEnd = next.timer ? Date.now() + next.timer.remaining : 0;
+  timerTotal = next.timer?.total || 0;
   renderScores(next);
   renderChat(next);
   if (JSON.stringify(state?.settings) !== JSON.stringify(next.settings)) applySettings(next.settings);
@@ -220,7 +237,7 @@ form.onsubmit = event => {
   event.preventDefault();
   run(event.submitter?.value || 'join', {name:form.elements.name.value, code:form.elements.code.value.trim().toUpperCase()});
 };
-const settings = () => ({hints:el('hints').checked, impostorCount:el('two').checked ? 2 : 1, categories:checked('category'), levels:checked('level')});
+const settings = () => ({turnSeconds:Number(el('turn-seconds').value), voteSeconds:Number(el('vote-seconds').value), hints:el('hints').checked, impostorCount:el('two').checked ? 2 : 1, categories:checked('category'), levels:checked('level')});
 el('start').onclick = () => run('start', {number:state.number || 0, ...settings()});
 el('skip-round').onclick = () => {
   if (confirm('Descartar esta palavra sem revelar e sortear outra rodada?')) run('start', {number:state.number, ...(state.settings || settings())});
@@ -290,3 +307,4 @@ window.addEventListener('pagehide', hideCard);
 document.addEventListener('visibilitychange', () => { if (document.hidden) hideCard(); else if (token) run('state'); });
 if (token) { form.hidden = true; run('state'); }
 setInterval(() => { if (token && !document.hidden) run('state'); }, 2500);
+setInterval(paintTimer, 250);

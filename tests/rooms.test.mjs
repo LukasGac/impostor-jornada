@@ -129,7 +129,7 @@ test('desempate da segunda vaga mantém o primeiro suspeito e restringe os votos
   const initial=[[1,2],[0,2],[0,1],[0,2],[0,1],[0,3],[0,4]];
   for (const [i,picks] of initial.entries()) await cast(i,picks,0);
   const get=()=>api('state',{},host.token);
-  assert.deepEqual((await get()).voting,{choices:1,submitted:0,voters:7,pass:1,candidates:[1,2],fixed:[0],mine:null});
+  assert.deepEqual((await get()).voting,{choices:1,submitted:0,voters:7,pass:1,candidates:[1,2],fixed:[0],last:false,mine:null});
   assert.equal((await cast(3,[0],1)).status,400);
   assert.equal((await cast(1,[1],1)).status,400);
   assert.equal((await cast(0,[1,2],0)).status,409);
@@ -185,6 +185,7 @@ test('fila de pistas: vez segue a roda, pula quem saiu, anfitrião pula a vez e 
   const first=await api('state',{},members[seat(0)].token);
   const word=first.card.impostor ? null : first.card.text;
   if (word) assert.equal((await api('clue',{number:1,text:'é '+word.toUpperCase()},members[seat(0)].token)).status,400);
+  if (word) assert.equal((await api('clue',{number:1,text:word[0]+'\u200b'+word.slice(1)},members[seat(0)].token)).status,400);
   const skip=await api('skip-turn',{number:1},members[0].token);
   assert.deepEqual(skip.clues[0],{author:start.names[seat(0)],text:'',skipped:true});
   assert.equal(skip.turn,seat(1));
@@ -213,4 +214,32 @@ test('anfitrião escolhe categorias e dificuldade, e pode trocar a palavra no me
   assert.equal(skipped.number,2);
   assert.deepEqual(skipped.clues,[]);
   assert.ok(!skipped.voting);
+});
+
+test('apelido e pista sem caracteres invisíveis',async()=>{
+  const api=roomClient();
+  const host=await api('create',{name:'Ana'});
+  assert.equal((await api('join',{name:'Bia\u200b'})).status,200);
+  assert.equal((await api('join',{name:'B\u200bia'})).status,409);
+  assert.equal((await api('join',{name:'\u200b\u2060'})).status,400);
+  assert.equal((await api('join',{name:'Caio\u0007  Silva'})).me,'Caio Silva');
+  const start=await api('start',{number:0},host.token);
+  assert.deepEqual(start.names,['Ana','Bia','Caio Silva']);
+});
+
+test('depois de três desempates sem decisão, o impostor escapa',async()=>{
+  const api=roomClient();
+  const members=[await api('create',{name:'Ana'})];
+  for (const name of ['Bia','Caio']) members.push(await api('join',{name}));
+  await api('start',{number:0},members[0].token);
+  await api('open-vote',{number:1},members[0].token);
+  const circle=pass=>Promise.all(members.map((m,i)=>api('vote',{number:1,pass,picks:[(i+1)%3]},m.token)));
+  for (let pass=0;pass<3;pass++) await circle(pass);
+  const last=await api('state',{},members[0].token);
+  assert.equal(last.voting.pass,3);
+  assert.equal(last.voting.last,true);
+  await circle(3);
+  const end=await api('state',{},members[0].token);
+  assert.equal(end.phase,'result');
+  assert.equal(end.result.election.outcome,'tie');
 });

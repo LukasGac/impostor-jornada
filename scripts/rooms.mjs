@@ -27,6 +27,16 @@ function allVoted(room) {
   const {ballots} = room.round;
   return ballots.some(Boolean) && ballots.every((ballot,i) => ballot || room.players[i]?.gone);
 }
+// A vez de escrever segue a roda a partir de quem começa; quem saiu é pulado.
+function turnOf(room) {
+  const round = room.round, total = round.players.length;
+  const done = new Set((round.clues || []).map(clue => clue.author));
+  for (let step = 0; step < total; step++) {
+    const i = (round.starter + step) % total;
+    if (!done.has(round.players[i]) && !room.players[i]?.gone) return i;
+  }
+  return -1;
+}
 function countVotes(round) {
   const votes = round.players.map(() => 0);
   for (const ballot of round.ballots.filter(Boolean)) {
@@ -59,7 +69,7 @@ async function view(room, index) {
   const result = {names:players.map(p=>p.name),playerIds:await playerIds(players),away:players.flatMap((p,i)=>p.gone ? [i] : []),code,phase,
     host:index===host,hostIndex:host,me:players[index].name};
   if (round) Object.assign(result,{number:round.number,starter:round.players[round.starter],clues:round.clues || []});
-  if (phase==='playing') result.card = roleFor(round,index);
+  if (phase==='playing') Object.assign(result,{card:roleFor(round,index),turn:turnOf(room)});
   if (phase==='voting') result.voting = {
     choices:round.impostors.length-(round.runoff?.fixed.length || 0), submitted:round.ballots.filter(Boolean).length,
     voters:round.ballots.filter((ballot,i) => ballot || !players[i]?.gone).length,
@@ -135,7 +145,17 @@ export async function handleRoom(request,db,entries) {
           if (prior.text===text) return json(await view(room,index));
           return error(409,'Você já enviou sua pista nesta rodada.');
         }
+        const turn=turnOf(room);
+        if (turn!==index) return error(409,'Aguarde sua vez: '+room.round.players[turn]+' está escrevendo.');
+        // Só civis são barrados: recusar a pista do impostor revelaria a palavra.
+        if (!room.round.impostors.includes(index) && normalize(text).includes(normalize(room.round.word)))
+          return error(400,'A pista não pode conter a palavra secreta.');
         clues.push({author,text});
+      } else if (action==='skip-turn' && room.phase==='playing') {
+        const turn=turnOf(room);
+        if (turn<0) return error(409,'Todo mundo já escreveu.');
+        if (input.turn!==turn) return error(409,'A vez mudou. Confira quem está escrevendo.');
+        (room.round.clues ??= []).push({author:room.round.players[turn],text:'',skipped:true});
       } else if (action==='open-vote' && room.phase==='playing') {
         room.round.ballots = room.round.players.map(() => null);
         room.phase = 'voting';

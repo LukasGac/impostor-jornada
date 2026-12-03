@@ -19,3 +19,5 @@
 #names li {display:flex;gap:.5rem;align-items:center;}
 #names li.away {opacity:.6;text-decoration:line-through;}
 #names .remove {padding:0;margin:0;font-size:.875rem;}
+#turn-info {color:var(--gold);font-weight:600;}
+#clues li.skipped span {font-style:italic;color:var(--muted);}

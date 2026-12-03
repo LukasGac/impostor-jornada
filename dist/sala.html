@@ -9,12 +9,14 @@
 <section id="chat" aria-labelledby="chat-title" hidden>
   <h2 id="chat-title">Pistas da rodada</h2>
   <p id="empty-clues">Ainda ninguém enviou uma pista.</p>
+  <p id="turn-info" role="status" hidden></p>
   <ol id="clues" aria-label="Pistas em ordem de envio" aria-live="polite" aria-relevant="additions"></ol>
   <form id="clue-form">
     <label for="clue-text">Qual foi a sua pista?</label>
     <input id="clue-text" maxlength="80" required autocomplete="off" placeholder="A palavra que você falou">
     <button class="primary" id="send-clue">Enviar pista</button>
   </form>
+  <button class="text-button" id="skip-turn" hidden>Pular a vez</button>
 </section>
 <button class="primary" id="open-vote" hidden>Abrir votação</button>
 <section id="voting" aria-labelledby="voting-title" hidden>

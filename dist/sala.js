@@ -25,13 +25,20 @@ function renderClues(next) {
     const author = document.createElement('strong');
     author.textContent = clue.author;
     const text = document.createElement('span');
-    text.textContent = clue.text;
+    text.textContent = clue.skipped ? 'passou a vez' : clue.text;
+    if (clue.skipped) item.className = 'skipped';
     item.append(author, text);
     list.append(item);
   }
   el('chat').hidden = !next.number;
   el('empty-clues').hidden = clues.length > 0;
-  el('clue-form').hidden = next.phase !== 'playing' || clues.some(clue => clue.author === next.me);
+  const playing = next.phase === 'playing', myTurn = playing && next.names[next.turn] === next.me;
+  el('clue-form').hidden = !myTurn;
+  el('turn-info').hidden = !playing;
+  el('turn-info').textContent = !playing ? '' : next.turn < 0 ? 'Todo mundo já escreveu. Hora de votar.' :
+    myTurn ? 'Sua vez de escrever a pista.' : 'Vez de ' + next.names[next.turn] + ' escrever.';
+  el('skip-turn').hidden = !playing || !next.host || next.turn < 0;
+  if (myTurn && state?.turn !== next.turn) el('clue-text').focus();
 }
 function selectedCandidates() {
   return [...el('candidates').querySelectorAll('input:checked')].map(input => Number(input.value));
@@ -166,6 +173,10 @@ el('clue-form').onsubmit = async event => {
   finally { el('send-clue').disabled = false; }
 };
 el('leave').onclick = () => { if (confirm('Sair desta sala? Para voltar, entre de novo com um apelido.')) run('leave'); };
+el('skip-turn').onclick = () => {
+  const {names, number, turn} = state;
+  if (confirm('Pular a vez de ' + names[turn] + '?')) run('skip-turn', {number, turn});
+};
 el('open-vote').onclick = () => run('open-vote', {number:state.number});
 el('vote-form').onchange = () => {
   const count = selectedCandidates().length;

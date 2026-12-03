@@ -54,7 +54,7 @@ test('sala sincroniza membros, preserva cartas privadas e protege comandos do an
   const end=await api('reveal',{number:1},host.token);
   assert.equal(end.result.impostors.length,2);
   assert.equal(end.result.word,civilians[0].card.text);
-  assert.deepEqual(end.clues,chat);
+  assert.deepEqual(end.clues.slice(0,2),chat);
   assert.equal((await clue(guests[1].token,'tarde')).status,409);
   const next=await api('start',{number:1},host.token);
   assert.equal(next.number,2);

@@ -52,3 +52,7 @@
 .sticker-button:hover {background:#ffffff0f;}
 .sticker-button .sticker {width:100%;height:auto;aspect-ratio:1;}
 #show-stickers {min-height:47px;padding:0 .9rem;font-size:1.25rem;}
+#last-chance {border-top:1px solid #786693;padding-top:1.25rem;}
+#last-chance h2 {color:var(--pink);}
+#guess-attempts {display:grid;gap:.5rem;}
+#guess-form button {margin-top:.75rem;}

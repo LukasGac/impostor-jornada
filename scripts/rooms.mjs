@@ -62,19 +62,40 @@ export const MAX_RUNOFFS = 3;
 // faziam "Bia" e "Bia\u200b" passarem por apelidos diferentes ou escondiam a
 // palavra secreta dentro de uma pista.
 export const cleanText = value => typeof value==='string' ? value.replace(/\p{C}/gu,'').replace(/\s+/g,' ').trim() : '';
+function outcomeOf(round) {
+  const {accused,tied} = countVotes(round);
+  return tied.length ? 'tie' : round.impostors.every(i => accused.includes(i)) ? 'crew' : 'impostors';
+}
+// Mesma regra do placar presencial: acerto da turma dá +1 a cada civil; fuga
+// (inclusive por empate) dá +2 a cada impostor. Só rodadas votadas pontuam.
+// O placar é uma lista de pares para nenhum apelido virar chave de objeto.
+function award(room) {
+  const round = room.round;
+  if (round.scored) return;
+  round.scored = true;
+  const crew = outcomeOf(round)==='crew';
+  const scores = new Map(room.scores || []);
+  round.players.forEach((name,i) => {
+    const impostor = round.impostors.includes(i);
+    scores.set(name,(scores.get(name) || 0)+(crew ? (impostor ? 0 : 1) : (impostor ? 2 : 0)));
+  });
+  room.scores = [...scores];
+}
 function finishBallot(room) {
   const round = room.round;
   const {fixed,tied} = countVotes(round);
-  if (!tied.length || (round.runoff?.pass || 0) >= MAX_RUNOFFS) {room.phase='result'; return;}
+  if (!tied.length || (round.runoff?.pass || 0) >= MAX_RUNOFFS) {room.phase='result'; award(room); return;}
   round.runoff = {pass:(round.runoff?.pass || 0)+1, candidates:tied, fixed};
   round.ballots = round.players.map(() => null);
 }
 async function view(room, index) {
   const {players,code,phase,round} = room;
   const host = hostOf(room);
+  const scores = (room.scores || []).map(([name,points]) => ({name,points}))
+    .sort((a,b) => b.points-a.points || a.name.localeCompare(b.name,'pt-BR'));
   const away = players.flatMap((p,i)=>p.gone ? [i] : []);
   const settings = room.settings && players.length-away.length<7 ? {...room.settings,impostorCount:1} : room.settings;
-  const result = {settings,names:players.map(p=>p.name),playerIds:await playerIds(players),away,code,phase,
+  const result = {settings,scores,names:players.map(p=>p.name),playerIds:await playerIds(players),away,code,phase,
     host:index===host,hostIndex:host,me:players[index].name};
   if (round) Object.assign(result,{number:round.number,starter:round.players[round.starter],clues:round.clues || []});
   if (phase==='playing') Object.assign(result,{card:roleFor(round,index),turn:turnOf(room)});
@@ -86,9 +107,8 @@ async function view(room, index) {
   };
   if (phase==='result') result.result = {word:round.word,impostors:round.impostors.map(i=>round.players[i])};
   if (phase==='result' && round.ballots) {
-    const {counts,accused,tied} = countVotes(round);
-    const found = round.impostors.every(i => accused.includes(i));
-    result.result.election = {counts,outcome:tied.length ? 'tie' : found ? 'crew' : 'impostors'};
+    const {counts,accused} = countVotes(round);
+    result.result.election = {counts,outcome:outcomeOf(round)};
     if (round.runoff) result.result.election.accused = accused.map(i => round.players[i]);
   }
   return result;
@@ -201,6 +221,7 @@ export async function handleRoom(request,db,entries) {
         room.settings=settings;
         room.phase='playing';
       } else if (action==='reveal' && room.phase==='playing') room.phase='result';
+      else if (action==='reset-scores' && !inRound(room)) delete room.scores;
       else if (action==='cancel-vote' && room.phase==='voting') {
         if ((input.pass ?? 0)!==(room.round.runoff?.pass || 0)) return error(409,'A votação mudou. Confira o desempate.');
         delete room.round.ballots;

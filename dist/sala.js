@@ -110,7 +110,22 @@ function renderVoting(next) {
     }));
   }
 }
+function renderScores(next) {
+  const scores = next.scores || [];
+  el('scoreboard').hidden = !scores.length;
+  el('reset-scores').hidden = !next.host || next.phase === 'playing' || next.phase === 'voting';
+  el('score-list').replaceChildren(...scores.map(({name, points}) => {
+    const item = document.createElement('li');
+    const who = document.createElement('span');
+    who.textContent = name + (name === next.me ? ' (você)' : '');
+    const total = document.createElement('strong');
+    total.textContent = points + (points === 1 ? ' ponto' : ' pontos');
+    item.append(who, total);
+    return item;
+  }));
+}
 function render(next) {
+  renderScores(next);
   if (JSON.stringify(state?.settings) !== JSON.stringify(next.settings)) applySettings(next.settings);
   renderVoting(next);
   renderClues(next);
@@ -204,6 +219,7 @@ el('skip-turn').onclick = () => {
   const {names, number, turn} = state;
   if (confirm('Pular a vez de ' + names[turn] + '?')) run('skip-turn', {number, turn});
 };
+el('reset-scores').onclick = () => { if (confirm('Zerar o placar de todos?')) run('reset-scores', {number:state.number || 0}); };
 el('open-vote').onclick = () => run('open-vote', {number:state.number});
 el('vote-form').onchange = () => {
   const count = selectedCandidates().length;

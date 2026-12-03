@@ -6,9 +6,30 @@ const categories = CATEGORIES.map(c => c.id);
 const categoryNames = Object.fromEntries(CATEGORIES.map(c => [c.id,c.cardName || c.name]));
 const expiry = () => Date.now() + 12 * 3600000;
 const json = (data,status=200) => Response.json(data,{status,headers:{'Cache-Control':'private, no-store'}});
+const inRound = room => ['playing','voting'].includes(room.phase);
+const newPlayer = name => ({name,id:crypto.randomUUID(),token:crypto.randomUUID()});
+const encoder = new TextEncoder();
+// Salas antigas têm apenas o token. Derive um ID público estável sem expor a credencial.
+function playerIds(players) {
+  return Promise.all(players.map(async player => {
+    if (player.id) return player.id;
+    const digest = await crypto.subtle.digest('SHA-256',encoder.encode(player.token));
+    return btoa(String.fromCharCode(...new Uint8Array(digest)));
+  }));
+}
+// Quem saiu fica marcado durante a rodada, para os índices da rodada continuarem
+// valendo; fora dela, é retirado da lista. O anfitrião é o primeiro que ficou.
+const hostOf = room => room.players.findIndex(p => !p.gone);
+function compact(room) {
+  if (!inRound(room)) room.players = room.players.filter(p => !p.gone);
+}
+function allVoted(room) {
+  const {ballots} = room.round;
+  return ballots.some(Boolean) && ballots.every((ballot,i) => ballot || room.players[i]?.gone);
+}
 function countVotes(round) {
   const votes = round.players.map(() => 0);
-  for (const ballot of round.ballots) {
+  for (const ballot of round.ballots.filter(Boolean)) {
     for (const candidate of ballot) votes[candidate]++;
   }
   const fixed = round.runoff?.fixed || [];
@@ -32,13 +53,16 @@ function finishBallot(room) {
   round.runoff = {pass:(round.runoff?.pass || 0)+1, candidates:tied, fixed};
   round.ballots = round.players.map(() => null);
 }
-function view(room, index) {
+async function view(room, index) {
   const {players,code,phase,round} = room;
-  const result = {names:players.map(p=>p.name),code,phase,host:index===0,me:players[index].name};
+  const host = hostOf(room);
+  const result = {names:players.map(p=>p.name),playerIds:await playerIds(players),away:players.flatMap((p,i)=>p.gone ? [i] : []),code,phase,
+    host:index===host,hostIndex:host,me:players[index].name};
   if (round) Object.assign(result,{number:round.number,starter:round.players[round.starter],clues:round.clues || []});
   if (phase==='playing') result.card = roleFor(round,index);
   if (phase==='voting') result.voting = {
     choices:round.impostors.length-(round.runoff?.fixed.length || 0), submitted:round.ballots.filter(Boolean).length,
+    voters:round.ballots.filter((ballot,i) => ballot || !players[i]?.gone).length,
     ...(round.runoff || {}),
     mine:round.ballots[index]
   };
@@ -70,10 +94,10 @@ export async function handleRoom(request,db,entries) {
     await db.prepare('DELETE FROM rooms WHERE expires<=?').bind(Date.now()).run();
     for (let attempt=0;attempt<5;attempt++) {
       const code=Array.from({length:6},()=>alphabet[randomIndex(alphabet.length)]).join('');
-      const player={name,token:crypto.randomUUID()};
+      const player=newPlayer(name);
       const room={code,players:[player],phase:'lobby',usedWords:[]};
       const saved=await db.prepare('INSERT OR IGNORE INTO rooms(code,data,expires) VALUES(?,?,?)').bind(code,JSON.stringify(room),expiry()).run();
-      if (saved.meta.changes) return json({...view(room,0),token:player.token});
+      if (saved.meta.changes) return json({...await view(room,0),token:player.token});
     }
     return error(503,'Tente criar a sala novamente.');
   }
@@ -82,18 +106,25 @@ export async function handleRoom(request,db,entries) {
     const row=await db.prepare('SELECT data,revision FROM rooms WHERE code=? AND expires>?').bind(code,Date.now()).first();
     if (!row) return error(404,'Sala encerrada ou código incorreto.');
     const room=JSON.parse(row.data);
-    let index=room.players.findIndex(p=>p.token===token);
+    let index=room.players.findIndex(p=>p.token===token && !p.gone);
     if (action==='join') {
-      if (['playing','voting'].includes(room.phase)) return error(409,'Aguarde o fim desta rodada para entrar.');
+      if (inRound(room)) return error(409,'Aguarde o fim desta rodada para entrar.');
+      compact(room);
       if (room.players.length>=15) return error(409,'A sala está cheia.');
       if (room.players.some(p=>normalize(p.name)===normalize(name))) return error(409,'Esse apelido já está na sala.');
-      index=room.players.push({name,token:crypto.randomUUID()})-1;
+      index=room.players.push(newPlayer(name))-1;
     } else {
       if (index<0) return error(403,'Entre na sala com seu apelido.');
-      if (action==='state') return json(view(room,index));
-      if (!['clue','vote'].includes(action) && index!==0) return error(403,'Só quem criou a sala pode fazer isso.');
-      if (input.number!==(room.round?.number || 0)) return error(409,'A rodada mudou. Atualize a sala.');
-      if (action==='clue') {
+      if (action==='state') return json(await view(room,index));
+      if (!['clue','vote','leave'].includes(action) && index!==hostOf(room)) return error(403,'Só quem comanda a sala pode fazer isso.');
+      if (!['leave','kick'].includes(action) && input.number!==(room.round?.number || 0)) return error(409,'A rodada mudou. Atualize a sala.');
+      if (action==='leave' || action==='kick') {
+        const target = action==='leave' ? index : (await playerIds(room.players)).indexOf(input.playerId);
+        if (!room.players[target] || room.players[target].gone || (action==='kick' && target===index))
+          return error(400,'Escolha outro participante da sala.');
+        room.players[target].gone = true;
+        if (room.phase==='voting' && allVoted(room)) finishBallot(room);
+      } else if (action==='clue') {
         if (room.phase!=='playing') return error(409,'Envie sua pista durante a rodada.');
         const text=typeof input.text==='string' ? input.text.trim() : '';
         if (!text || text.length>80) return error(400,'Escreva uma pista de até 80 caracteres.');
@@ -101,7 +132,7 @@ export async function handleRoom(request,db,entries) {
         const author=room.players[index].name;
         const prior=clues.find(clue=>clue.author===author);
         if (prior) {
-          if (prior.text===text) return json(view(room,index));
+          if (prior.text===text) return json(await view(room,index));
           return error(409,'Você já enviou sua pista nesta rodada.');
         }
         clues.push({author,text});
@@ -120,13 +151,15 @@ export async function handleRoom(request,db,entries) {
         const sorted = picks.slice().sort((a,b) => a-b);
         const prior = round.ballots[index];
         if (prior) {
-          if (prior.every((candidate,i) => candidate===sorted[i])) return json(view(room,index));
+          if (prior.every((candidate,i) => candidate===sorted[i])) return json(await view(room,index));
           return error(409,'Seu voto já foi confirmado.');
         }
         if (room.phase!=='voting') return error(409,'A votação está fechada.');
         round.ballots[index] = sorted;
-        if (round.ballots.every(Boolean)) finishBallot(room);
+        if (allVoted(room)) finishBallot(room);
       } else if (action==='start' && ['lobby','result'].includes(room.phase)) {
+        compact(room);
+        index=room.players.findIndex(p=>p.token===token);
         try {
           Object.assign(room,createRound({entries,categories,categoryNames,levels:LEVELS,names:room.players.map(p=>p.name),
             hints:input.hints!==false,impostorCount:input.impostorCount??1,usedWords:room.usedWords,number:input.number+1,categoryMix:'balanced'}));
@@ -140,10 +173,14 @@ export async function handleRoom(request,db,entries) {
       }
       else return error(409,'Ação indisponível nesta fase.');
     }
+    const me=room.players[index];
+    compact(room);
+    index=room.players.indexOf(me);
     const saved=await db.prepare('UPDATE rooms SET data=?,expires=?,revision=revision+1 WHERE code=? AND revision=?')
       .bind(JSON.stringify(room),expiry(),code,row.revision).run();
     if (saved.meta.changes) {
-      const response=view(room,index);
+      if (index<0 || me.gone) return json({left:true});
+      const response=await view(room,index);
       if (action==='join') response.token=room.players[index].token;
       return json(response);
     }

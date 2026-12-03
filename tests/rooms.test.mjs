@@ -4,8 +4,7 @@ import {localDatabase} from '../scripts/local-db.mjs';
 import {handleRoom} from '../scripts/rooms.mjs';
 import {readFile} from 'node:fs/promises';
 const entries=JSON.parse(await readFile(new URL('../dist/bible.json',import.meta.url)));
-function roomClient() {
-  const db=localDatabase();
+function roomClient(db=localDatabase()) {
   let code;
   return async function api(action,data={},token='') {
     const request=new Request('http://localhost/api/sala',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({action,code,...data})});
@@ -84,7 +83,7 @@ for (const choices of [1,2]) test('votação privada com '+choices+' suspeito(s)
   assert.deepEqual(sent.voting.mine,first);
   assert.deepEqual((await cast(0)).voting,sent.voting);
   assert.equal((await cast(0,indices.slice(-choices))).status,409);
-  assert.deepEqual((await action('state',1)).voting,{choices,submitted:1,mine:null});
+  assert.deepEqual((await action('state',1)).voting,{choices,submitted:1,voters:members.length,mine:null});
   assert.ok(!('result' in sent || 'ballots' in sent || 'counts' in sent));
   assert.ok((await Promise.all(indices.slice(1).map(i=>cast(i)))).every(v=>v.status===200));
   const end=await action('state');
@@ -125,7 +124,7 @@ test('desempate da segunda vaga mantém o primeiro suspeito e restringe os votos
   const initial=[[1,2],[0,2],[0,1],[0,2],[0,1],[0,3],[0,4]];
   for (const [i,picks] of initial.entries()) await cast(i,picks,0);
   const get=()=>api('state',{},host.token);
-  assert.deepEqual((await get()).voting,{choices:1,submitted:0,pass:1,candidates:[1,2],fixed:[0],mine:null});
+  assert.deepEqual((await get()).voting,{choices:1,submitted:0,voters:7,pass:1,candidates:[1,2],fixed:[0],mine:null});
   assert.equal((await cast(3,[0],1)).status,400);
   assert.equal((await cast(1,[1],1)).status,400);
   assert.equal((await cast(0,[1,2],0)).status,409);
@@ -139,4 +138,60 @@ test('desempate da segunda vaga mantém o primeiro suspeito e restringe os votos
   assert.deepEqual(result.election.accused,['Ana','Bia']);
   assert.deepEqual(result.election.counts,[{name:'Bia',votes:6},{name:'Caio',votes:1}]);
   assert.equal(result.election.outcome,result.impostors.every(n=>['Ana','Bia'].includes(n)) ? 'crew' : 'impostors');
+});
+
+test('participante sai, anfitrião remove, comando passa adiante e a votação não trava',async()=>{
+  const api=roomClient();
+  const host=await api('create',{name:'Ana'});
+  const [bia,caio,dani]=await Promise.all(['Bia','Caio','Dani'].map(name=>api('join',{name})));
+  assert.equal((await api('kick',{playerId:host.playerIds[0]},bia.token)).status,403);
+  assert.equal((await api('kick',{playerId:host.playerIds[0]},host.token)).status,400);
+  const kicked=await api('kick',{playerId:dani.playerIds[3]},host.token);
+  assert.deepEqual(kicked.names,['Ana','Bia','Caio']);
+  assert.equal((await api('state',{},dani.token)).status,403);
+  const dani2=await api('join',{name:'Dani'});
+  assert.equal(dani2.status,200);
+  await api('start',{number:0},host.token);
+  await api('open-vote',{number:1},host.token);
+  const left=await api('leave',{},caio.token);
+  assert.deepEqual(left,{status:200,left:true});
+  const during=await api('state',{},host.token);
+  assert.deepEqual(during.away,[2]);
+  assert.equal(during.voting.voters,3);
+  assert.equal((await api('vote',{number:1,picks:[1]},host.token)).status,200);
+  assert.equal((await api('leave',{},host.token)).left,true);
+  const bias=await api('state',{},bia.token);
+  assert.equal(bias.host,true);
+  assert.equal(bias.hostIndex,1);
+  assert.equal((await api('vote',{number:1,picks:[0]},bia.token)).phase,'voting');
+  assert.equal((await api('join',{name:'Zé'})).status,409);
+  const end=await api('vote',{number:1,picks:[1]},dani2.token);
+  assert.equal(end.phase,'result');
+  assert.deepEqual(end.names,['Bia','Dani']);
+  assert.equal(end.result.election.counts.reduce((total,row)=>total+row.votes,0),3);
+});
+
+test('remoção usa a mesma pessoa quando a lista muda, inclusive em salas antigas',async()=>{
+  const db=localDatabase(), api=roomClient(db);
+  const host=await api('create',{name:'Ana'});
+  const bia=await api('join',{name:'Bia'});
+  const caio=await api('join',{name:'Caio'});
+  const duda=await api('join',{name:'Duda'});
+  const row=await db.prepare('SELECT data,revision FROM rooms WHERE code=? AND expires>?').bind(host.code,Date.now()).first();
+  const room=JSON.parse(row.data);
+  for (const player of room.players) delete player.id;
+  await db.prepare('UPDATE rooms SET data=?,expires=?,revision=revision+1 WHERE code=? AND revision=?')
+    .bind(JSON.stringify(room),Date.now()+3600000,host.code,row.revision).run();
+
+  const before=await api('state',{},host.token);
+  const playerId=before.playerIds[before.names.indexOf('Caio')];
+  assert.ok(playerId && playerId!==caio.token);
+  await api('leave',{},bia.token);
+  const kicked=await api('kick',{playerId},host.token);
+  assert.deepEqual(kicked.names,['Ana','Duda']);
+  assert.equal((await api('state',{},caio.token)).status,403);
+  assert.equal((await api('state',{},duda.token)).status,200);
+  await api('join',{name:'Caio'});
+  assert.equal((await api('kick',{playerId},host.token)).status,400);
+  assert.deepEqual((await api('state',{},host.token)).names,['Ana','Duda','Caio']);
 });

@@ -1,5 +1,6 @@
 import {CATEGORIES} from './categories.js';
 import {STICKERS} from './stickers.js';
+import {createWakeLock} from './pwa.js';
 const el = id => document.getElementById(id);
 const SVG = 'http://www.w3.org/2000/svg';
 function sticker(id) {
@@ -54,6 +55,8 @@ const saved = c => localStorage.getItem('sala-' + c) || sessionStorage.getItem('
 let token = saved(code);
 let state, busy = false;
 let pendingPoll;
+// A tela apagada pausa as atualizações da sala: mantém acesa enquanto a rodada está em andamento.
+const wake = createWakeLock();
 form.elements.code.value = code;
 function notice(message) { el('notice').textContent = message; }
 function hideCard() {
@@ -213,6 +216,7 @@ function render(next) {
   if (state?.number !== next.number || !next.card) hideCard();
   renderGuess(next);
   state = next;
+  wake.set(['playing','voting','guess'].includes(next.phase));
   form.hidden = true; el('room').hidden = false;
   el('code').textContent = next.code;
   el('names').replaceChildren(...next.names.map((name, i) => {
@@ -247,6 +251,7 @@ function render(next) {
 }
 function leaveRoom() {
   localStorage.removeItem('sala-' + code); sessionStorage.removeItem('sala-' + code);
+  wake.set(false);
   token = null; state = null; hideCard(); el('room').hidden = true; form.hidden = false;
 }
 async function run(action, data = {}) {
@@ -344,7 +349,13 @@ el('reveal').onclick = () => {
   }
   if (confirm('Mostrar a palavra e a identidade dos impostores para todos?')) run('reveal', {number:state.number});
 };
+// No celular, o convite abre o menu de compartilhar (WhatsApp etc.); sem ele, copia o link.
+if (navigator.share) el('copy').textContent = 'Compartilhar convite';
 el('copy').onclick = async () => {
+  if (navigator.share) {
+    try { await navigator.share({title:'Impostor da Jornada', text:'Entre na minha sala do Impostor da Jornada! Código: ' + code, url:location.href}); return; }
+    catch (err) { if (err.name === 'AbortError') return; }
+  }
   try { await navigator.clipboard.writeText(location.href); notice('Convite copiado.'); }
   catch { prompt('Copie o link da sala', location.href); }
 };
@@ -358,7 +369,7 @@ el('toggle').onclick = () => {
 };
 window.addEventListener('blur', hideCard);
 window.addEventListener('pagehide', hideCard);
-document.addEventListener('visibilitychange', () => { if (document.hidden) hideCard(); else if (token) run('state'); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) hideCard(); else if (token) { wake.resume(); run('state'); } });
 if (token) { form.hidden = true; run('state'); }
 setInterval(() => { if (token && !document.hidden) run('state'); }, 2500);
 setInterval(paintTimer, 250);

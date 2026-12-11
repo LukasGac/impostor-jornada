@@ -5,11 +5,11 @@ import { createRound, roleFor, advanceRound, eligibleEntries, normalize, validRo
 const entries = (await Promise.all(['bible','catholic','general'].map(name => readFile(new URL(`../dist/${name}.json`, import.meta.url), 'utf8').then(JSON.parse)))).flat();
 const base = { entries, categories:['bible'], levels:['easy','medium'], names:['Ana','Bia','Caio'], hints:true };
 
-test('720 distinct original entries meet all category and difficulty targets', () => {
-  assert.equal(entries.length,720);
-  assert.equal(new Set(entries.map(e => e.id)).size,720);
-  assert.equal(new Set(entries.map(e => normalize(e.word))).size,720);
-  for (const [category, count] of Object.entries({bible:200,saints:50,mass:50,mary:50,community:50,animals:40,food:40,objects:40,jobs:40,places:40,screen:40,sports:40,brazil:40})) {
+test('940 distinct original entries meet all category and difficulty targets', () => {
+  assert.equal(entries.length,940);
+  assert.equal(new Set(entries.map(e => e.id)).size,940);
+  assert.equal(new Set(entries.map(e => normalize(e.word))).size,940);
+  for (const [category, count] of Object.entries({bible:220,saints:60,mass:60,mary:60,community:60,animals:60,food:60,objects:60,jobs:60,places:60,screen:60,sports:60,brazil:60})) {
     const set = entries.filter(e => e.categoryId === category);
     assert.equal(set.length,count,category);
     for (const level of ['easy','medium','hard']) assert.ok(set.some(e => e.difficulty === level), `${category}: ${level}`);

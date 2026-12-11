@@ -1,6 +1,6 @@
 # Catálogo editorial
 
-720 pares de palavra/dica originais, de uso familiar e em português brasileiro. Todas as categorias têm três dificuldades. A Bíblia aparece selecionada por padrão, com fácil e médio ativos, e dica do impostor ligada.
+940 pares de palavra/dica originais, de uso familiar e em português brasileiro. Todas as categorias têm três dificuldades. A Bíblia aparece selecionada por padrão, com fácil e médio ativos, e dica do impostor ligada.
 
 | Categoria | Fácil | Média | Difícil | Total |
 |---|---:|---:|---:|---:|
@@ -46,3 +46,7 @@ Referências bíblicas usam abreviações usuais em português; as dicas não re
 ## Revisão da versão 1.1.0
 
 As 720 associações foram revistas; 714 dicas foram alteradas, preservando palavras, IDs e dificuldades. O jogo oferece uma dica equilibrada por entrada, com opção de desligá-la. Não há intensidade alternativa. Referências foram corrigidas ou ampliadas quando necessário. A conferência de fontes foi seletiva: não representa auditoria individual de todos os links nem aprovação eclesiástica. Alguns sites podem restringir acesso automatizado. O jogador pode marcar dica óbvia, confusa ou palavra desconhecida e ocultar a palavra no próprio aparelho.
+
+## Ampliação de dezembro de 2026
+
+Entraram 220 palavras novas (de 720 para 940): 20 na Bíblia, 10 em cada categoria de fé e 20 em cada categoria geral, mantendo a proporção de fácil, médio e difícil. As dicas seguem as mesmas regras: não contêm a palavra, não se repetem na categoria e aparecem no máximo duas vezes no catálogo. Nas palavras novas de Santos e Santas, a referência é a data da memória ou festa litúrgica; nas demais categorias de fé, passagens bíblicas, parágrafos do Catecismo (CIC), cânones do Código de Direito Canônico e números da Instrução Geral do Missal Romano (IGMR). Essas referências devem ser conferidas antes de cada nova revisão editorial.

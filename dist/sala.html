@@ -1,62 +1,178 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./sala.css"><title>Sala online · Impostor da Jornada</title></head>
-<body><header class="topbar"><a class="brand" href="./"><img src="./icon.svg" width="40" alt=""> impostor <span class="brand-sub">DA JORNADA</span></a></header><main class="setup narrow sala"><a class="back-button" href="./">← Início</a><h1>Sala online</h1>
-<form class="panel" id="entry"><label>Seu apelido<input name="name" required maxlength="24" autocomplete="nickname"></label><button class="primary" value="create">Criar sala</button><label>Código da sala<input name="code" maxlength="6" autocapitalize="characters" placeholder="ABC234"></label><button class="secondary" value="join">Entrar com código</button></form>
-<section class="panel" hidden id="room"><div><span class="eyebrow">CÓDIGO DA SALA</span><h2 id="code"></h2><button class="secondary" id="copy">Copiar convite</button></div><div><h2>Participantes</h2><ul id="names"></ul></div><p id="phase" role="status"></p>
-<div id="timer" hidden><span id="timer-text"></span><div class="timer-track"><i id="timer-bar"></i></div></div>
-<div id="settings"><label><input id="hints" type="checkbox" checked> Dica para o impostor</label><label><input id="two" type="checkbox"> Dois impostores (7+ pessoas)</label>
-<label><input id="last-chance-setting" type="checkbox" checked> Última chance: impostor achado pode chutar a palavra</label>
-<div class="timer-settings"><label>Tempo para cada pista<select id="turn-seconds"><option value="0">Sem limite</option><option value="30">30 segundos</option><option value="45">45 segundos</option><option value="60">1 minuto</option><option value="90">1 min e meio</option><option value="120">2 minutos</option></select></label>
-<label>Tempo para votar<select id="vote-seconds"><option value="0">Sem limite</option><option value="30">30 segundos</option><option value="60">1 minuto</option><option value="90">1 min e meio</option><option value="120">2 minutos</option></select></label></div>
-<details id="word-settings"><summary>Categorias e dificuldade</summary>
-<fieldset><legend>Categorias</legend><div id="room-categories" class="option-grid"></div></fieldset>
-<fieldset><legend>Dificuldade</legend><div id="room-levels" class="option-grid"></div></fieldset>
-</details></div>
-<button class="primary" id="start">Iniciar rodada</button><button class="primary" id="toggle">Ver minha carta</button>
-<section id="card" hidden><span class="eyebrow" id="role"></span><h2 id="word"></h2><p id="category"></p></section>
-<section id="chat" aria-labelledby="chat-title" hidden>
-  <h2 id="chat-title">Pistas da rodada</h2>
-  <p id="empty-clues">Ainda ninguém enviou uma pista.</p>
-  <p id="turn-info" role="status" hidden></p>
-  <ol id="clues" aria-label="Pistas em ordem de envio" aria-live="polite" aria-relevant="additions"></ol>
-  <form id="clue-form">
-    <label for="clue-text">Qual foi a sua pista?</label>
-    <input id="clue-text" maxlength="80" required autocomplete="off" placeholder="A palavra que você falou">
-    <button class="primary" id="send-clue">Enviar pista</button>
-  </form>
-  <button class="text-button" id="skip-turn" hidden>Pular a vez</button>
-</section>
-<button class="primary" id="open-vote" hidden>Abrir votação</button>
-<section id="voting" aria-labelledby="voting-title" hidden>
-  <h2 id="voting-title">Votação da rodada</h2>
-  <p id="runoff-info" hidden></p>
-  <p id="vote-progress" role="status"></p>
-  <form id="vote-form">
-    <fieldset><legend id="vote-prompt"></legend><div id="candidates"></div></fieldset>
-    <button class="primary" id="submit-vote" disabled>Confirmar voto</button>
-  </form>
-  <p id="my-vote" hidden></p>
-</section>
-<section id="last-chance" aria-labelledby="last-chance-title" hidden>
-  <h2 id="last-chance-title">Última chance</h2>
-  <p id="guess-info"></p>
-  <ul id="guess-attempts"></ul>
-  <form id="guess-form" hidden><label for="guess-text">Qual é a palavra?</label>
-    <input id="guess-text" maxlength="80" autocomplete="off" placeholder="Seu chute">
-    <button class="primary">Chutar a palavra</button></form>
-  <button class="text-button" id="end-guess" hidden>Encerrar e revelar</button>
-</section>
-<section id="tally" hidden><h2 id="outcome"></h2><p id="final-accused" hidden></p><ol id="vote-counts" aria-label="Apuração da votação final"></ol></section>
-<p id="result"></p>
-<section id="scoreboard" aria-labelledby="score-title" hidden><h2 id="score-title">Placar da sala</h2><p class="score-rule">Turma acerta: +1 para cada civil. Impostor escapa: +2 para cada impostor. Só rodadas votadas contam.</p><ol id="score-list"></ol><button class="text-button" id="reset-scores" hidden>Zerar placar</button></section>
-<button class="text-button" id="reveal">Revelar sem votação</button><button class="text-button" id="skip-round" hidden>Sortear outra palavra</button><section id="talk" aria-labelledby="talk-title">
-  <h2 id="talk-title">Conversa da sala</h2>
-  <p id="empty-messages">Ninguém falou ainda. Diga oi!</p>
-  <ol id="messages" aria-label="Mensagens da sala" aria-live="polite" aria-relevant="additions"></ol>
-  <form id="talk-form"><label class="sr-only" for="talk-text">Mensagem</label>
-    <input id="talk-text" maxlength="200" autocomplete="off" placeholder="Escreva para a sala">
-    <button type="button" class="secondary" id="show-stickers" aria-expanded="false" aria-controls="sticker-picker" aria-label="Figurinhas">☺</button>
-    <button class="secondary" id="send-talk">Enviar</button></form>
-  <div id="sticker-picker" hidden><div id="sticker-grid" role="group" aria-label="Figurinhas"></div></div>
-</section>
-<button class="text-button" id="leave">Sair da sala</button></section><p id="notice" role="status"></p></main><script type="module" src="./sala.js"></script></body></html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141020">
+  <link rel="preload" href="./anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="./sala.css">
+  <script src="./theme.js"></script>
+  <title>Sala online · Impostor da Jornada</title>
+</head>
+<body class="sala-page">
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Impostor da Jornada, início"><img src="./icon.svg" width="40" height="40" alt=""><span>Impostor da Jornada</span></a>
+  <div class="header-actions">
+    <button class="room-chip" id="copy" type="button" hidden aria-label="Copiar convite da sala"><small>Sala</small><span id="code-chip"></span></button>
+    <button class="icon-button chat-toggle" id="open-chat" type="button" hidden aria-label="Abrir conversa" aria-controls="talk" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="unread" id="unread" hidden></span></button>
+    <button class="icon-button" data-theme-toggle type="button" aria-label="Alternar tema claro e escuro"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<main class="sala">
+  <section id="entry-view" class="entry-view">
+    <a class="back-button" href="./">← Início</a>
+    <h1 id="entry-title">Cada um no seu celular</h1>
+    <p class="intro" id="entry-intro">Crie uma sala e mande o código, ou entre com o código que alguém te passou.</p>
+    <form class="panel entry-form" id="entry">
+      <div class="seg" id="entry-mode" role="group" aria-label="O que você quer fazer">
+        <button type="button" data-mode="join" aria-pressed="true">Tenho um código</button>
+        <button type="button" data-mode="create" aria-pressed="false">Criar sala</button>
+      </div>
+      <label class="field" id="code-field">Código da sala<input class="code-input" name="code" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="ABC234"></label>
+      <label class="field">Seu apelido<input name="name" required maxlength="24" autocomplete="nickname" placeholder="Como a turma te chama"></label>
+      <button class="primary" id="entry-submit" value="join">Entrar na sala</button>
+    </form>
+    <button class="text-button" id="entry-switch" type="button" hidden>Criar uma sala nova</button>
+  </section>
+
+  <section id="room" class="room" hidden>
+    <ol class="steps" id="steps" aria-label="Fase da rodada"><li>Sala</li><li>Pistas</li><li>Votação</li><li>Resultado</li></ol>
+    <div class="room-layout">
+      <div class="stage">
+        <p id="phase" class="phase-line" role="status"></p>
+
+        <section id="lobby" class="panel code-panel">
+          <span class="eyebrow">Código da sala</span>
+          <div class="code-big"><strong id="code"></strong><button class="secondary" id="copy-big" type="button">Copiar convite</button></div>
+          <p>Leia em voz alta ou mande o link no grupo.</p>
+        </section>
+
+        <section id="people" aria-labelledby="people-title">
+          <h2 id="people-title">Participantes</h2>
+          <ul id="names" class="people"></ul>
+        </section>
+
+        <section id="settings" aria-labelledby="settings-title">
+          <h2 id="settings-title">Modo de jogo</h2>
+          <div class="presets" role="group" aria-label="Modo de jogo">
+            <button type="button" class="preset" data-preset="classic" aria-pressed="true"><strong>Clássico</strong><span>Todas as categorias, sem tempo</span></button>
+            <button type="button" class="preset" data-preset="quick" aria-pressed="false"><strong>Relâmpago</strong><span>30 s por pista e 1 min para votar</span></button>
+            <button type="button" class="preset" data-preset="bible" aria-pressed="false"><strong>Bíblia</strong><span>Só Bíblia, fácil e média</span></button>
+          </div>
+          <details id="word-settings">
+            <summary>Ajustar categorias, dica e tempos</summary>
+            <div class="setting-list">
+              <label><input id="hints" type="checkbox" checked> Dica para o impostor</label>
+              <label><input id="two" type="checkbox"> Dois impostores (7+ pessoas)</label>
+              <label><input id="last-chance-setting" type="checkbox" checked> Última chance: impostor achado pode chutar a palavra</label>
+            </div>
+            <div class="timer-settings">
+              <label class="field">Tempo para cada pista<select id="turn-seconds"><option value="0">Sem limite</option><option value="30">30 segundos</option><option value="45">45 segundos</option><option value="60">1 minuto</option><option value="90">1 min e meio</option><option value="120">2 minutos</option></select></label>
+              <label class="field">Tempo para votar<select id="vote-seconds"><option value="0">Sem limite</option><option value="30">30 segundos</option><option value="60">1 minuto</option><option value="90">1 min e meio</option><option value="120">2 minutos</option></select></label>
+            </div>
+            <fieldset><legend>Categorias</legend><div id="room-categories" class="option-grid"></div></fieldset>
+            <fieldset><legend>Dificuldade</legend><div id="room-levels" class="option-grid"></div></fieldset>
+          </details>
+        </section>
+
+        <div id="timer" class="timer" hidden><div class="timer-row"><span id="timer-who"></span><span class="timer-num" id="timer-text"></span></div><div class="timer-track"><i id="timer-bar"></i></div></div>
+
+        <div class="card-wrap">
+          <button id="toggle" class="room-card" type="button" hidden aria-pressed="false" aria-label="Toque para ver sua carta">
+            <span class="face back">
+              <svg class="card-pattern" aria-hidden="true"><defs><pattern id="room-mask" width="88" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><path transform="translate(16 18) scale(.875)" d="M2 10Q32-8 62 10L56 26Q32 40 8 26Z" fill="currentColor"/></pattern></defs><rect width="100%" height="100%" fill="url(#room-mask)"/></svg>
+              <small id="card-round">Sua carta</small>
+              <strong class="card-title">Toque para<br>ver sua carta</strong>
+              <span>Esconda a tela dos outros</span>
+            </span>
+            <span class="face front" id="card"><small id="role"></small><strong class="card-word" id="word"></strong><span id="category"></span></span>
+          </button>
+        </div>
+
+        <section id="chat" aria-labelledby="chat-title" hidden>
+          <h2 id="chat-title">Roda de pistas</h2>
+          <p id="turn-info" class="turn-info" role="status" hidden></p>
+          <p id="empty-clues">Ainda ninguém enviou uma pista.</p>
+          <ol id="clues" class="ring" aria-label="Pistas em ordem de envio" aria-live="polite" aria-relevant="additions"></ol>
+        </section>
+
+        <section id="voting" aria-labelledby="voting-title" hidden>
+          <span class="eyebrow">Votação secreta</span>
+          <h2 id="voting-title">Votação da rodada</h2>
+          <p id="runoff-info" hidden></p>
+          <form id="vote-form">
+            <fieldset><legend id="vote-prompt"></legend><div id="candidates" class="suspects"></div></fieldset>
+          </form>
+          <p id="vote-progress" role="status"></p>
+          <p id="my-vote" hidden></p>
+        </section>
+
+        <section id="last-chance" class="panel" aria-labelledby="last-chance-title" hidden>
+          <h2 id="last-chance-title">Última chance</h2>
+          <p id="guess-info"></p>
+          <ul id="guess-attempts"></ul>
+          <form id="guess-form" hidden><label class="field" for="guess-text">Qual é a palavra?</label>
+            <input id="guess-text" maxlength="80" autocomplete="off" placeholder="Seu chute">
+            <button class="gold-button">Chutar a palavra</button></form>
+        </section>
+
+        <section id="verdict" class="verdict" aria-labelledby="outcome" hidden>
+          <h2 id="outcome" class="verdict-title"></h2>
+          <dl class="verdict-facts"><div><dt>A palavra</dt><dd id="result-word"></dd></div><div><dt id="result-impostors-label">Impostor</dt><dd id="result-impostors"></dd></div></dl>
+          <p id="result-guesses" hidden></p>
+          <div id="tally" hidden><p id="final-accused" hidden></p><ol id="vote-counts" class="bars" aria-label="Apuração da votação final"></ol></div>
+        </section>
+        <p id="result" class="sr-only"></p>
+
+        <section id="scoreboard" aria-labelledby="score-title" hidden>
+          <h2 id="score-title">Placar da sala</h2>
+          <p class="score-rule">Turma acerta: +1 para cada civil. Impostor escapa: +2 para cada impostor. Só rodadas votadas contam.</p>
+          <ol id="score-list" class="room-scores"></ol>
+        </section>
+
+        <button class="text-button" id="leave" type="button">Sair da sala</button>
+      </div>
+
+      <div class="scrim" id="scrim" hidden></div>
+      <aside id="talk" class="talk" aria-labelledby="talk-title">
+        <div class="talk-head"><h2 id="talk-title">Conversa</h2><button class="icon-button talk-close" id="close-chat" type="button" aria-label="Fechar conversa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <p id="empty-messages">Ninguém falou ainda. Diga oi!</p>
+        <ol id="messages" aria-label="Mensagens da sala" aria-live="polite" aria-relevant="additions"></ol>
+        <form id="talk-form"><label class="sr-only" for="talk-text">Mensagem</label>
+          <input id="talk-text" maxlength="200" autocomplete="off" placeholder="Escreva para a sala">
+          <button type="button" class="secondary" id="show-stickers" aria-expanded="false" aria-controls="sticker-picker" aria-label="Figurinhas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="6"/><path d="M8.5 14.5q3.5 3 7 0M9 9.5v.5M15 9.5v.5"/></svg></button>
+          <button class="primary" id="send-talk">Enviar</button></form>
+        <div id="sticker-picker" hidden><div id="sticker-grid" role="group" aria-label="Figurinhas"></div></div>
+      </aside>
+    </div>
+
+    <div class="actionbar" id="actionbar">
+      <div class="actionbar-in">
+        <p class="bar-status" id="bar-status"></p>
+        <form id="clue-form" class="bar-form" hidden><label class="sr-only" for="clue-text">Sua pista</label>
+          <input id="clue-text" maxlength="80" required autocomplete="off" placeholder="Sua pista">
+          <button class="gold-button" id="send-clue">Enviar</button></form>
+        <button class="primary" id="start" type="button" hidden>Iniciar rodada</button>
+        <button class="primary" id="open-vote" type="button" hidden>Abrir votação</button>
+        <button class="primary" id="submit-vote" form="vote-form" hidden disabled>Confirmar voto</button>
+        <div class="host-menu" id="host-menu" hidden>
+          <button class="secondary host-button" id="host-button" type="button" aria-expanded="false" aria-controls="host-sheet" aria-label="Comandos do anfitrião"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+          <div class="host-sheet" id="host-sheet" hidden>
+            <small>Anfitrião</small>
+            <button type="button" id="skip-turn" hidden>Pular a vez</button>
+            <button type="button" id="open-vote-menu" hidden>Abrir votação agora</button>
+            <button type="button" id="skip-round" hidden>Sortear outra palavra</button>
+            <button type="button" id="end-guess" hidden>Encerrar e revelar</button>
+            <button type="button" id="reset-scores" hidden>Zerar placar</button>
+            <button type="button" class="danger" id="reveal" hidden>Revelar sem votação</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <p id="notice" class="notice-line" role="status"></p>
+</main>
+<script type="module" src="./sala.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Impostor da Jornada
 
-Jogo em português para 3 a 15 pessoas, com 720 palavras e dicas. Escolha jogar presencialmente, passando o celular, ou entre em uma sala online pelo navegador.
+Jogo em português para 3 a 15 pessoas, com 940 palavras e dicas. Escolha jogar presencialmente, passando o celular, ou entre em uma sala online pelo navegador.
 
 Site: https://impostor-da-jornada.jornadajovemfoz.workers.dev
 
@@ -76,6 +76,6 @@ Critérios e referências editoriais: [EDITORIAL.md](EDITORIAL.md). Para revisar
 
 ## Validação da versão 1.1.0
 
-33 testes automatizados cobrem as 720 entradas, sorteios, filtros, repetição, papéis, pontuação, IDs, migração, recuperação parcial, cópia anterior, concorrência, backups inválidos e um backup com 15.000 entradas acima do limite antigo de 2 MB. Testes no navegador incluem 3, 7 e 15 participantes, dica desligada, dois impostores, ocultação ao recarregar, persistência e desfazer de pontuação, encontros arquivados e distribuição offline com o servidor desligado.
+33 testes automatizados cobrem as 940 entradas, sorteios, filtros, repetição, papéis, pontuação, IDs, migração, recuperação parcial, cópia anterior, concorrência, backups inválidos e um backup com 15.000 entradas acima do limite antigo de 2 MB. Testes no navegador incluem 3, 7 e 15 participantes, dica desligada, dois impostores, ocultação ao recarregar, persistência e desfazer de pontuação, encontros arquivados e distribuição offline com o servidor desligado.
 
 A instalação real, a retomada pelo seletor de aplicativos e o modo avião precisam de conferência no iPhone físico, indisponível neste ambiente.

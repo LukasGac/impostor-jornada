@@ -26,6 +26,34 @@ el('show-stickers').onclick = () => {
   const open = el('sticker-picker').hidden;
   el('sticker-picker').hidden = !open; el('show-stickers').setAttribute('aria-expanded', String(open));
 };
+function avatar(name) {
+  const span = document.createElement('span');
+  span.className = 'avatar';
+  span.setAttribute('aria-hidden', 'true');
+  span.textContent = [...String(name).trim()].slice(0, 2).join('').toUpperCase();
+  return span;
+}
+// Conversa: coluna fixa no desktop, folha que sobe no celular.
+let unread = 0;
+const wide = matchMedia('(min-width: 960px)');
+const chatVisible = () => wide.matches || el('talk').classList.contains('open');
+function setChat(open) {
+  el('talk').classList.toggle('open', open);
+  el('scrim').hidden = !open;
+  el('open-chat').setAttribute('aria-expanded', String(open));
+  if (open) { unread = 0; el('unread').hidden = true; el('talk-text').focus({preventScroll:true}); }
+}
+el('open-chat').onclick = () => setChat(!el('talk').classList.contains('open'));
+el('close-chat').onclick = el('scrim').onclick = () => setChat(false);
+document.addEventListener('keydown', event => { if (event.key === 'Escape') { setChat(false); closeHostMenu(); } });
+// Menu do anfitrião
+function closeHostMenu() { el('host-sheet').hidden = true; el('host-button').setAttribute('aria-expanded', 'false'); }
+el('host-button').onclick = () => {
+  const open = el('host-sheet').hidden;
+  el('host-sheet').hidden = !open; el('host-button').setAttribute('aria-expanded', String(open));
+};
+el('host-sheet').addEventListener('click', event => { if (event.target.closest('button')) closeHostMenu(); });
+document.addEventListener('click', event => { if (!event.target.closest('#host-menu')) closeHostMenu(); });
 const LEVEL_NAMES = {easy:'Fácil', medium:'Média', hard:'Difícil'};
 function checkbox(name, value, text) {
   const label = document.createElement('label');
@@ -36,7 +64,28 @@ function checkbox(name, value, text) {
 }
 el('room-categories').replaceChildren(...CATEGORIES.map(c => checkbox('category', c.id, c.cardName || c.name)));
 el('room-levels').replaceChildren(...Object.entries(LEVEL_NAMES).map(([id, text]) => checkbox('level', id, text)));
+const PRESETS = {
+  classic: {categories: CATEGORIES.map(c => c.id), levels: Object.keys(LEVEL_NAMES), hints: true, turnSeconds: 0, voteSeconds: 0},
+  quick: {categories: CATEGORIES.map(c => c.id), levels: Object.keys(LEVEL_NAMES), hints: true, turnSeconds: 30, voteSeconds: 60},
+  bible: {categories: ['bible'], levels: ['easy','medium'], hints: true, turnSeconds: 0, voteSeconds: 0},
+};
+function markPreset() {
+  const current = {categories: checked('category'), levels: checked('level'), hints: el('hints').checked, turnSeconds: Number(el('turn-seconds').value), voteSeconds: Number(el('vote-seconds').value)};
+  const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+  for (const button of el('settings').querySelectorAll('[data-preset]')) {
+    const preset = PRESETS[button.dataset.preset];
+    button.setAttribute('aria-pressed', String(same(preset.categories, current.categories) && same(preset.levels, current.levels) && preset.hints === current.hints && preset.turnSeconds === current.turnSeconds && preset.voteSeconds === current.voteSeconds));
+  }
+}
+el('settings').addEventListener('click', event => {
+  const button = event.target.closest('[data-preset]');
+  if (!button) return;
+  const preset = PRESETS[button.dataset.preset];
+  applySettings({...preset, impostorCount: el('two').checked ? 2 : 1, lastChance: el('last-chance-setting').checked});
+});
+el('settings').addEventListener('change', () => markPreset());
 const checked = name => [...el('settings').querySelectorAll('input[name=' + name + ']:checked')].map(input => input.value);
+markPreset();
 function applySettings(settings) {
   if (!settings) return;
   for (const input of el('settings').querySelectorAll('input[name=category]')) input.checked = settings.categories.includes(input.value);
@@ -46,6 +95,7 @@ function applySettings(settings) {
   el('vote-seconds').value = String(settings.voteSeconds || 0);
   el('two').checked = settings.impostorCount === 2;
   el('last-chance-setting').checked = settings.lastChance !== false;
+  markPreset();
 }
 const form = el('entry');
 let code = (new URLSearchParams(location.search).get('sala') || '').toUpperCase();
@@ -55,11 +105,28 @@ let token = saved(code);
 let state, busy = false;
 let pendingPoll;
 form.elements.code.value = code;
+function setEntryMode(mode) {
+  const invite = Boolean(code) && mode === 'join';
+  for (const button of el('entry-mode').querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+  el('entry-mode').hidden = invite;
+  el('code-field').hidden = mode === 'create' || invite;
+  el('entry-submit').value = mode;
+  el('entry-submit').textContent = mode === 'create' ? 'Criar sala' : invite ? 'Entrar na sala ' + code : 'Entrar na sala';
+  el('entry-switch').hidden = !invite;
+  el('entry-title').textContent = invite ? 'Entre na roda' : 'Cada um no seu celular';
+  el('entry-intro').textContent = invite ? 'Você recebeu o convite para a sala ' + code + '. Escolha como a turma vai te chamar.' :
+    'Crie uma sala e mande o código, ou entre com o código que alguém te passou.';
+}
+el('entry-mode').onclick = event => { const mode = event.target.closest('[data-mode]')?.dataset.mode; if (mode) setEntryMode(mode); };
+el('entry-switch').onclick = () => { code = ''; form.elements.code.value = ''; setEntryMode('create'); };
+setEntryMode('join');
 function notice(message) { el('notice').textContent = message; }
 function hideCard() {
-  el('card').hidden = true;
+  const card = el('toggle');
+  card.classList.remove('open', 'impostor');
+  card.setAttribute('aria-pressed', 'false');
+  card.setAttribute('aria-label', 'Toque para ver sua carta');
   for (const id of ['word','role','category']) el(id).textContent = '';
-  el('toggle').textContent = 'Ver minha carta';
 }
 function renderClues(next) {
   const list = el('clues');
@@ -70,22 +137,25 @@ function renderClues(next) {
   const clues = next.clues || [];
   for (const clue of clues.slice(list.childElementCount)) {
     const item = document.createElement('li');
-    const author = document.createElement('strong');
+    const author = document.createElement('small');
     author.textContent = clue.author;
-    const text = document.createElement('span');
+    const text = document.createElement('strong');
     text.textContent = clue.timeout ? 'tempo esgotado' : clue.skipped ? 'passou a vez' : clue.text;
     if (clue.skipped) item.className = 'skipped';
-    item.append(author, text);
+    const body = document.createElement('span');
+    body.append(author, text);
+    item.append(avatar(clue.author), body);
     list.append(item);
   }
   el('chat').hidden = !next.number;
   el('empty-clues').hidden = clues.length > 0;
   const playing = next.phase === 'playing', myTurn = playing && next.names[next.turn] === next.me;
   el('clue-form').hidden = !myTurn;
-  el('turn-info').hidden = !playing;
+  el('turn-info').hidden = !playing || myTurn;
   el('turn-info').textContent = !playing ? '' : next.turn < 0 ? 'Todo mundo já escreveu. Hora de votar.' :
     myTurn ? 'Sua vez de escrever a pista.' : 'Vez de ' + next.names[next.turn] + ' escrever.';
   el('skip-turn').hidden = !playing || !next.host || next.turn < 0;
+  el('skip-turn').textContent = next.turn >= 0 ? 'Pular a vez de ' + next.names[next.turn] : 'Pular a vez';
   if (myTurn && state?.turn !== next.turn) el('clue-text').focus();
 }
 function selectedCandidates() {
@@ -93,8 +163,10 @@ function selectedCandidates() {
 }
 function renderVoting(next) {
   const vote = next.voting;
-  el('open-vote').hidden = next.phase !== 'playing' || !next.host;
+  el('open-vote').hidden = next.phase !== 'playing' || !next.host || next.turn >= 0;
+  el('open-vote-menu').hidden = next.phase !== 'playing' || !next.host || next.turn < 0;
   el('voting').hidden = !vote;
+  if (!vote) el('submit-vote').hidden = true;
   if (vote) {
     if (state?.phase !== 'voting' || state.number !== next.number || state.code !== next.code || state.voting.pass !== vote.pass) {
       el('voting-title').textContent = vote.pass ? 'Desempate ' + vote.pass : 'Votação da rodada';
@@ -110,31 +182,49 @@ function renderVoting(next) {
       const options = next.names.flatMap((name,index) => {
         if (name === next.me || (vote.candidates && !vote.candidates.includes(index))) return [];
         const label = document.createElement('label');
+        label.className = 'suspect';
         const input = document.createElement('input');
         input.type = vote.choices === 1 ? 'radio' : 'checkbox';
         input.name = 'suspect';
         input.value = String(index);
-        label.append(input, name);
+        const text = document.createElement('span');
+        text.textContent = name;
+        label.append(input, avatar(name), text);
         return [label];
       });
       el('candidates').replaceChildren(...options);
       el('submit-vote').disabled = true;
     }
     el('vote-form').hidden = Boolean(vote.mine);
+    el('submit-vote').hidden = Boolean(vote.mine);
     el('my-vote').hidden = !vote.mine;
     el('my-vote').textContent = !vote.mine ? '' : vote.mine.length ? 'Você votou em ' + vote.mine.map(i => next.names[i]).join(' e ') + '.' : 'O tempo acabou antes do seu voto.';
     el('vote-progress').textContent = vote.submitted + ' de ' + (vote.voters ?? next.names.length) + ' participantes votaram.';
   }
   const election = next.result?.election;
   el('tally').hidden = !election;
+  if (next.result && !election) el('outcome').textContent = 'Revelado sem votação';
   if (election && (state?.code !== next.code || state.number !== next.number || !state.result?.election)) {
     el('outcome').textContent = {crew:'A turma acertou!', impostors:'O impostor escapou!', tie:'Empate sem decisão: o impostor escapou!', stolen:'O impostor acertou a palavra e roubou a vitória!'}[election.outcome];
     if (next.result.impostors.length === 2 && ['tie','impostors'].includes(election.outcome)) el('outcome').textContent = election.outcome === 'tie' ? 'Empate sem decisão: os impostores escaparam!' : 'Os impostores venceram!';
     el('final-accused').hidden = !election.accused;
     el('final-accused').textContent = election.accused ? 'A turma escolheu ' + election.accused.join(' e ') + '. Votos do último desempate abaixo.' : '';
+    const most = Math.max(1, ...election.counts.map(({votes}) => votes));
     el('vote-counts').replaceChildren(...election.counts.map(({name,votes}) => {
       const item = document.createElement('li');
-      item.textContent = name + ' · ' + votes + (votes === 1 ? ' voto' : ' votos');
+      item.classList.toggle('hit', next.result.impostors.includes(name));
+      const who = document.createElement('span');
+      who.textContent = name;
+      const bar = document.createElement('span');
+      bar.className = 'bar';
+      const fill = document.createElement('i');
+      fill.style.width = votes / most * 100 + '%';
+      bar.append(fill);
+      const total = document.createElement('span');
+      total.className = 'n';
+      total.textContent = votes;
+      total.setAttribute('aria-label', votes + (votes === 1 ? ' voto' : ' votos'));
+      item.append(who, bar, total);
       return item;
     }));
   }
@@ -158,12 +248,15 @@ function renderChat(next) {
   }
   while (list.childElementCount > 100) list.firstElementChild.remove();
   if (fresh.length && (nearBottom || fresh.some(message => message.author === next.me))) list.scrollTop = list.scrollHeight;
+  if (state?.code === next.code && !chatVisible()) unread += fresh.filter(message => message.author !== next.me).length;
+  el('unread').hidden = !unread;
+  el('unread').textContent = unread > 9 ? '9+' : String(unread);
   el('empty-messages').hidden = list.childElementCount > 0;
 }
 function renderScores(next) {
   const scores = next.scores || [];
   el('scoreboard').hidden = !scores.length;
-  el('reset-scores').hidden = !next.host || !['lobby','result'].includes(next.phase);
+  el('reset-scores').hidden = !next.host || !['lobby','result'].includes(next.phase) || !scores.length;
   el('score-list').replaceChildren(...scores.map(({name, points}) => {
     const item = document.createElement('li');
     const who = document.createElement('span');
@@ -182,8 +275,9 @@ function paintTimer() {
   if (!timerEnd || !state || !['playing','voting','guess'].includes(state.phase)) { box.hidden = true; return; }
   const seconds = Math.ceil(left / 1000);
   const who = state.phase === 'voting' ? 'para votar' : state.phase === 'guess' ? 'para o chute do impostor' : state.turn >= 0 ? 'para ' + (state.names[state.turn] === state.me ? 'você' : state.names[state.turn]) + ' escrever' : '';
-  el('timer-text').textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') + ' ' + who;
-  el('timer-bar').style.width = (timerTotal ? Math.min(100, left / timerTotal * 100) : 0) + '%';
+  el('timer-text').textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+  el('timer-who').textContent = 'Tempo ' + who;
+  el('timer-bar').style.transform = 'scaleX(' + (timerTotal ? Math.min(1, left / timerTotal) : 0) + ')';
   box.classList.toggle('urgent', seconds <= 10);
   box.hidden = false;
 }
@@ -213,7 +307,7 @@ function render(next) {
   if (state?.number !== next.number || !next.card) hideCard();
   renderGuess(next);
   state = next;
-  form.hidden = true; el('room').hidden = false;
+  el('entry-view').hidden = true; el('room').hidden = false; el('open-chat').hidden = false;
   el('code').textContent = next.code;
   el('names').replaceChildren(...next.names.map((name, i) => {
     const li = document.createElement('li');
@@ -231,23 +325,78 @@ function render(next) {
     return li;
   }));
   const playing = next.phase === 'playing';
+  const inRound = playing || Boolean(next.voting || next.guess);
+  const step = inRound ? (playing ? 1 : 2) : next.result ? 3 : 0;
+  [...el('steps').children].forEach((item, index) => {
+    item.className = index < step ? 'done' : index === step ? 'now' : '';
+    if (index === step) item.setAttribute('aria-current', 'step'); else item.removeAttribute('aria-current');
+  });
   el('phase').textContent = playing ? 'Rodada ' + next.number + ' · ' + next.starter + ' começa a conversa.' :
-    next.voting ? 'Rodada ' + next.number + ' · Votação aberta.' : next.guess ? 'Rodada ' + next.number + ' · Última chance do impostor.' : next.result ? 'Rodada encerrada.' : next.names.length < 3 ? 'Aguardando pelo menos 3 participantes.' : 'Aguardando o início da rodada.';
-  el('settings').hidden = el('start').hidden = playing || Boolean(next.voting || next.guess) || !next.host;
-  el('start').textContent = next.number ? 'Sortear nova rodada' : 'Iniciar rodada';
+    next.voting ? 'Rodada ' + next.number + ' · Votação aberta.' : next.guess ? 'Rodada ' + next.number + ' · Última chance do impostor.' : next.result ? 'Rodada ' + next.number + ' encerrada.' : next.names.length < 3 ? 'Aguardando pelo menos 3 participantes.' : 'Aguardando o início da rodada.';
+  el('code-chip').textContent = next.code;
+  el('copy').hidden = false;
+  el('lobby').hidden = Boolean(next.number);
+  el('people').hidden = inRound;
+  el('people-title').textContent = next.names.length - (next.away?.length || 0) + ' na sala';
+  el('settings').hidden = el('start').hidden = inRound || !next.host;
+  el('start').textContent = next.number ? 'Próxima rodada' : 'Iniciar rodada';
   const activeCount = next.names.length - (next.away?.length || 0);
   el('start').disabled = el('skip-round').disabled = activeCount < 3;
   el('two').disabled = activeCount < 7;
   if (el('two').disabled) el('two').checked = false;
-  el('reveal').hidden = el('skip-round').hidden = (!playing && !next.voting) || !next.host; el('toggle').hidden = !next.card;
+  el('reveal').hidden = el('skip-round').hidden = (!playing && !next.voting) || !next.host;
   el('reveal').textContent = next.voting ? 'Cancelar votação e revelar' : 'Revelar sem votação';
-  el('result').hidden = !next.result;
-  el('result').textContent = next.result ? 'Palavra: ' + next.result.word + ' · Impostor(es): ' + next.result.impostors.join(' e ') +
-    (next.result.guesses || []).map(g => ' · ' + g.author + ' chutou "' + g.text + '"').join('') : '';
+  el('toggle').hidden = !next.card;
+  el('card-round').textContent = 'Rodada ' + next.number + ' · ' + next.me;
+  const result = next.result;
+  el('verdict').hidden = !result;
+  el('result').textContent = result ? 'Palavra: ' + result.word + ' · Impostor(es): ' + result.impostors.join(' e ') : '';
+  if (result) {
+    el('result-word').textContent = result.word;
+    el('result-impostors-label').textContent = result.impostors.length > 1 ? 'Impostores' : 'Impostor';
+    el('result-impostors').textContent = result.impostors.join(' e ');
+    el('verdict').classList.toggle('lost', ['impostors','tie','stolen'].includes(result.election?.outcome));
+    const guesses = result.guesses || [];
+    el('result-guesses').hidden = !guesses.length;
+    el('result-guesses').textContent = guesses.map(g => g.author + ' chutou "' + g.text + '"').join(' · ');
+  }
+  // Barra de ação: uma ação principal por fase.
+  const myTurn = playing && next.names[next.turn] === next.me;
+  el('bar-status').textContent = myTurn ? '' :
+    playing ? (next.turn < 0 ? 'Todo mundo já escreveu.' : 'Vez de ' + next.names[next.turn]) :
+    next.voting ? (next.voting.mine ? 'Voto enviado · ' : '') + next.voting.submitted + ' de ' + (next.voting.voters ?? next.names.length) + ' votaram' :
+    next.guess ? (next.guess.canGuess ? 'Sua última chance' : 'Esperando o chute do impostor') :
+    next.host ? (activeCount < 3 ? 'Faltam pessoas: mínimo 3' : activeCount + ' pessoas prontas') : 'Esperando o anfitrião';
+  el('bar-status').hidden = myTurn;
+  const menuItems = [...el('host-sheet').querySelectorAll('button')];
+  el('host-menu').hidden = !next.host || menuItems.every(button => button.hidden);
+  if (el('host-menu').hidden) closeHostMenu();
+  el('names').replaceChildren(...next.names.map((name, i) => {
+    const li = document.createElement('li');
+    const away = next.away?.includes(i);
+    const label = document.createElement('span');
+    label.className = 'person-name';
+    label.textContent = name;
+    const role = document.createElement('small');
+    role.textContent = [name === next.me ? 'você' : '', i === next.hostIndex ? 'anfitrião' : '', away ? 'saiu' : ''].filter(Boolean).join(' · ');
+    if (role.textContent) label.append(role);
+    li.className = 'person' + (name === next.me ? ' me' : '') + (away ? ' away' : '');
+    li.append(avatar(name), label);
+    const playerId = next.playerIds?.[i];
+    if (next.host && name !== next.me && !away && playerId) {
+      const remove = document.createElement('button');
+      remove.type = 'button'; remove.className = 'remove-button';
+      remove.textContent = '×'; remove.setAttribute('aria-label', 'Remover ' + name);
+      remove.onclick = () => { if (confirm('Remover ' + name + ' da sala?')) run('kick', {playerId}); };
+      li.append(remove);
+    }
+    return li;
+  }));
 }
 function leaveRoom() {
   localStorage.removeItem('sala-' + code); sessionStorage.removeItem('sala-' + code);
-  token = null; state = null; hideCard(); el('room').hidden = true; form.hidden = false;
+  token = null; state = null; hideCard(); el('room').hidden = true; el('entry-view').hidden = false;
+  el('copy').hidden = el('open-chat').hidden = true; setEntryMode('join');
 }
 async function run(action, data = {}) {
   if (pendingPoll && action !== 'state') await pendingPoll;
@@ -344,21 +493,26 @@ el('reveal').onclick = () => {
   }
   if (confirm('Mostrar a palavra e a identidade dos impostores para todos?')) run('reveal', {number:state.number});
 };
+el('copy-big').onclick = () => el('copy').onclick();
 el('copy').onclick = async () => {
   try { await navigator.clipboard.writeText(location.href); notice('Convite copiado.'); }
   catch { prompt('Copie o link da sala', location.href); }
 };
 el('toggle').onclick = () => {
-  if (!el('card').hidden) return hideCard();
+  const button = el('toggle');
+  if (button.classList.contains('open')) return hideCard();
   const card = state.card;
-  el('role').textContent = card.impostor ? 'VOCÊ É O IMPOSTOR' : 'SUA PALAVRA';
-  el('word').textContent = card.text || 'Sem dica nesta rodada';
+  el('role').textContent = card.impostor ? 'Você é o impostor' : 'Sua palavra';
+  el('word').textContent = card.impostor ? (card.text ? 'Dica: ' + card.text : 'Sem dica nesta rodada') : card.text;
   el('category').textContent = 'Categoria: ' + card.category;
-  el('card').hidden = false; el('toggle').textContent = 'Ocultar minha carta';
+  button.classList.toggle('impostor', Boolean(card.impostor));
+  button.classList.add('open');
+  button.setAttribute('aria-pressed', 'true');
+  button.setAttribute('aria-label', 'Toque para esconder sua carta');
 };
 window.addEventListener('blur', hideCard);
 window.addEventListener('pagehide', hideCard);
 document.addEventListener('visibilitychange', () => { if (document.hidden) hideCard(); else if (token) run('state'); });
-if (token) { form.hidden = true; run('state'); }
+if (token) { el('entry-view').hidden = true; run('state'); }
 setInterval(() => { if (token && !document.hidden) run('state'); }, 2500);
 setInterval(paintTimer, 250);

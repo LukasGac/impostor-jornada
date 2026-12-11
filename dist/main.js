@@ -17,7 +17,7 @@ storageIssue=boot.warning||boot.issues.join(' ');
 draft=state.editorDraft?structuredClone(state.editorDraft):null;draftIndex=draft?.editIndex??-1;
 page=state.round?'round':draft?'editor':'home';
 const allEntries=()=>[...builtins,...state.customCategories.flatMap(c=>c.entries)];
-const allCategories=()=>[...CATEGORIES,...state.customCategories.map(cat=>({...cat,icon:'✎',custom:true}))];
+const allCategories=()=>[...CATEGORIES,...state.customCategories.map(cat=>({...cat,custom:true}))];
 const eligible=()=>eligibleEntries(allEntries(),state.categories,state.levels,state.hiddenWords);
 const countFor=id=>allEntries().filter(entry=>entry.categoryId===id&&!state.hiddenWords.includes(normalize(entry.word))).length;
 const wordCount=count=>`${count} palavra${count===1?'':'s'}`;
@@ -32,7 +32,7 @@ function toast(message){const node=document.querySelector('#toast');node.textCon
 function renderStatus(){
   const node=document.querySelector('#offline-status');
   node.classList.toggle('available',Boolean(pwaStatus.ready));
-  node.innerHTML=pwaStatus.waiting&&canUpdate()?'<button class="text-button" data-action="update">Atualizar jogo ↻</button>':pwaStatus.checking?'Verificando…':pwaStatus.ready?'<i></i> Disponível offline':pwaStatus.error?'<button class="text-button" data-action="repair-offline">Tentar offline ↻</button>':'Preparando offline…';
+  node.innerHTML=pwaStatus.waiting&&canUpdate()?'<button class="text-button" data-action="update">Atualizar jogo</button>':pwaStatus.checking?'Verificando…':pwaStatus.ready?'<i></i> Disponível offline':pwaStatus.error?'<button class="text-button" data-action="repair-offline">Tentar offline</button>':'Preparando offline…';
   const warning=document.querySelector('#storage-warning');
   warning.hidden=!storageIssue;warning.innerHTML=storageIssue?`<p>${e(storageIssue)}</p><div><button class="text-button" data-action="export-full">Exportar backup</button>${externalConflict?'<button class="text-button" data-action="reload-data">Reabrir dados desta aba</button>':'<button class="text-button" data-action="dismiss-warning">Entendi</button>'}</div>`:'';
 }
@@ -70,7 +70,7 @@ function newDraft(category){
 function confirmAction(title,message,label,action,input=null){
   if(modal.open)modal.close('cancel');
   modal.returnValue='cancel';
-  document.querySelector('#modal-content').innerHTML=`<span class="eyebrow">SÓ PARA CONFIRMAR</span><h2 id="modal-title">${e(title)}</h2><p id="modal-description">${e(message)}</p>${input?`<label for="modal-input">${e(input.label||'Nome')}</label><input id="modal-input" maxlength="60" value="${e(input.value||'')}" autocomplete="off">`:''}`;
+  document.querySelector('#modal-content').innerHTML=`<h2 id="modal-title">${e(title)}</h2><p id="modal-description">${e(message)}</p>${input?`<label for="modal-input">${e(input.label||'Nome')}</label><input id="modal-input" maxlength="60" value="${e(input.value||'')}" autocomplete="off">`:''}`;
   document.querySelector('#modal-confirm').textContent=label;
   const close=()=>{modal.removeEventListener('close',close);if(modal.returnValue==='confirm'){const value=document.querySelector('#modal-input')?.value;Promise.resolve(action(value)).catch(error=>toast(error.message));}pwa.refresh();};
   modal.addEventListener('close',close);modal.showModal();if(input)document.querySelector('#modal-input').focus();
@@ -139,7 +139,7 @@ document.addEventListener('click',async event=>{
     if(action==='reveal'&&state.round?.phase==='pass'){revealed=true;render();const heading=app.querySelector('.secret-card h2');heading?.setAttribute('tabindex','-1');return heading?.focus({preventScroll:true});}
     if(action==='hide'){conceal();return app.querySelector('[data-action="reveal"]')?.focus({preventScroll:true});}
     if(action==='memorized'&&revealed&&state.round?.phase==='pass'){revealed=false;state.round=advanceRound(state.round);save();return go('round');}
-    if(action==='finish')return confirmAction('A turma já votou?','A próxima tela mostra a palavra e todos os impostores. Com dois, a turma precisa ter identificado ambos.','Revelar agora',()=>{if(state.round?.phase==='discussion'){state.round={...state.round,phase:'result'};save();go('round');}});
+    if(action==='finish')return confirmAction('A turma já votou?',state.round?.impostors?.length>1?'A próxima tela mostra a palavra e os dois impostores. A turma precisa ter identificado ambos.':'A próxima tela mostra a palavra e quem era o impostor.','Revelar agora',()=>{if(state.round?.phase==='discussion'){state.round={...state.round,phase:'result'};save();go('round');}});
     if(action==='outcome'&&state.round?.phase==='result'&&!state.round.outcome)return confirmAction(id==='crew'?'A turma identificou todos?':'Algum impostor escapou?',id==='crew'?'Cada civil recebe um ponto.':'Cada impostor recebe dois pontos, mesmo que só um tenha escapado.','Registrar',()=>{recordOutcome(state,id);save();render();});
     if(action==='next'){if(state.round?.scoringEnabled&&!state.round.outcome)return toast('Registre quem venceu antes de continuar.');return startRound();}
     if(action==='change'){state.round=null;save();return go('players');}

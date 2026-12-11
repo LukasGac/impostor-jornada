@@ -400,6 +400,86 @@
     "reference": "https://www.vatican.va/content/benedict-xvi/pt/audiences/2010/documents/hf_ben-xvi_aud_20101027.html"
   },
   {
+    "id": "saints-051",
+    "categoryId": "saints",
+    "word": "São Cristóvão",
+    "hint": "Menino nos ombros",
+    "difficulty": "easy",
+    "reference": "Memória litúrgica: 25/07"
+  },
+  {
+    "id": "saints-052",
+    "categoryId": "saints",
+    "word": "São Judas Tadeu",
+    "hint": "Causas impossíveis",
+    "difficulty": "easy",
+    "reference": "Festa litúrgica: 28/10"
+  },
+  {
+    "id": "saints-053",
+    "categoryId": "saints",
+    "word": "Santa Edwiges",
+    "hint": "Endividados",
+    "difficulty": "easy",
+    "reference": "Memória litúrgica: 16/10"
+  },
+  {
+    "id": "saints-054",
+    "categoryId": "saints",
+    "word": "São Brás",
+    "hint": "Bênção da garganta",
+    "difficulty": "easy",
+    "reference": "Memória litúrgica: 03/02"
+  },
+  {
+    "id": "saints-055",
+    "categoryId": "saints",
+    "word": "Santa Joana d’Arc",
+    "hint": "Donzela de Orléans",
+    "difficulty": "medium",
+    "reference": "Memória litúrgica: 30/05"
+  },
+  {
+    "id": "saints-056",
+    "categoryId": "saints",
+    "word": "São Patrício",
+    "hint": "Trevo de três folhas",
+    "difficulty": "medium",
+    "reference": "Memória litúrgica: 17/03"
+  },
+  {
+    "id": "saints-057",
+    "categoryId": "saints",
+    "word": "Santa Inês",
+    "hint": "Cordeirinho",
+    "difficulty": "medium",
+    "reference": "Memória litúrgica: 21/01"
+  },
+  {
+    "id": "saints-058",
+    "categoryId": "saints",
+    "word": "São Lourenço",
+    "hint": "Grelha",
+    "difficulty": "medium",
+    "reference": "Festa litúrgica: 10/08"
+  },
+  {
+    "id": "saints-059",
+    "categoryId": "saints",
+    "word": "Santa Escolástica",
+    "hint": "Tempestade de oração",
+    "difficulty": "hard",
+    "reference": "Memória litúrgica: 10/02"
+  },
+  {
+    "id": "saints-060",
+    "categoryId": "saints",
+    "word": "São Cosme e São Damião",
+    "hint": "Médicos gêmeos",
+    "difficulty": "hard",
+    "reference": "Memória litúrgica: 26/09"
+  },
+  {
     "id": "mass-001",
     "categoryId": "mass",
     "word": "Missa",
@@ -798,6 +878,86 @@
     "hint": "Visita ao quarto",
     "difficulty": "hard",
     "reference": "CIC §§ 1524-1525"
+  },
+  {
+    "id": "mass-051",
+    "categoryId": "mass",
+    "word": "Pia batismal",
+    "hint": "Água na cabeça",
+    "difficulty": "easy",
+    "reference": "CIC §§ 1234–1245"
+  },
+  {
+    "id": "mass-052",
+    "categoryId": "mass",
+    "word": "Sino",
+    "hint": "Toque na consagração",
+    "difficulty": "easy",
+    "reference": "IGMR, n. 150"
+  },
+  {
+    "id": "mass-053",
+    "categoryId": "mass",
+    "word": "Incenso",
+    "hint": "Fumaça perfumada",
+    "difficulty": "easy",
+    "reference": "IGMR, n. 276"
+  },
+  {
+    "id": "mass-054",
+    "categoryId": "mass",
+    "word": "Pai-Nosso",
+    "hint": "Oração que Jesus ensinou",
+    "difficulty": "easy",
+    "reference": "CIC §§ 2759–2865"
+  },
+  {
+    "id": "mass-055",
+    "categoryId": "mass",
+    "word": "Advento",
+    "hint": "Coroa com quatro velas",
+    "difficulty": "medium",
+    "reference": "CIC § 524"
+  },
+  {
+    "id": "mass-056",
+    "categoryId": "mass",
+    "word": "Quaresma",
+    "hint": "Quarenta dias",
+    "difficulty": "medium",
+    "reference": "CIC § 540"
+  },
+  {
+    "id": "mass-057",
+    "categoryId": "mass",
+    "word": "Quarta-feira de Cinzas",
+    "hint": "Testa marcada",
+    "difficulty": "medium",
+    "reference": "CIC § 1438"
+  },
+  {
+    "id": "mass-058",
+    "categoryId": "mass",
+    "word": "Tríduo Pascal",
+    "hint": "Quinta a domingo",
+    "difficulty": "medium",
+    "reference": "CIC § 1168"
+  },
+  {
+    "id": "mass-059",
+    "categoryId": "mass",
+    "word": "Kyrie",
+    "hint": "Senhor, tende piedade",
+    "difficulty": "hard",
+    "reference": "IGMR, n. 52"
+  },
+  {
+    "id": "mass-060",
+    "categoryId": "mass",
+    "word": "Prefácio",
+    "hint": "Diálogo antes do Santo",
+    "difficulty": "hard",
+    "reference": "IGMR, n. 79"
   },
   {
     "id": "mary-001",
@@ -1200,6 +1360,86 @@
     "reference": "https://www.vatican.va/special/rosary/documents/litanie-lauretane_po.html"
   },
   {
+    "id": "mary-051",
+    "categoryId": "mary",
+    "word": "Anunciação",
+    "hint": "Visita do anjo",
+    "difficulty": "easy",
+    "reference": "Lc 1,26–38"
+  },
+  {
+    "id": "mary-052",
+    "categoryId": "mary",
+    "word": "Visitação",
+    "hint": "Encontro com a prima",
+    "difficulty": "easy",
+    "reference": "Lc 1,39–45"
+  },
+  {
+    "id": "mary-053",
+    "categoryId": "mary",
+    "word": "Fuga para o Egito",
+    "hint": "Viagem de burrinho",
+    "difficulty": "easy",
+    "reference": "Mt 2,13–15"
+  },
+  {
+    "id": "mary-054",
+    "categoryId": "mary",
+    "word": "Apresentação no Templo",
+    "hint": "Duas rolinhas",
+    "difficulty": "easy",
+    "reference": "Lc 2,22–38"
+  },
+  {
+    "id": "mary-055",
+    "categoryId": "mary",
+    "word": "Maria aos pés da cruz",
+    "hint": "Eis a tua mãe",
+    "difficulty": "medium",
+    "reference": "Jo 19,25–27"
+  },
+  {
+    "id": "mary-056",
+    "categoryId": "mary",
+    "word": "Natividade de Maria",
+    "hint": "Oito de setembro",
+    "difficulty": "medium",
+    "reference": "Festa litúrgica: 08/09"
+  },
+  {
+    "id": "mary-057",
+    "categoryId": "mary",
+    "word": "Nossa Senhora Rainha",
+    "hint": "Oitava da Assunção",
+    "difficulty": "medium",
+    "reference": "Memória litúrgica: 22/08"
+  },
+  {
+    "id": "mary-058",
+    "categoryId": "mary",
+    "word": "Nossa Senhora das Neves",
+    "hint": "Neve em agosto",
+    "difficulty": "medium",
+    "reference": "Memória facultativa: 05/08"
+  },
+  {
+    "id": "mary-059",
+    "categoryId": "mary",
+    "word": "Theotokos",
+    "hint": "Concílio de Éfeso",
+    "difficulty": "hard",
+    "reference": "CIC § 495"
+  },
+  {
+    "id": "mary-060",
+    "categoryId": "mary",
+    "word": "Ave Maris Stella",
+    "hint": "Hino das Vésperas",
+    "difficulty": "hard",
+    "reference": "Liturgia das Horas, Comum de Nossa Senhora"
+  },
+  {
     "id": "community-001",
     "categoryId": "community",
     "word": "Paróquia",
@@ -1598,5 +1838,85 @@
     "hint": "Bíblia na vizinhança",
     "difficulty": "hard",
     "reference": "https://www.vatican.va/content/paul-vi/pt/apost_exhortations/documents/hf_p-vi_exh_19751208_evangelii-nuntiandi.html"
+  },
+  {
+    "id": "community-051",
+    "categoryId": "community",
+    "word": "Freira",
+    "hint": "Hábito e véu",
+    "difficulty": "easy",
+    "reference": "CIC §§ 914–933"
+  },
+  {
+    "id": "community-052",
+    "categoryId": "community",
+    "word": "Coral",
+    "hint": "Vozes afinadas",
+    "difficulty": "easy",
+    "reference": "Sacrosanctum Concilium, n. 114"
+  },
+  {
+    "id": "community-053",
+    "categoryId": "community",
+    "word": "Primeira Comunhão",
+    "hint": "Vestido branco",
+    "difficulty": "easy",
+    "reference": "Código de Direito Canônico, cân. 913–914"
+  },
+  {
+    "id": "community-054",
+    "categoryId": "community",
+    "word": "Romaria",
+    "hint": "Caminhada ao santuário",
+    "difficulty": "easy",
+    "reference": "CIC § 1674"
+  },
+  {
+    "id": "community-055",
+    "categoryId": "community",
+    "word": "Novena",
+    "hint": "Nove dias seguidos",
+    "difficulty": "medium",
+    "reference": "CIC § 1674"
+  },
+  {
+    "id": "community-056",
+    "categoryId": "community",
+    "word": "Secretaria paroquial",
+    "hint": "Agendar batizado",
+    "difficulty": "medium",
+    "reference": "Código de Direito Canônico, cân. 535"
+  },
+  {
+    "id": "community-057",
+    "categoryId": "community",
+    "word": "Ministro da Eucaristia",
+    "hint": "Leva a hóstia aos doentes",
+    "difficulty": "medium",
+    "reference": "Código de Direito Canônico, cân. 910"
+  },
+  {
+    "id": "community-058",
+    "categoryId": "community",
+    "word": "Pároco",
+    "hint": "Responsável pela paróquia",
+    "difficulty": "medium",
+    "reference": "Código de Direito Canônico, cân. 519"
+  },
+  {
+    "id": "community-059",
+    "categoryId": "community",
+    "word": "Capelania",
+    "hint": "Hospital e presídio",
+    "difficulty": "hard",
+    "reference": "Código de Direito Canônico, cân. 564"
+  },
+  {
+    "id": "community-060",
+    "categoryId": "community",
+    "word": "Ordem Terceira",
+    "hint": "Franciscanos seculares",
+    "difficulty": "hard",
+    "reference": "Código de Direito Canônico, cân. 303"
   }
 ]

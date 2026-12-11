@@ -1598,5 +1598,165 @@
     "hint": "Santuário celeste",
     "difficulty": "hard",
     "reference": "Hb 8–10"
+  },
+  {
+    "id": "bible-201",
+    "categoryId": "bible",
+    "word": "Fruto proibido",
+    "hint": "Árvore no jardim",
+    "difficulty": "easy",
+    "reference": "Gn 3,1–7"
+  },
+  {
+    "id": "bible-202",
+    "categoryId": "bible",
+    "word": "Pomba de Noé",
+    "hint": "Ramo de oliveira",
+    "difficulty": "easy",
+    "reference": "Gn 8,8–12"
+  },
+  {
+    "id": "bible-203",
+    "categoryId": "bible",
+    "word": "Reis Magos",
+    "hint": "Ouro, incenso e mirra",
+    "difficulty": "easy",
+    "reference": "Mt 2,1–12"
+  },
+  {
+    "id": "bible-204",
+    "categoryId": "bible",
+    "word": "Pastores de Belém",
+    "hint": "Rebanho à noite",
+    "difficulty": "easy",
+    "reference": "Lc 2,8–20"
+  },
+  {
+    "id": "bible-205",
+    "categoryId": "bible",
+    "word": "Andar sobre as águas",
+    "hint": "Barco na tempestade",
+    "difficulty": "easy",
+    "reference": "Mt 14,22–33"
+  },
+  {
+    "id": "bible-206",
+    "categoryId": "bible",
+    "word": "Pesca milagrosa",
+    "hint": "Redes cheias",
+    "difficulty": "easy",
+    "reference": "Lc 5,1–11"
+  },
+  {
+    "id": "bible-207",
+    "categoryId": "bible",
+    "word": "Entrada em Jerusalém",
+    "hint": "Jumentinho",
+    "difficulty": "easy",
+    "reference": "Mt 21,1–11"
+  },
+  {
+    "id": "bible-208",
+    "categoryId": "bible",
+    "word": "Coroa de espinhos",
+    "hint": "Soldados zombando",
+    "difficulty": "easy",
+    "reference": "Jo 19,2–3"
+  },
+  {
+    "id": "bible-209",
+    "categoryId": "bible",
+    "word": "Gólgota",
+    "hint": "Lugar da Caveira",
+    "difficulty": "medium",
+    "reference": "Mt 27,33"
+  },
+  {
+    "id": "bible-210",
+    "categoryId": "bible",
+    "word": "Mateus",
+    "hint": "Coletoria de impostos",
+    "difficulty": "medium",
+    "reference": "Mt 9,9"
+  },
+  {
+    "id": "bible-211",
+    "categoryId": "bible",
+    "word": "André",
+    "hint": "Irmão de Pedro",
+    "difficulty": "medium",
+    "reference": "Jo 1,40–42"
+  },
+  {
+    "id": "bible-212",
+    "categoryId": "bible",
+    "word": "Tiago",
+    "hint": "Filho de Zebedeu",
+    "difficulty": "medium",
+    "reference": "Mt 4,21"
+  },
+  {
+    "id": "bible-213",
+    "categoryId": "bible",
+    "word": "Lucas",
+    "hint": "Médico amado",
+    "difficulty": "medium",
+    "reference": "Cl 4,14"
+  },
+  {
+    "id": "bible-214",
+    "categoryId": "bible",
+    "word": "João Evangelista",
+    "hint": "Discípulo amado",
+    "difficulty": "medium",
+    "reference": "Jo 13,23"
+  },
+  {
+    "id": "bible-215",
+    "categoryId": "bible",
+    "word": "Herodes",
+    "hint": "Matança dos inocentes",
+    "difficulty": "medium",
+    "reference": "Mt 2,16"
+  },
+  {
+    "id": "bible-216",
+    "categoryId": "bible",
+    "word": "Caifás",
+    "hint": "Sumo sacerdote",
+    "difficulty": "medium",
+    "reference": "Jo 18,13–14"
+  },
+  {
+    "id": "bible-217",
+    "categoryId": "bible",
+    "word": "Ananias de Damasco",
+    "hint": "Escamas dos olhos",
+    "difficulty": "hard",
+    "reference": "At 9,10–18"
+  },
+  {
+    "id": "bible-218",
+    "categoryId": "bible",
+    "word": "Êutico",
+    "hint": "Janela do terceiro andar",
+    "difficulty": "hard",
+    "reference": "At 20,9–12"
+  },
+  {
+    "id": "bible-219",
+    "categoryId": "bible",
+    "word": "Gamaliel",
+    "hint": "Mestre de Paulo",
+    "difficulty": "hard",
+    "reference": "At 22,3"
+  },
+  {
+    "id": "bible-220",
+    "categoryId": "bible",
+    "word": "Dorcas",
+    "hint": "Túnicas para as viúvas",
+    "difficulty": "hard",
+    "reference": "At 9,36–42"
   }
 ]

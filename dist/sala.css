@@ -46,9 +46,13 @@
 /* Lobby */
 .code-panel { display: grid; gap: var(--s-3); }
 .code-panel p { margin: 0; }
-.code-big { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-4); }
-.code-big strong { font-family: var(--display); font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
-.code-big .secondary { white-space: nowrap; }
+.code-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); }
+.qr { width: 136px; flex: none; aspect-ratio: 1; border-radius: var(--r-sm); overflow: hidden; background: #fff; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.qr:empty { display: none; }
+.code-side { display: grid; justify-items: start; gap: var(--s-2); min-width: 0; }
+.code-big { font-family: var(--display); font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+.code-side .secondary { white-space: nowrap; }
 .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
 .person { display: flex; align-items: center; gap: var(--s-3); min-height: 56px; padding: var(--s-2); border-radius: var(--r-md); background: var(--surface); min-width: 0; }
 .person-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; }
@@ -58,7 +62,7 @@
 .person.away { opacity: .6; }
 .person .remove-button { margin-left: auto; }
 .presets { display: grid; gap: var(--s-2); }
-@media (min-width: 560px) { .presets { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 560px) { .presets { grid-template-columns: repeat(2, 1fr); } }
 .preset { display: grid; gap: var(--s-1); align-content: start; min-height: 64px; padding: var(--s-3) var(--s-4); border: 0; border-radius: var(--r-md); background: var(--surface); text-align: left; transition: transform 150ms var(--ease); }
 .preset strong { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: var(--t-lg); line-height: 1; }
 .preset span { font-size: var(--t-sm); color: var(--text-2); }
@@ -105,6 +109,7 @@
 .ring li > span:last-child { display: grid; min-width: 0; }
 .ring small { font-size: var(--t-xs); font-weight: 650; color: var(--text-3); }
 .ring strong { font-size: var(--t-lg); }
+.ring li.lap { min-height: 0; padding: var(--s-2) 0 0; background: none; font-size: var(--t-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
 .ring li.skipped strong { font-size: var(--t-md); font-style: italic; font-weight: 500; color: var(--text-3); }
 .ring .avatar, .suspect .avatar, .room-scores .avatar { width: 40px; height: 40px; border-radius: calc(var(--r-md) - var(--s-2)); }
 
@@ -155,7 +160,10 @@
 /* Conversa */
 .talk { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); align-content: start; }
 .talk-head { display: flex; align-items: center; justify-content: space-between; }
-.talk-head h2 { margin: 0; }
+.talk-head h2 { margin: 0 auto 0 0; }
+#chat-sound .sound-off, #chat-sound.muted .sound-on { display: none; }
+#chat-sound.muted .sound-off { display: block; }
+#chat-sound.muted { color: var(--text-3); }
 #empty-messages { margin: 0; }
 #messages { display: grid; gap: var(--s-2); max-height: 320px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
 #messages li { display: grid; gap: 2px; max-width: 88%; padding: var(--s-2) var(--s-3); border-radius: var(--r-sm); background: var(--elevated); overflow-wrap: anywhere; }
@@ -188,7 +196,8 @@
 .bar-status { flex: 1; margin: 0; font-size: var(--t-sm); font-weight: 650; color: var(--text); }
 .bar-form { flex: 1; min-width: 0; display: flex; gap: var(--s-2); }
 .bar-form input { flex: 1; min-height: 56px; }
-.actionbar .primary, .actionbar .gold-button { flex: none; }
+.actionbar .primary, .actionbar .gold-button, .actionbar > .actionbar-in > .secondary { flex: none; }
+@media (max-width: 420px) { .actionbar .primary, .actionbar .secondary:not(.host-button) { padding: 0 var(--s-3); font-size: var(--t-md); } }
 @media (min-width: 960px) {
   .actionbar { left: 50%; right: auto; width: min(var(--max), 100%); transform: translateX(-50%); padding-left: var(--s-6); padding-right: var(--s-6); }
 }

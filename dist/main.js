@@ -1,4 +1,4 @@
-import { LEVELS,normalize,playerNames,eligibleEntries,createRound,advanceRound,impostorLimit,validateEntry } from './game.js';
+import { LEVELS,MAX_LAPS,normalize,playerNames,eligibleEntries,createRound,advanceRound,impostorLimit,validateEntry } from './game.js';
 import { currentGroup,currentEncounter,syncGroup,selectGroup,addGroup,removePlayer,startEncounter,attachRound,roleHistory,recordOutcome,undoScore,makeBackup,readBackup,importCategories,MAX_BACKUP_BYTES } from './state.js';
 import { createRepository } from './storage.js';
 import { createPwa,createWakeLock } from './pwa.js';
@@ -22,7 +22,7 @@ const eligible=()=>eligibleEntries(allEntries(),state.categories,state.levels,st
 const countFor=id=>allEntries().filter(entry=>entry.categoryId===id&&!state.hiddenWords.includes(normalize(entry.word))).length;
 const wordCount=count=>`${count} palavra${count===1?'':'s'}`;
 const activeRound=()=>Boolean(state.round&&(state.round.phase!=='result'||(state.round.scoringEnabled&&!state.round.outcome)));
-const impostorsFor=()=>Math.min(state.impostorCount,impostorLimit(state.names.length));
+const impostorsFor=()=>state.mode==='one'?1:Math.min(state.impostorCount,impostorLimit(state.names.length));
 const resolvedNames=()=>{try{return playerNames(state.names);}catch{return [];}};
 const canUpdate=()=>initialized&&!activeRound()&&page!=='editor'&&!draftTimer&&!repository.pending&&!modal.open&&!externalConflict;
 const pwa=createPwa({onStatus:value=>{const before=JSON.stringify([pwaStatus.ready,pwaStatus.error,pwaStatus.checking,pwaStatus.waiting]);pwaStatus=value;renderStatus();if(initialized&&page==='settings'&&before!==JSON.stringify([value.ready,value.error,value.checking,value.waiting]))render();},onError:message=>toast(message),canUpdate});
@@ -89,7 +89,7 @@ async function handleExternal(){
 function startRound(){
   try{
     syncGroup(state);
-    const result=createRound({entries:allEntries(),categories:state.categories,levels:state.levels,names:state.names,hints:state.hints,usedWords:state.usedWords,number:state.totalRounds+1,impostorCount:impostorsFor(),categoryNames:Object.fromEntries(allCategories().map(cat=>[cat.id,cat.cardName||cat.name])),categoryMix:state.categoryMix,roleHistory:state.balanceRoles?roleHistory(state):null,hiddenWords:state.hiddenWords});
+    const result=createRound({entries:allEntries(),categories:state.categories,levels:state.levels,names:state.names,hints:state.hints,mode:state.mode==='one'?'one':'classic',usedWords:state.usedWords,number:state.totalRounds+1,impostorCount:impostorsFor(),categoryNames:Object.fromEntries(allCategories().map(cat=>[cat.id,cat.cardName||cat.name])),categoryMix:state.categoryMix,roleHistory:state.balanceRoles?roleHistory(state):null,hiddenWords:state.hiddenWords});
     state.round=attachRound(state,result.round,allEntries().find(entry=>entry.id===result.round.entryId));state.usedWords=result.usedWords;state.totalRounds++;
     save();go('round');
   }catch(error){toast(error.message);}
@@ -129,6 +129,8 @@ document.addEventListener('click',async event=>{
     if(action==='category'){state.categories=state.categories.includes(id)?state.categories.filter(value=>value!==id):[...state.categories,id];save();render();return app.querySelector(`[data-action="category"][data-id="${id}"]`)?.focus({preventScroll:true});}
     if(action==='level'){state.levels=state.levels.includes(id)?state.levels.filter(value=>value!==id):[...state.levels,id];save();render();return app.querySelector(`[data-action="level"][data-id="${id}"]`)?.focus({preventScroll:true});}
     if(action==='themes-next'&&eligible().length)return go('ready');
+    if(action==='mode'){if(['classic','one'].includes(id)){state.mode=id;save();render();app.querySelector(`[data-action="mode"][data-id="${id}"]`)?.focus({preventScroll:true});}return;}
+    if(action==='more-lap'){const round=state.round;if(round?.phase==='discussion'&&(round.lap||1)<MAX_LAPS){state.round={...round,lap:(round.lap||1)+1,starter:(round.starter+1)%round.players.length};save();render();app.querySelector('.starter-card')?.focus?.({preventScroll:true});}return;}
     if(action==='impostors'){if([1,2].includes(Number(id))&&Number(id)<=impostorLimit(state.names.length)){state.impostorCount=Number(id);save();render();}return;}
     if(action==='reset-scores'||action==='new-encounter')return confirmAction('Começar outro encontro?','O placar atual será guardado no histórico. Jogadores, palavras e categorias continuam.','Criar encontro',name=>{startEncounter(state,name);save();go('groups');},{label:'Nome do encontro',value:`Encontro de ${new Date().toLocaleDateString('pt-BR')}`});
     if(action==='new-group')return confirmAction('Nova turma','Crie um grupo para guardar seus participantes e encontros.','Criar grupo',name=>{addGroup(state,name);save();go('players');},{label:'Nome do grupo',value:''});
@@ -139,8 +141,8 @@ document.addEventListener('click',async event=>{
     if(action==='reveal'&&state.round?.phase==='pass'){revealed=true;render();const heading=app.querySelector('.secret-card h2');heading?.setAttribute('tabindex','-1');return heading?.focus({preventScroll:true});}
     if(action==='hide'){conceal();return app.querySelector('[data-action="reveal"]')?.focus({preventScroll:true});}
     if(action==='memorized'&&revealed&&state.round?.phase==='pass'){revealed=false;state.round=advanceRound(state.round);save();return go('round');}
-    if(action==='finish')return confirmAction('A turma já votou?',state.round?.impostors?.length>1?'A próxima tela mostra a palavra e os dois impostores. A turma precisa ter identificado ambos.':'A próxima tela mostra a palavra e quem era o impostor.','Revelar agora',()=>{if(state.round?.phase==='discussion'){state.round={...state.round,phase:'result'};save();go('round');}});
-    if(action==='outcome'&&state.round?.phase==='result'&&!state.round.outcome)return confirmAction(id==='crew'?'A turma identificou todos?':'Algum impostor escapou?',id==='crew'?'Cada civil recebe um ponto.':'Cada impostor recebe dois pontos, mesmo que só um tenha escapado.','Registrar',()=>{recordOutcome(state,id);save();render();});
+    if(action==='finish')return confirmAction('A turma já votou?',state.round?.mode==='one'?'A próxima tela mostra a palavra e quem sabia.':state.round?.impostors?.length>1?'A próxima tela mostra a palavra e os dois impostores. A turma precisa ter identificado ambos.':'A próxima tela mostra a palavra e quem era o impostor.','Revelar agora',()=>{if(state.round?.phase==='discussion'){state.round={...state.round,phase:'result'};save();go('round');}});
+    if(action==='outcome'&&state.round?.phase==='result'&&!state.round.outcome)return confirmAction(state.round.mode==='one'?(id==='crew'?'A turma achou quem sabia?':'Quem sabia escapou?'):id==='crew'?'A turma identificou todos?':'Algum impostor escapou?',state.round.mode==='one'?(id==='crew'?'Cada um dos outros recebe um ponto.':'Quem sabia recebe dois pontos.'):id==='crew'?'Cada civil recebe um ponto.':'Cada impostor recebe dois pontos, mesmo que só um tenha escapado.','Registrar',()=>{recordOutcome(state,id);save();render();});
     if(action==='next'){if(state.round?.scoringEnabled&&!state.round.outcome)return toast('Registre quem venceu antes de continuar.');return startRound();}
     if(action==='change'){state.round=null;save();return go('players');}
     if(action==='feedback'&&state.round){if(!['good','obvious','confusing','unknown'].includes(id))return;state.feedback[state.round.entryId]={rating:id,word:state.round.word,updatedAt:new Date().toISOString()};save();return render();}

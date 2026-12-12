@@ -1,4 +1,4 @@
-import {createRound, roleFor, LEVELS, normalize, randomIndex} from '../dist/game.js';
+import {createRound, roleFor, LEVELS, MODES, MAX_LAPS, normalize, randomIndex} from '../dist/game.js';
 import {CATEGORIES} from '../dist/categories.js';
 import {STICKERS} from '../dist/stickers.js';
 
@@ -29,9 +29,15 @@ function allVoted(room) {
   return ballots.some(Boolean) && ballots.every((ballot,i) => ballot || room.players[i]?.gone);
 }
 // A vez de escrever segue a roda a partir de quem começa; quem saiu é pulado.
+// Cada volta extra recomeça a roda: só contam as pistas da volta atual.
+const lapOf = round => round.lap || 1;
+const lapClues = round => (round.clues || []).filter(clue => (clue.lap || 1)===lapOf(round));
+// Quem não pode escrever a palavra: no clássico, os civis; em "Só um sabe",
+// só quem sabe. Recusar a mensagem de quem não sabe revelaria a palavra.
+const knowsWord = (round,index) => round.mode==='one' ? round.impostors.includes(index) : !round.impostors.includes(index);
 function turnOf(room) {
   const round = room.round, total = round.players.length;
-  const done = new Set((round.clues || []).map(clue => clue.author));
+  const done = new Set(lapClues(round).map(clue => clue.author));
   for (let step = 0; step < total; step++) {
     const i = (round.starter + step) % total;
     if (!done.has(round.players[i]) && !room.players[i]?.gone) return i;
@@ -72,7 +78,7 @@ function outcomeOf(round) {
 // palavra uma vez antes da revelação. Acertou, rouba a vitória ('stolen').
 function closeBallot(room) {
   const activeImpostor = room.round.impostors.some(i => room.players[i] && !room.players[i].gone);
-  if (activeImpostor && room.settings?.lastChance===true && outcomeOf(room.round)==='crew') {
+  if (activeImpostor && room.settings?.lastChance===true && room.round.mode!=='one' && outcomeOf(room.round)==='crew') {
     room.phase = 'guess';
     room.round.guess = {attempts:[]};
     return;
@@ -121,15 +127,15 @@ function tick(room, now=Date.now()) {
   const round = room.round, settings = room.settings || {};
   if (room.phase==='playing' && settings.turnSeconds) {
     let turn = turnOf(room), changed = false;
-    if (turn>=0 && round.timer?.key!==turn) {
-      round.timer = {key:turn,ends:now+(settings.turnSeconds+((round.clues || []).length ? 0 : READ_SECONDS))*1000};
+    if (turn>=0 && round.timer?.key!==lapOf(round)+'-'+turn) {
+      round.timer = {key:lapOf(round)+'-'+turn,ends:now+(settings.turnSeconds+((round.clues || []).length ? 0 : READ_SECONDS))*1000};
       changed = true;
     }
     while (turn>=0 && round.timer.ends<=now) {
-      (round.clues ??= []).push({author:round.players[turn],text:'',skipped:true,timeout:true});
+      (round.clues ??= []).push({author:round.players[turn],text:'',skipped:true,timeout:true,lap:lapOf(round)});
       const base = round.timer.ends;
       turn = turnOf(room);
-      round.timer = turn>=0 ? {key:turn,ends:base+settings.turnSeconds*1000} : null;
+      round.timer = turn>=0 ? {key:lapOf(round)+'-'+turn,ends:base+settings.turnSeconds*1000} : null;
       changed = true;
     }
     if (turn<0 && round.timer) {round.timer = null; changed = true;}
@@ -165,7 +171,7 @@ async function view(room, index) {
   const result = {settings,scores,chat:(room.chat?.messages || []).slice(-50),names:players.map(p=>p.name),playerIds:await playerIds(players),away,code,phase,
     host:index===host,hostIndex:host,me:players[index].name};
   if (round?.timer && inRound(room)) result.timer = {remaining:Math.max(0,round.timer.ends-Date.now()),total:(phase==='playing' ? room.settings.turnSeconds : room.settings.voteSeconds)*1000};
-  if (round) Object.assign(result,{number:round.number,starter:round.players[round.starter],clues:round.clues || []});
+  if (round) Object.assign(result,{number:round.number,starter:round.players[round.starter],clues:round.clues || [],lap:lapOf(round),maxLaps:MAX_LAPS,mode:round.mode || 'classic'});
   if (phase==='playing') Object.assign(result,{card:roleFor(round,index),turn:turnOf(room)});
   if (phase==='voting') result.voting = {
     choices:round.impostors.length-(round.runoff?.fixed.length || 0), submitted:round.ballots.filter(Boolean).length,
@@ -247,7 +253,7 @@ export async function handleRoom(request,db,entries) {
         const me=room.players[index], now=Date.now();
         if (now-(me.lastChat || 0)<800) return error(429,'Espere um instante para mandar outra mensagem.');
         // Durante a rodada, a conversa segue a regra das pistas: civil não escreve a palavra.
-        if (inRound(room) && !room.round.impostors.includes(index) && normalize(text).includes(normalize(room.round.word)))
+        if (inRound(room) && knowsWord(room.round,index) && normalize(text).includes(normalize(room.round.word)))
           return error(400,'A mensagem não pode conter a palavra secreta.');
         me.lastChat=now;
         const chat=room.chat ??= {next:1,messages:[]};
@@ -259,22 +265,32 @@ export async function handleRoom(request,db,entries) {
         if (!text || text.length>80) return error(400,'Escreva uma pista de até 80 caracteres.');
         const clues=room.round.clues ??= [];
         const author=room.players[index].name;
-        const prior=clues.find(clue=>clue.author===author);
+        // Reenvio atrasado de uma volta anterior não pode virar pista da volta atual.
+        if (input.lap!==undefined && input.lap!==lapOf(room.round)) {
+          if (clues.some(clue=>clue.author===author && (clue.lap || 1)===input.lap && clue.text===text)) return json(await view(room,index));
+          return error(409,'A volta mudou. Atualize a sala.');
+        }
+        const prior=lapClues(room.round).find(clue=>clue.author===author);
         if (prior) {
           if (prior.text===text) return json(await view(room,index));
           return error(409,'Você já enviou sua pista nesta rodada.');
         }
         const turn=turnOf(room);
         if (turn!==index) return error(409,'Aguarde sua vez: '+room.round.players[turn]+' está escrevendo.');
-        // Só civis são barrados: recusar a pista do impostor revelaria a palavra.
-        if (!room.round.impostors.includes(index) && normalize(text).includes(normalize(room.round.word)))
+        // Só quem sabe a palavra é barrado: recusar a pista de quem não sabe revelaria a palavra.
+        if (knowsWord(room.round,index) && normalize(text).includes(normalize(room.round.word)))
           return error(400,'A pista não pode conter a palavra secreta.');
-        clues.push({author,text});
+        clues.push({author,text,lap:lapOf(room.round)});
       } else if (action==='skip-turn' && room.phase==='playing') {
         const turn=turnOf(room);
         if (turn<0) return error(409,'Todo mundo já escreveu.');
         if (input.turn!==turn) return error(409,'A vez mudou. Confira quem está escrevendo.');
-        (room.round.clues ??= []).push({author:room.round.players[turn],text:'',skipped:true});
+        (room.round.clues ??= []).push({author:room.round.players[turn],text:'',skipped:true,lap:lapOf(room.round)});
+      } else if (action==='more-clues' && room.phase==='playing') {
+        if (turnOf(room)>=0) return error(409,'Ainda falta gente escrever nesta volta.');
+        if ((input.lap ?? 0)!==lapOf(room.round)) return error(409,'A volta mudou. Atualize a sala.');
+        if (lapOf(room.round)>=MAX_LAPS) return error(409,'Esta rodada já teve '+MAX_LAPS+' voltas de pistas.');
+        room.round.lap=lapOf(room.round)+1;
       } else if (action==='open-vote' && room.phase==='playing') {
         room.round.ballots = room.round.players.map(() => null);
         room.phase = 'voting';
@@ -290,6 +306,7 @@ export async function handleRoom(request,db,entries) {
         const sorted = picks.slice().sort((a,b) => a-b);
         const prior = round.ballots[index];
         if (prior) {
+          if (!prior.length) return error(409,'O tempo da votação acabou.');
           if (prior.every((candidate,i) => candidate===sorted[i])) return json(await view(room,index));
           return error(409,'Seu voto já foi confirmado.');
         }
@@ -306,10 +323,12 @@ export async function handleRoom(request,db,entries) {
         index=room.players.findIndex(p=>p.token===token);
         const turnSeconds=input.turnSeconds ?? 0, voteSeconds=input.voteSeconds ?? 0;
         if (!TURN_SECONDS.includes(turnSeconds) || !VOTE_SECONDS.includes(voteSeconds)) return error(400,'Escolha um tempo da lista.');
-        const settings={categories:chosen,levels,hints:input.hints!==false,impostorCount:input.impostorCount??1,turnSeconds,voteSeconds,lastChance:input.lastChance!==false};
+        const mode=input.mode ?? 'classic';
+        if (!MODES.includes(mode)) return error(400,'Escolha um modo de jogo da lista.');
+        const settings={categories:chosen,levels,hints:mode==='one' || input.hints!==false,impostorCount:mode==='one' ? 1 : input.impostorCount??1,turnSeconds,voteSeconds,lastChance:input.lastChance!==false,mode};
         try {
           Object.assign(room,createRound({entries,categories:chosen,categoryNames,levels,names:room.players.map(p=>p.name),
-            hints:settings.hints,impostorCount:settings.impostorCount,usedWords:room.usedWords,number:input.number+1,categoryMix:'balanced'}));
+            hints:settings.hints,impostorCount:settings.impostorCount,mode,usedWords:room.usedWords,number:input.number+1,categoryMix:'balanced'}));
         } catch (err) {return error(400,err.message);}
         room.settings=settings;
         room.phase='playing';

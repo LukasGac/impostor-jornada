@@ -248,7 +248,7 @@ test('fila de pistas: vez segue a roda, pula quem saiu, anfitrião pula a vez e 
   if (word) assert.equal((await api('clue',{number:1,text:'é '+word.toUpperCase()},members[seat(0)].token)).status,400);
   if (word) assert.equal((await api('clue',{number:1,text:word[0]+'\u200b'+word.slice(1)},members[seat(0)].token)).status,400);
   const skip=await api('skip-turn',{number:1,turn:seat(0)},members[0].token);
-  assert.deepEqual(skip.clues[0],{author:start.names[seat(0)],text:'',skipped:true});
+  assert.deepEqual(skip.clues[0],{author:start.names[seat(0)],text:'',skipped:true,lap:1});
   assert.equal(skip.turn,seat(1));
   await api('leave',{},members[seat(1)].token);
   assert.equal((await api('state',{},members[seat(2)].token)).turn,seat(2));
@@ -263,7 +263,7 @@ test('anfitrião escolhe categorias e dificuldade, e pode trocar a palavra no me
     assert.equal((await api('start',{number:0,...bad},host.token)).status,400);
   const settings={categories:['bible'],levels:['easy'],hints:false,impostorCount:1,turnSeconds:0,voteSeconds:0,lastChance:true};
   const first=await api('start',{number:0,...settings},host.token);
-  assert.deepEqual(first.settings,settings);
+  assert.deepEqual(first.settings,{...settings,mode:'classic'});
   assert.equal(first.card.category,'Bíblia');
   const cards=await Promise.all([host,...guests].map(p=>api('state',{},p.token)));
   const word=cards.find(s=>!s.card.impostor).card.text;
@@ -367,7 +367,7 @@ test('timer: vez esgotada pula a pista, votação esgotada conta como abstençã
   assert.equal((await api('state',{},host)).turn,first);
   now+=2000;
   const late=await api('state',{},host);
-  assert.deepEqual(late.clues[0],{author:start.names[first],text:'',skipped:true,timeout:true});
+  assert.deepEqual(late.clues[0],{author:start.names[first],text:'',skipped:true,timeout:true,lap:1});
   assert.equal(late.timer.remaining,29000);
   now+=29000+30000;
   const all=await api('state',{},host);
@@ -396,6 +396,9 @@ test('timer: votação sem nenhum voto termina sem decisão e o impostor escapa'
   const end=await api('state',{},members[1].token);
   assert.equal(end.result.election.outcome,'tie');
   assert.ok(end.scores.every(s=>s.points===(end.result.impostors.includes(s.name) ? 2 : 0)));
+  // Voto que chega depois do tempo não pode parecer confirmado.
+  const other=end.names.findIndex((n,i)=>i!==1);
+  assert.equal((await api('vote',{number:1,pass:0,picks:[other]},members[1].token)).status,409);
 });
 
 test('figurinhas: só as do jogo entram na conversa',async()=>{
@@ -472,4 +475,77 @@ test('última chance: votação revela quando o último impostor já saiu',async
   assert.equal(end.phase,'result');
   assert.equal(end.result.election.outcome,'crew');
   assert.deepEqual(end.result.guesses,[]);
+});
+
+test('mais uma volta de pistas: só depois de todos escreverem, só o anfitrião e no máximo três voltas',async()=>{
+  const api=roomClient();
+  const members=[await api('create',{name:'Ana'})];
+  for (const name of ['Bia','Caio']) members.push(await api('join',{name}));
+  const start=await api('start',{number:0},members[0].token);
+  const order=k=>(start.names.indexOf(start.starter)+k)%3;
+  const byName=name=>members[start.names.indexOf(name)];
+  assert.equal((await api('more-clues',{number:1,lap:1},members[0].token)).status,409);
+  const writeLap=async(lap)=>{
+    for (let k=0;k<3;k++) {
+      const who=members[order(k)];
+      const res=await api('clue',{number:1,text:'pista'+lap+k},who.token);
+      assert.equal(res.status,200);
+    }
+  };
+  await writeLap(1);
+  const done=await api('state',{},members[0].token);
+  assert.equal(done.turn,-1);
+  assert.equal(done.lap,1);
+  const guest=members.find((m,i)=>i!==0);
+  assert.equal((await api('more-clues',{number:1,lap:1},guest.token)).status,403);
+  const second=await api('more-clues',{number:1,lap:1},members[0].token);
+  assert.equal(second.lap,2);
+  assert.equal(second.turn,order(0));
+  assert.equal((await api('more-clues',{number:1,lap:1},members[0].token)).status,409);
+  // Reenvio atrasado da volta 1 não vira pista da volta 2.
+  const first=members[order(0)];
+  assert.equal((await api('clue',{number:1,lap:1,text:'pista10'},first.token)).status,200);
+  assert.equal((await api('clue',{number:1,lap:1,text:'outra'},first.token)).status,409);
+  assert.equal((await api('state',{},first.token)).clues.length,3);
+  await writeLap(2);
+  const after=await api('state',{},byName(start.starter).token);
+  assert.equal(after.clues.length,6);
+  assert.deepEqual(after.clues.map(c=>c.lap),[1,1,1,2,2,2]);
+  await api('more-clues',{number:1,lap:2},members[0].token);
+  await writeLap(3);
+  const capped=await api('more-clues',{number:1,lap:3},members[0].token);
+  assert.equal(capped.status,409);
+  const vote=await api('open-vote',{number:1},members[0].token);
+  assert.equal(vote.phase,'voting');
+});
+
+test('modo "Só um sabe": cartas, quem sabe não escreve a palavra, os outros podem, e não há última chance',async()=>{
+  const api=roomClient();
+  const members=[await api('create',{name:'Ana'})];
+  for (const name of ['Bia','Caio','Dani']) members.push(await api('join',{name}));
+  assert.equal((await api('start',{number:0,mode:'nada'},members[0].token)).status,400);
+  const start=await api('start',{number:0,mode:'one',hints:false,impostorCount:2,lastChance:true},members[0].token);
+  assert.equal(start.settings.mode,'one');
+  assert.equal(start.settings.hints,true);
+  const states=await Promise.all(members.map(m=>api('state',{},m.token)));
+  const knower=states.findIndex(s=>s.card.knows);
+  assert.ok(knower>=0);
+  assert.equal(states.filter(s=>s.card.knows).length,1);
+  const word=states[knower].card.text;
+  assert.ok(states.every((s,i)=>i===knower || (s.card.text!==word && !s.card.knows)));
+  assert.equal((await api('chat',{text:'a palavra é '+word},members[knower].token)).status,400);
+  const other=members.findIndex((_,i)=>i!==knower);
+  assert.equal((await api('chat',{text:'seria '+word+'?'},members[other].token)).status,200);
+  await api('open-vote',{number:1},members[0].token);
+  const names=states[0].names;
+  for (const [i,m] of members.entries()) {
+    const pick=i===knower ? (knower+1)%4 : knower;
+    await api('vote',{number:1,pass:0,picks:[pick]},m.token);
+  }
+  const end=await api('state',{},members[0].token);
+  assert.equal(end.phase,'result');
+  assert.equal(end.result.election.outcome,'crew');
+  assert.deepEqual(end.result.impostors,[names[knower]]);
+  assert.equal(end.scores.find(s=>s.name===names[knower]).points,0);
+  assert.ok(end.scores.filter(s=>s.name!==names[knower]).every(s=>s.points===1));
 });

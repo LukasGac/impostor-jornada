@@ -43,9 +43,15 @@
         <p id="phase" class="phase-line" role="status"></p>
 
         <section id="lobby" class="panel code-panel">
-          <span class="eyebrow">Código da sala</span>
-          <div class="code-big"><strong id="code"></strong><button class="secondary" id="copy-big" type="button">Copiar convite</button></div>
-          <p>Leia em voz alta ou mande o link no grupo.</p>
+          <div class="code-row">
+            <div class="qr" id="qr"></div>
+            <div class="code-side">
+              <span class="eyebrow">Código da sala</span>
+              <strong class="code-big" id="code"></strong>
+              <button class="secondary" id="copy-big" type="button">Copiar convite</button>
+            </div>
+          </div>
+          <p>Quem está do seu lado aponta a câmera para o QR. Quem está longe recebe o link.</p>
         </section>
 
         <section id="people" aria-labelledby="people-title">
@@ -59,6 +65,7 @@
             <button type="button" class="preset" data-preset="classic" aria-pressed="true"><strong>Clássico</strong><span>Todas as categorias, sem tempo</span></button>
             <button type="button" class="preset" data-preset="quick" aria-pressed="false"><strong>Relâmpago</strong><span>30 s por pista e 1 min para votar</span></button>
             <button type="button" class="preset" data-preset="bible" aria-pressed="false"><strong>Bíblia</strong><span>Só Bíblia, fácil e média</span></button>
+            <button type="button" class="preset" data-preset="one" aria-pressed="false"><strong>Só um sabe</strong><span>Uma pessoa tem a palavra, o resto blefa com a dica</span></button>
           </div>
           <details id="word-settings">
             <summary>Ajustar categorias, dica e tempos</summary>
@@ -68,6 +75,7 @@
               <label><input id="last-chance-setting" type="checkbox" checked> Última chance: impostor achado pode chutar a palavra</label>
             </div>
             <div class="timer-settings">
+              <label class="field">Modo de jogo<select id="room-mode"><option value="classic">Clássico: o impostor não sabe a palavra</option><option value="one">Só um sabe: só uma pessoa tem a palavra</option></select></label>
               <label class="field">Tempo para cada pista<select id="turn-seconds"><option value="0">Sem limite</option><option value="30">30 segundos</option><option value="45">45 segundos</option><option value="60">1 minuto</option><option value="90">1 min e meio</option><option value="120">2 minutos</option></select></label>
               <label class="field">Tempo para votar<select id="vote-seconds"><option value="0">Sem limite</option><option value="30">30 segundos</option><option value="60">1 minuto</option><option value="90">1 min e meio</option><option value="120">2 minutos</option></select></label>
             </div>
@@ -127,7 +135,7 @@
 
         <section id="scoreboard" aria-labelledby="score-title" hidden>
           <h2 id="score-title">Placar da sala</h2>
-          <p class="score-rule">Turma acerta: +1 para cada civil. Impostor escapa: +2 para cada impostor. Só rodadas votadas contam.</p>
+          <p class="score-rule" id="score-rule">Turma acerta: +1 para cada civil. Impostor escapa: +2 para cada impostor. Só rodadas votadas contam.</p>
           <ol id="score-list" class="room-scores"></ol>
         </section>
 
@@ -136,7 +144,7 @@
 
       <div class="scrim" id="scrim" hidden></div>
       <aside id="talk" class="talk" aria-labelledby="talk-title">
-        <div class="talk-head"><h2 id="talk-title">Conversa</h2><button class="icon-button talk-close" id="close-chat" type="button" aria-label="Fechar conversa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="talk-head"><h2 id="talk-title">Conversa</h2><button class="icon-button" id="chat-sound" type="button" aria-pressed="true" aria-label="Som das mensagens"><svg class="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button><button class="icon-button talk-close" id="close-chat" type="button" aria-label="Fechar conversa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
         <p id="empty-messages">Ninguém falou ainda. Diga oi!</p>
         <ol id="messages" aria-label="Mensagens da sala" aria-live="polite" aria-relevant="additions"></ol>
         <form id="talk-form"><label class="sr-only" for="talk-text">Mensagem</label>
@@ -154,6 +162,7 @@
           <input id="clue-text" maxlength="80" required autocomplete="off" placeholder="Sua pista">
           <button class="gold-button" id="send-clue">Enviar</button></form>
         <button class="primary" id="start" type="button" hidden>Iniciar rodada</button>
+        <button class="secondary" id="more-clues" type="button" hidden>Mais uma volta</button>
         <button class="primary" id="open-vote" type="button" hidden>Abrir votação</button>
         <button class="primary" id="submit-vote" form="vote-form" hidden disabled>Confirmar voto</button>
         <div class="host-menu" id="host-menu" hidden>

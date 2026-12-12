@@ -176,3 +176,18 @@ test('impostor hints are specific: unique per category and used at most twice in
   assert.deepEqual(repeated, []);
   assert.deepEqual([...global].filter(([, words]) => words.length > 2).map(([hint, words]) => `${hint} (${words.length})`), []);
 });
+
+test('modo "Só um sabe": só uma pessoa recebe a palavra, as outras recebem a dica, sempre com um só e com dica', () => {
+  const entries = [{ id: 'x', word: 'Arca de Noé', hint: 'Dilúvio', categoryId: 'bible', difficulty: 'easy' }];
+  const { round } = createRound({ entries, categories: ['bible'], levels: ['easy'], names: ['Ana', 'Bia', 'Caio', 'Dani', 'Edu', 'Fê', 'Gabi'], hints: false, impostorCount: 2, mode: 'one' });
+  assert.equal(round.mode, 'one');
+  assert.equal(round.impostors.length, 1);
+  assert.equal(round.hints, true);
+  const roles = round.players.map((_, i) => roleFor(round, i));
+  assert.deepEqual(roles.filter(r => r.knows).map(r => r.text), ['Arca de Noé']);
+  assert.ok(roles.filter(r => !r.knows).every(r => r.text === 'Dilúvio' && r.mode === 'one' && !r.impostor));
+  assert.ok(validRound(round));
+  assert.ok(!validRound({ ...round, mode: 'outro' }));
+  assert.ok(!validRound({ ...round, lap: 4 }));
+  assert.throws(() => createRound({ entries, categories: ['bible'], levels: ['easy'], names: ['Ana', 'Bia', 'Caio'], hints: true, mode: 'x' }), /Modo/);
+});

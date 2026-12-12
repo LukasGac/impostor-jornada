@@ -1,0 +1,85 @@
+/* Janelinha da sala (Picture-in-Picture). Mesmos tokens do app, em tamanho de bolso. */
+@font-face { font-family: "Anton"; font-weight: 400; font-display: swap; src: url("./anton.woff2") format("woff2"); }
+:root {
+  color-scheme: dark;
+  --bg: #141020; --surface: #1e182c; --elevated: #2a2139; --sunken: #0f0c18;
+  --text: #f6f1fb; --text-2: #b9aec6; --text-3: #9587a3; --line-input: #7a6a8c;
+  --violet: #a98af9; --violet-soft: #332850; --on-violet: #1b1330;
+  --gold: #f1d68f; --gold-soft: #3a3120; --on-gold: #2a2010; --pink: #f3a0b6;
+  --display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --body: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f2f0f7; --surface: #ffffff; --elevated: #e7e3f1; --sunken: #e0dbee;
+  --text: #191326; --text-2: #4f4562; --text-3: #665c75; --line-input: #7a6e92;
+  --violet: #6440e0; --violet-soft: #e4dcfb; --on-violet: #ffffff;
+  --gold: #855d00; --gold-soft: #f6ebcd; --on-gold: #ffffff; --pink: #b3325a;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 14px/1.35 var(--body); }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+
+.pip-head { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 12px 8px; }
+.pip-code { font-family: var(--display); font-size: 16px; letter-spacing: .06em; }
+.pip-phase { flex: 1; min-width: 0; color: var(--text-2); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pip-timer { flex: none; min-width: 44px; height: 28px; padding: 0 8px; border-radius: 999px; background: var(--elevated); display: grid; place-items: center; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pip-timer.urgent { background: var(--pink); color: #2a1018; }
+
+.pip-tabs { flex: none; display: flex; gap: 4px; margin: 0 12px; padding: 4px; border-radius: 12px; background: var(--surface); }
+.pip-tabs button { flex: 1; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--text-2); font-size: 13px; }
+.pip-tabs button[aria-selected="true"] { background: var(--elevated); color: var(--text); }
+.pip-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: 4px; padding: 0 5px; border-radius: 9px; background: var(--pink); color: #2a1018; font-size: 11px; font-weight: 700; }
+.pip-badge[hidden] { display: none; }
+
+.pip-body { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 12px; }
+.pip-body:focus { outline: none; }
+.pip-list, .pip-messages { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.pip-lap { margin: 8px 0 0; color: var(--text-3); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.pip-lap:first-child { margin-top: 0; }
+.pip-clue { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; background: var(--surface); }
+.pip-clue small { display: block; color: var(--text-3); font-size: 11px; line-height: 1.1; }
+.pip-clue strong { font-size: 15px; overflow-wrap: anywhere; }
+.pip-clue.skipped strong { color: var(--text-3); font-weight: 400; font-style: italic; }
+.pip-clue.writing { background: transparent; outline: 1px dashed var(--line-input); outline-offset: -1px; }
+.pip-clue.writing strong { color: var(--text-2); font-weight: 400; font-size: 13px; }
+.pip-clue.me { background: var(--gold-soft); outline-color: var(--gold); }
+.avatar { width: 26px; height: 26px; flex: none; border-radius: 8px; display: grid; place-items: center; background: var(--violet-soft); color: var(--violet); font-size: 10px; font-weight: 700; }
+.pip-clue.me .avatar { background: var(--gold); color: var(--on-gold); }
+
+.pip-messages li { max-width: 88%; padding: 6px 9px; border-radius: 10px; background: var(--surface); overflow-wrap: anywhere; }
+.pip-messages li small { display: block; color: var(--violet); font-size: 11px; font-weight: 600; }
+.pip-messages li.mine { align-self: flex-end; background: var(--violet-soft); }
+.pip-messages li.mine small { display: none; }
+.sticker { display: block; width: 56px; height: 56px; }
+
+.pip-empty, .pip-muted { color: var(--text-2); font-size: 12px; margin: 4px 0; }
+.pip-empty { text-align: center; padding: 24px 0; }
+.pip-big-line { font-weight: 600; margin: 8px 0 4px; }
+.pip-vote { display: flex; flex-direction: column; gap: 4px; }
+.pip-suspect { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 8px; border-radius: 8px; background: var(--surface); cursor: pointer; }
+.pip-suspect:has(input:checked) { outline: 2px solid var(--violet); outline-offset: -2px; }
+.pip-suspect input { accent-color: var(--violet); margin: 0; }
+.pip-primary { height: 40px; margin-top: 4px; border: 0; border-radius: 8px; background: var(--violet); color: var(--on-violet); font-family: var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.pip-primary:disabled { opacity: .45; cursor: default; }
+.pip-result { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 0; text-align: center; }
+.pip-word, .pip-who { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1; text-transform: uppercase; overflow-wrap: anywhere; }
+.pip-word { color: var(--gold); }
+.pip-who { color: var(--pink); }
+
+.pip-peek { flex: none; margin: 0 12px 6px; padding: 6px 9px; border: 0; border-radius: 8px; background: var(--surface); color: var(--text-2); font-size: 12px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pip-peek b { color: var(--violet); }
+.pip-notice { flex: none; margin: 0 12px 6px; color: var(--pink); font-size: 12px; }
+.pip-foot { flex: none; padding: 8px 12px 12px; }
+body.my-turn .pip-foot:has(#pip-clue-form:not([hidden])) { background: var(--gold-soft); }
+.pip-turn { display: block; margin-bottom: 6px; color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.pip-line { display: flex; gap: 6px; }
+.pip-line input { flex: 1; min-width: 0; height: 40px; padding: 0 10px; border: 1px solid var(--line-input); border-radius: 8px; background: var(--sunken); }
+.pip-line input:focus { outline: 2px solid var(--violet); outline-offset: 1px; }
+#pip-clue { border-color: var(--gold); }
+.pip-line button { height: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--violet); color: var(--on-violet); font-family: var(--display); text-transform: uppercase; }
+#pip-clue-form .pip-line button { background: var(--gold); color: var(--on-gold); }
+[hidden] { display: none !important; }

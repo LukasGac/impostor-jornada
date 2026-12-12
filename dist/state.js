@@ -9,7 +9,7 @@ const safeId = value => typeof value === 'string' && !['__proto__','constructor'
 const string = (value, limit) => typeof value === 'string' ? value.trim().slice(0, limit) : '';
 const strings = value => Array.isArray(value) ? [...new Set(value.filter(item => typeof item === 'string' && item.length <= 160))] : [];
 const object = value => value && typeof value === 'object' && !Array.isArray(value);
-export const settings = () => ({ categories:['bible'], levels:['easy','medium'], hints:true, impostorCount:1, scoring:false, categoryMix:'balanced', balanceRoles:false, keepAwake:true });
+export const settings = () => ({ categories:['bible'], levels:['easy','medium'], hints:true, impostorCount:1, mode:'classic', scoring:false, categoryMix:'balanced', balanceRoles:false, keepAwake:true });
 
 export function newEncounter(name) {
   return { id: uid(), name: string(name, 60) || `Encontro de ${new Date().toLocaleDateString('pt-BR')}`, createdAt:new Date().toISOString(), scores:{}, events:[] };
@@ -115,6 +115,7 @@ function recoverSettings(raw,target,validCategories) {
   if(Array.isArray(raw.levels)) target.levels=strings(raw.levels).filter(level=>LEVELS.includes(level));
   for(const key of ['hints','scoring','balanceRoles','keepAwake']) if(typeof raw[key]==='boolean') target[key]=raw[key];
   target.impostorCount=raw.impostorCount===2?2:1;
+  target.mode=raw.mode==='one'?'one':'classic';
   target.categoryMix=raw.categoryMix==='proportional'?'proportional':'balanced';
 }
 function recoverGroups(raw,issues,quarantine) {

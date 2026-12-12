@@ -1,5 +1,10 @@
 export const LEVELS = ['easy', 'medium', 'hard'];
 export const OUTCOMES = ['crew', 'impostor'];
+// Modos: no clássico, o impostor não sabe a palavra; em "Só um sabe", só uma
+// pessoa recebe a palavra e as outras recebem a dica.
+export const MODES = ['classic', 'one'];
+// Voltas de pistas por rodada (a primeira e até duas extras).
+export const MAX_LAPS = 3;
 export const impostorLimit = playerCount => (playerCount >= 7 ? 2 : 1);
 
 function pickDistinct(count, total, pick) {
@@ -36,8 +41,10 @@ export function eligibleEntries(entries, categories, levels, hiddenWords = []) {
   });
 }
 
-export function createRound({ entries, categories, levels, names, hints, usedWords = [], number = 1, impostorCount = 1, categoryNames = {}, categoryMix = 'proportional', roleHistory = null, hiddenWords = [] }, pick = randomIndex) {
+export function createRound({ entries, categories, levels, names, hints, usedWords = [], number = 1, impostorCount = 1, mode = 'classic', categoryNames = {}, categoryMix = 'proportional', roleHistory = null, hiddenWords = [] }, pick = randomIndex) {
   const players = playerNames(names);
+  if (!MODES.includes(mode)) throw new Error('Modo de jogo desconhecido.');
+  if (mode === 'one') { impostorCount = 1; hints = true; }
   if (![1, 2].includes(impostorCount)) throw new Error('Escolha 1 ou 2 impostores.');
   if (impostorCount > impostorLimit(players.length)) throw new Error('Dois impostores exigem pelo menos 7 jogadores.');
   const eligible = eligibleEntries(entries, categories, levels, hiddenWords);
@@ -62,7 +69,7 @@ export function createRound({ entries, categories, levels, names, hints, usedWor
     round: {
       players, word: entry.word, hint: entry.hint, entryId: entry.id, category,
       impostors: roleHistory ? pickBalanced(impostorCount, players.length, roleHistory, pick) : pickDistinct(impostorCount, players.length, pick), starter: pick(players.length), hints: Boolean(hints),
-      cursor: 0, phase: 'pass', number, restarted, outcome: null,
+      cursor: 0, phase: 'pass', number, restarted, outcome: null, mode, lap: 1,
     },
     usedWords: [...history],
   };
@@ -83,6 +90,10 @@ export function pickBalanced(count, total, history, pick = randomIndex) {
 export function roleFor(round, index) {
   if (index < 0 || index >= round.players.length) throw new Error('Jogador inválido.');
   const category = round.category || null;
+  if (round.mode === 'one') {
+    const knows = round.impostors.includes(index);
+    return { category, mode: 'one', knows, impostor: false, text: knows ? round.word : round.hint };
+  }
   return round.impostors.includes(index)
     ? { category, impostor: true, text: round.hints ? round.hint : null, impostorCount: round.impostors.length }
     : { category, impostor: false, text: round.word };
@@ -109,6 +120,8 @@ export function validRound(round) {
     && ['pass', 'discussion', 'result'].includes(round.phase)
     && (round.phase === 'pass' ? round.cursor < round.players.length : round.cursor === round.players.length)
     && (round.outcome === null || (round.phase === 'result' && OUTCOMES.includes(round.outcome)))
+    && (round.mode === undefined || (MODES.includes(round.mode) && (round.mode === 'classic' || (round.impostors.length === 1 && round.hints))))
+    && (round.lap === undefined || (Number.isInteger(round.lap) && round.lap >= 1 && round.lap <= MAX_LAPS))
     && Number.isSafeInteger(round.number) && round.number > 0;
 }
 

@@ -606,7 +606,7 @@ test('reenvio de voto depois que alguém sai continua valendo como repetição',
   const members=[await api('create',{name:'Ana'})];
   for (const name of ['Bia','Caio','Dani','Edu']) members.push(await api('join',{name}));
   const host=members[0].token;
-  await api('start',{number:0},host);
+  await api('start',{number:0,lastChance:false},host);
   await api('open-vote',{number:1},host);
   await api('leave',{},members[1].token);
   const picks=i=>[i===2 ? 3 : 2];

@@ -211,3 +211,9 @@
 .host-sheet .danger { color: var(--pink); }
 .notice-line { margin: var(--s-4) 0 0; font-weight: 650; color: var(--pink); }
 .notice-line:empty { display: none; }
+
+/* Barra de carregamento: aparece só se a resposta passar de 120 ms. */
+.load-bar { position: fixed; z-index: 60; inset: 0 0 auto; height: 3px; overflow: hidden; }
+.load-bar i { position: absolute; inset: 0 auto 0 0; width: 40%; background: var(--gold); animation: load-bar 1s var(--ease) infinite; }
+@keyframes load-bar { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+@media (prefers-reduced-motion: reduce) { .load-bar i { animation: none; width: 100%; opacity: .6; } }

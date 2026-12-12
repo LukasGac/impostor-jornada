@@ -493,6 +493,8 @@ async function run(action, data = {}) {
   if (pendingPoll && action !== 'state') await pendingPoll;
   if (busy) return;
   busy = true;
+  // Barra dourada no topo enquanto o servidor responde a uma ação (a consulta periódica não mostra).
+  const loading = action !== 'state' && setTimeout(() => { el('load-bar').hidden = false; }, 120);
   let finishPoll;
   if (action === 'state') pendingPoll = new Promise(resolve => { finishPoll = resolve; });
   try {
@@ -517,6 +519,7 @@ async function run(action, data = {}) {
     notice(err instanceof TypeError || err instanceof SyntaxError || err.name === 'TimeoutError' ? 'Sem conexão com a sala. Confira sua internet.' : err.message);
   } finally {
     busy = false;
+    clearTimeout(loading); el('load-bar').hidden = true;
     if (finishPoll) { pendingPoll = null; finishPoll(); }
   }
 }

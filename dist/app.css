@@ -395,6 +395,23 @@ dialog input { width: 100%; }
 .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s-2); margin-top: var(--s-5); }
 .dialog-actions button { min-height: 48px; font-size: var(--t-md); }
 
+/* Troca de tela: deslizar no passo a passo, subir em cascata no resto, cortina ao começar a rodada. */
+.app[data-enter="forward"] > * { animation: enter-forward 280ms var(--ease) both; }
+.app[data-enter="back"] > * { animation: enter-back 280ms var(--ease) both; }
+.app[data-enter="rise"] > :not(section), .app[data-enter="rise"] > section > * { animation: enter-rise 360ms var(--ease) both; }
+.app[data-enter="rise"] > section > :nth-child(2) { animation-delay: 50ms; }
+.app[data-enter="rise"] > section > :nth-child(3) { animation-delay: 100ms; }
+.app[data-enter="rise"] > section > :nth-child(4) { animation-delay: 150ms; }
+.app[data-enter="rise"] > section > :nth-child(n+5) { animation-delay: 200ms; }
+@keyframes enter-forward { from { opacity: 0; transform: translateX(32px); } }
+@keyframes enter-back { from { opacity: 0; transform: translateX(-32px); } }
+@keyframes enter-rise { from { opacity: 0; transform: translateY(14px); } }
+.curtain { position: fixed; z-index: 200; inset: 0; display: grid; place-items: center; background: var(--violet); color: var(--on-violet); pointer-events: none; animation: curtain 760ms var(--ease) both; }
+.curtain svg { width: 112px; animation: curtain-mask 760ms var(--ease) both; }
+@keyframes curtain { 0% { transform: translateY(100%); } 40%, 60% { transform: none; } 100% { transform: translateY(-100%); } }
+@keyframes curtain-mask { 0%, 25% { opacity: 0; transform: scale(.6); } 45%, 60% { opacity: 1; transform: none; } 85%, 100% { opacity: 0; transform: scale(1.1); } }
+/* Passagem entre o início e a sala online (navegadores com View Transitions). */
+@view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

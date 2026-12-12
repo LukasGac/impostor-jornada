@@ -6,9 +6,9 @@
 |---|---:|---:|---:|---:|
 | Bíblia | 70 | 80 | 50 | 200 |
 | Santos e Santas | 20 | 20 | 10 | 50 |
-| Missa e Sacramentos | 20 | 20 | 10 | 50 |
+| Sacramentos e Celebrações | 20 | 20 | 10 | 50 |
 | Maria e Devoções | 20 | 20 | 10 | 50 |
-| Igreja e Comunidade | 20 | 20 | 10 | 50 |
+| Pastorais e Grupos | 20 | 20 | 10 | 50 |
 | Cada uma das oito categorias gerais | 16 | 16 | 8 | 40 |
 
 ## Critérios

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { createRound, roleFor, advanceRound, eligibleEntries, normalize, validRound, parseBackup, makeBackup, playerNames, randomIndex, migrateRound, impostorLimit, scoreRound, ranking, cleanScores } from '../dist/game.js';
+import { sameWord, createRound, roleFor, advanceRound, eligibleEntries, normalize, validRound, parseBackup, makeBackup, playerNames, randomIndex, migrateRound, impostorLimit, scoreRound, ranking, cleanScores } from '../dist/game.js';
 const entries = (await Promise.all(['bible','catholic','general'].map(name => readFile(new URL(`../dist/${name}.json`, import.meta.url), 'utf8').then(JSON.parse)))).flat();
 const base = { entries, categories:['bible'], levels:['easy','medium'], names:['Ana','Bia','Caio'], hints:true };
 
@@ -190,4 +190,29 @@ test('modo "Só um sabe": só uma pessoa recebe a palavra, as outras recebem a d
   assert.ok(!validRound({ ...round, mode: 'outro' }));
   assert.ok(!validRound({ ...round, lap: 4 }));
   assert.throws(() => createRound({ entries, categories: ['bible'], levels: ['easy'], names: ['Ana', 'Bia', 'Caio'], hints: true, mode: 'x' }), /Modo/);
+});
+
+test('chute tolerante: aceita grafias parecidas e não confunde palavras do baralho', () => {
+  const words = entries.map(e => e.word);
+  for (const [guess, word] of [['baisebol','Beisebol'],['baseball','Beisebol'],['geladiera','Geladeira'],['chicara','Xícara'],[' XÍCARA ','Xícara'],['terso','Terço'],['bensao','Bênção'],['Gatos','Gato'],['Leoes','Leão']])
+    assert.equal(sameWord(guess, word, words), true, guess + ' × ' + word);
+  for (const [guess, word] of [['Padre','Pedro'],['Marta','Maria'],['Pai','Pão'],['Jó','Ló'],['Eva','Ave'],['Moisés','Messias'],['','Pão'],
+    ['cozinha','Coxinha'],['salmão','Salomão'],['carneiro','Carteiro'],['carteira','Carteiro'],['areia','Arraia'],['banquete','Basquete'],['conselho','Concílio'],
+    ['claridade','Caridade'],['elogio','Relógio'],['cachoeira','Capoeira'],['vencedor','Vendedor'],['gravado','Gramado'],['miranda','Ciranda'],['enquanto','Encanto'],
+    ['monteiro','Mosteiro'],['quem','Caim'],['saara','Sara'],['contar','Cantor'],['cantar','Cantor'],['pintar','Pintor'],['crismo','Crisma'],['vale','WALL-E']])
+    assert.equal(sameWord(guess, word, words), false, guess + ' × ' + word);
+  for (let i = 0; i < words.length; i++) for (let j = 0; j < words.length; j++)
+    if (i !== j) assert.ok(!sameWord(words[i], words[j], words), words[i] + ' × ' + words[j]);
+});
+
+// O tema pode aparecer no nome ("Maria" em "Maria e Devoções"); a palavra inteira, não.
+test('nome da categoria na carta não contém nenhuma palavra inteira dela', async () => {
+  const { CATEGORIES } = await import('../dist/categories.js');
+  const stop = new Set(['e','da','de','do','das','dos','a','o']);
+  const parts = value => normalize(value).split(/[^a-z]+/).filter(part => part && !stop.has(part));
+  for (const category of CATEGORIES) {
+    const name = parts(category.cardName || category.name);
+    for (const entry of entries.filter(e => e.categoryId === category.id))
+      assert.ok(!parts(entry.word).every(part => name.includes(part)), category.id + ': ' + entry.word);
+  }
 });

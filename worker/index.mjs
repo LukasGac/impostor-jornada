@@ -19,7 +19,15 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/sala') {
       try {
-        return hardened(await handleRoom(request, env.DB, catalog));
+        // CREATE_LIMITER: binding de rate limit (wrangler.jsonc), por endereço de quem cria a sala.
+        // Em IPv6 a chave é o prefixo /64: trocar de endereço dentro dele não escapa do limite.
+        const addressKey = ip => ip.includes(':') ? ip.split(':').slice(0, 4).join(':') + '::/64' : ip;
+        // Se o limitador falhar, a sala é criada mesmo assim: ele protege, não pode travar o jogo.
+        const allowCreate = env.CREATE_LIMITER ? async req => {
+          try { return (await env.CREATE_LIMITER.limit({key: addressKey(req.headers.get('cf-connecting-ip') || 'anon')})).success; }
+          catch (error) { console.error('Rate limit:', error.message); return true; }
+        } : undefined;
+        return hardened(await handleRoom(request, env.DB, catalog, {allowCreate}));
       } catch (error) {
         console.error('Room service:', error.message);
         return hardened(Response.json({error: 'Sala temporariamente indisponível.'}, {status: 503, headers: {'Cache-Control': 'no-store'}}));

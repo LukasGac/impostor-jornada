@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {localDatabase} from '../scripts/local-db.mjs';
-import {handleRoom} from '../scripts/rooms.mjs';
+import {handleRoom,containsSecret} from '../scripts/rooms.mjs';
 import {readFile} from 'node:fs/promises';
 const entries=JSON.parse(await readFile(new URL('../dist/bible.json',import.meta.url)));
-function roomClient(db=localDatabase()) {
+function roomClient(db=localDatabase(),list=entries) {
   let code;
   return async function api(action,data={},token='') {
     const request=new Request('http://localhost/api/sala',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({action,code,...data})});
-    const response=await handleRoom(request,db,entries);
+    const response=await handleRoom(request,db,list);
     const state=await response.json();
     if (action==='create') code=state.code;
     return {status:response.status,...state};
@@ -548,4 +548,99 @@ test('modo "Só um sabe": cartas, quem sabe não escreve a palavra, os outros po
   assert.deepEqual(end.result.impostors,[names[knower]]);
   assert.equal(end.scores.find(s=>s.name===names[knower]).points,0);
   assert.ok(end.scores.filter(s=>s.name!==names[knower]).every(s=>s.points===1));
+});
+
+const only=(word,categoryId='sports')=>[{id:'x-1',categoryId,word,hint:'Dica',difficulty:'easy'}];
+test('última chance aceita outra grafia da palavra (baseball, baisebol)',async()=>{
+  for (const [text,hit] of [['baseball',true],['baisebol',true],['Futebol',false]]) {
+    const api=roomClient(localDatabase(),only('Beisebol'));
+    const members=[await api('create',{name:'Ana'})];
+    for (const name of ['Bia','Caio']) members.push(await api('join',{name}));
+    await api('start',{number:0,categories:['sports'],levels:['easy']},members[0].token);
+    const states=await Promise.all(members.map(m=>api('state',{},m.token)));
+    const imp=states.findIndex(s=>s.card.impostor);
+    await api('open-vote',{number:1},members[0].token);
+    await Promise.all(members.map((m,i)=>api('vote',{number:1,picks:[i===imp ? (imp+1)%3 : imp]},m.token)));
+    const end=await api('guess',{number:1,text},members[imp].token);
+    assert.equal(end.result.election.outcome,hit ? 'stolen' : 'crew',text);
+  }
+});
+
+test('palavra curta só é barrada inteira: "jogo" passa quando a palavra é Jó',async()=>{
+  assert.equal(containsSecret('meu jogo favorito','Jó'),false);
+  assert.equal(containsSecret('é o jó!','Jó'),true);
+  assert.equal(containsSecret('uma geladeira nova','Geladeira'),true);
+  for (const [text,word] of [['jó2','Jó'],['5jó','Jó'],['ave maria','Ave-Maria'],['saopaulo','São Paulo'],['são-paulo','São Paulo']]) assert.equal(containsSecret(text,word),true,text);
+  for (const [text,word] of [['vou vê-lo','Ló'],['meu jogo','Jó']]) assert.equal(containsSecret(text,word),false,text);
+  const api=roomClient(localDatabase(),only('Jó','bible'));
+  const members=[await api('create',{name:'Ana'})];
+  for (const name of ['Bia','Caio']) members.push(await api('join',{name}));
+  await api('start',{number:0,categories:['bible'],levels:['easy']},members[0].token);
+  const states=await Promise.all(members.map(m=>api('state',{},m.token)));
+  const civil=members[states.findIndex(s=>!s.card.impostor)].token;
+  assert.equal((await api('chat',{text:'que jogo bom'},civil)).status,200);
+  await new Promise(resolve=>setTimeout(resolve,850));
+  assert.equal((await api('chat',{text:'é Jó'},civil)).status,400);
+});
+
+test('placar fica com a pessoa: quem entra com o mesmo apelido começa do zero',async()=>{
+  const api=roomClient();
+  const members=[await api('create',{name:'Ana'})];
+  for (const name of ['Bia','Caio']) members.push(await api('join',{name}));
+  const host=members[0].token;
+  await api('start',{number:0,lastChance:false},host);
+  const states=await Promise.all(members.map(m=>api('state',{},m.token)));
+  const imp=states.findIndex(s=>s.card.impostor);
+  await api('open-vote',{number:1},host);
+  await Promise.all(members.map((m,i)=>api('vote',{number:1,picks:[i===imp ? (imp+1)%3 : imp]},m.token)));
+  const biaPoints=imp===1 ? 0 : 1;
+  await api('leave',{},members[1].token);
+  await api('join',{name:'Bia'});
+  const scores=(await api('state',{},host)).scores;
+  assert.equal(scores.find(s=>s.name==='Bia (saiu)').points,biaPoints);
+  assert.equal(scores.find(s=>s.name==='Bia'),undefined);
+});
+
+test('reenvio de voto depois que alguém sai continua valendo como repetição',async()=>{
+  const api=roomClient();
+  const members=[await api('create',{name:'Ana'})];
+  for (const name of ['Bia','Caio','Dani','Edu']) members.push(await api('join',{name}));
+  const host=members[0].token;
+  await api('start',{number:0},host);
+  await api('open-vote',{number:1},host);
+  await api('leave',{},members[1].token);
+  const picks=i=>[i===2 ? 3 : 2];
+  for (const i of [0,2,3,4]) await api('vote',{number:1,picks:picks(i)},members[i].token);
+  assert.equal((await api('state',{},host)).phase==='voting',false);
+  for (const i of [0,2,3,4]) assert.equal((await api('vote',{number:1,picks:picks(i)},members[i].token)).status,200);
+});
+
+test('criar sala respeita o limite de frequência e pedido grande é recusado antes de ler',async()=>{
+  const db=localDatabase();
+  const make=(headers={})=>new Request('http://localhost/api/sala',{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify({action:'create',name:'Ana'})});
+  assert.equal((await handleRoom(make(),db,entries,{allowCreate:async()=>false})).status,429);
+  assert.equal((await handleRoom(make(),db,entries,{allowCreate:async()=>true})).status,200);
+  assert.equal((await handleRoom(make({'Content-Length':'5000'}),db,entries)).status,413);
+});
+
+test('placar antigo [apelido, pontos] passa para o id sem duplicar e "(saiu)" não vale como apelido',async()=>{
+  const db=localDatabase(), api=roomClient(db);
+  const members=[await api('create',{name:'Ana'})];
+  for (const name of ['Bia','Caio']) members.push(await api('join',{name}));
+  assert.equal((await api('join',{name:'Edu (saiu)'})).status,400);
+  const code=members[0].code;
+  const row=db.prepare('SELECT data FROM rooms WHERE code=?').bind(code).first();
+  const room=JSON.parse(row.data);
+  room.scores=[['Ana',3],['Bia',2],['Caio',1]];
+  db.prepare('UPDATE rooms SET data=? WHERE code=?').bind(JSON.stringify(room),code).run();
+  const host=members[0].token;
+  await api('start',{number:0,lastChance:false},host);
+  const states=await Promise.all(members.map(m=>api('state',{},m.token)));
+  const imp=states.findIndex(s=>s.card.impostor);
+  await api('open-vote',{number:1},host);
+  await Promise.all(members.map((m,i)=>api('vote',{number:1,picks:[i===imp ? (imp+1)%3 : imp]},m.token)));
+  const scores=(await api('state',{},host)).scores;
+  assert.equal(scores.length,3);
+  const base={Ana:3,Bia:2,Caio:1};
+  for (const [i,name] of states[0].names.entries()) assert.equal(scores.find(s=>s.name===name).points,base[name]+(i===imp ? 0 : 1));
 });

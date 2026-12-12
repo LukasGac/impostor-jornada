@@ -14,6 +14,49 @@ function pickDistinct(count, total, pick) {
   return chosen.sort((a, b) => a - b);
 }
 export const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, ' ');
+// Chute da palavra tolerante à grafia: "baisebol" e "baseball" valem por "Beisebol".
+// Regras conservadoras: os testes conferem que palavras de verdade parecidas
+// (cozinha × Coxinha, carteira × Carteiro, cantar × Cantor) não passam.
+const lettersOf = value => normalize(String(value).replace(/ç/gi, 's')).replace(/[^a-z]/g, '');
+export function soundKey(value) {
+  return lettersOf(value)
+    .replace(/ph/g, 'f').replace(/th/g, 't').replace(/sch|sh|ch/g, 'x').replace(/lh/g, 'li').replace(/nh/g, 'ni')
+    .replace(/qu(?=[ao])/g, 'ku').replace(/qu|q/g, 'k').replace(/gu(?=[ei])/g, 'g').replace(/c(?=[ei])/g, 's').replace(/c/g, 'k')
+    .replace(/y/g, 'i').replace(/w/g, 'u').replace(/z/g, 's').replace(/h/g, '')
+    .replace(/([^aeiou])\1+/g, '$1').replace(/[ae]i(?=[a-z]{2})/g, 'e').replace(/ou/g, 'o');
+}
+// Duas letras vizinhas trocadas de lugar ("geladiera").
+const oneSwap = (a, b) => {
+  if (a.length !== b.length) return false;
+  const diff = [...a].flatMap((letter, i) => letter === b[i] ? [] : [i]);
+  return diff.length === 2 && diff[1] === diff[0] + 1 && a[diff[0]] === b[diff[1]] && a[diff[1]] === b[diff[0]];
+};
+// others: as outras palavras do baralho; um chute igual a uma delas nunca vale por esta.
+const othersCache = new WeakMap();
+const lettersSet = list => {
+  if (!othersCache.has(list)) othersCache.set(list, new Set(list.map(lettersOf)));
+  return othersCache.get(list);
+};
+export function sameWord(guess, word, others = []) {
+  const g = lettersOf(guess), w = lettersOf(word);
+  if (!g || !w || g.length > 60) return false;
+  if (g === w) return true;
+  if (lettersSet(others).has(g)) return false;
+  const kg = soundKey(guess), kw = soundKey(word);
+  if (kg === kw) return true;
+  // Plural da mesma palavra: Gatos, Cruzes, Leões.
+  if (kg === kw + 's' || kg === kw + 'es' || (kw.endsWith('ao') && ['oes', 'aes', 'aos'].some(end => kg === kw.slice(0, -2) + end))) return true;
+  if (w.length >= 5 && (oneSwap(g, w) || oneSwap(kg, kw))) return true;
+  // Só duas vogais trocadas, mesma última letra, palavra longa (baseball × beisebol).
+  if (kg.length !== kw.length || kg.length < 7 || kg.at(-1) !== kw.at(-1) || kw.replace(/[aeiou]/g, '').length < 4) return false;
+  let vowels = 0;
+  for (let i = 0; i < kg.length; i++) {
+    if (kg[i] === kw[i]) continue;
+    if (!/[aeiou]/.test(kg[i]) || !/[aeiou]/.test(kw[i])) return false;
+    vowels++;
+  }
+  return vowels === 2;
+}
 
 export function randomIndex(length) {
   if (!Number.isSafeInteger(length) || length < 1) throw new Error('Sorteio sem opções.');

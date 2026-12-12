@@ -1,6 +1,7 @@
 import {CATEGORIES} from './categories.js';
 import {STICKERS} from './stickers.js';
 import {qrSvg} from './qr.js';
+import {createPip, pipSupported} from './pip.js';
 const el = id => document.getElementById(id);
 const SVG = 'http://www.w3.org/2000/svg';
 function sticker(id) {
@@ -133,7 +134,7 @@ function setEntryMode(mode) {
 el('entry-mode').onclick = event => { const mode = event.target.closest('[data-mode]')?.dataset.mode; if (mode) setEntryMode(mode); };
 el('entry-switch').onclick = () => { code = ''; form.elements.code.value = ''; setEntryMode('create'); };
 setEntryMode('join');
-function notice(message) { el('notice').textContent = message; }
+function notice(message) { el('notice').textContent = message; if (state) renderPip(state); }
 function hideCard() {
   const card = el('toggle');
   card.classList.remove('open', 'impostor');
@@ -334,7 +335,7 @@ let timerEnd = 0, timerTotal = 0;
 function paintTimer() {
   const left = Math.max(0, timerEnd - Date.now());
   const box = el('timer');
-  if (!timerEnd || !state || !['playing','voting','guess'].includes(state.phase)) { box.hidden = true; return; }
+  if (!timerEnd || !state || !['playing','voting','guess'].includes(state.phase)) { box.hidden = true; pip.paintTimer(null); return; }
   const seconds = Math.ceil(left / 1000);
   const who = state.phase === 'voting' ? 'para votar' : state.phase === 'guess' ? 'para o chute do impostor' : state.turn >= 0 ? 'para ' + (state.names[state.turn] === state.me ? 'você' : state.names[state.turn]) + ' escrever' : '';
   el('timer-text').textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
@@ -342,6 +343,7 @@ function paintTimer() {
   el('timer-bar').style.transform = 'scaleX(' + (timerTotal ? Math.min(1, left / timerTotal) : 0) + ')';
   box.classList.toggle('urgent', seconds <= 10);
   box.hidden = false;
+  pip.paintTimer(pipTimer());
 }
 function renderGuess(next) {
   const guess = next.guess;
@@ -435,6 +437,8 @@ function render(next) {
     next.guess ? (next.guess.canGuess ? 'Sua última chance' : 'Esperando o chute do impostor') :
     next.host ? (activeCount < 3 ? 'Faltam pessoas: mínimo 3' : activeCount + ' pessoas prontas') : 'Esperando o anfitrião';
   el('bar-status').hidden = myTurn || !el('more-clues').hidden;
+  el('pip-open').hidden = !pipSupported();
+  renderPip(next);
   const menuItems = [...el('host-sheet').querySelectorAll('button')];
   el('host-menu').hidden = !next.host || menuItems.every(button => button.hidden);
   if (el('host-menu').hidden) closeHostMenu();
@@ -460,10 +464,30 @@ function render(next) {
     return li;
   }));
 }
+// Janelinha (Picture-in-Picture): usa as mesmas ações da sala.
+const pip = createPip({
+  onClue: text => run('clue', {number:state.number, lap:state.lap || 1, text}),
+  onChat: async text => { await run('chat', {text}); return !el('notice').dataset.connection; },
+  onVote: picks => state.voting ? run('vote', {number:state.number, pass:state.voting.pass || 0, picks}) : undefined,
+  onTick: {poll: () => { if (token) run('state'); }, timer: () => paintTimer()},
+  sticker: id => { const svg = sticker(id); svg.querySelector('use').setAttribute('href', new URL('./figurinhas.svg#' + id, location.href).href); return svg; },
+});
+function pipTimer() {
+  if (!timerEnd || !state || !['playing','voting','guess'].includes(state.phase)) return null;
+  return {seconds: Math.ceil(Math.max(0, timerEnd - Date.now()) / 1000)};
+}
+function renderPip(next) {
+  if (!pip.isOpen()) return;
+  pip.render(next, {outcome: next.result ? el('outcome').textContent : '', notice: el('notice').textContent, timer: pipTimer()});
+}
+el('pip-open').onclick = () => {
+  pip.open(state).then(() => renderPip(state), () => notice('Não deu para abrir a janelinha neste navegador.'));
+};
 function leaveRoom() {
   localStorage.removeItem('sala-' + code); sessionStorage.removeItem('sala-' + code);
   token = null; state = null; hideCard(); el('room').hidden = true; el('entry-view').hidden = false;
-  el('copy').hidden = el('open-chat').hidden = true; setEntryMode('join');
+  el('copy').hidden = el('open-chat').hidden = el('pip-open').hidden = true; setEntryMode('join');
+  pip.close();
 }
 async function run(action, data = {}) {
   if (pendingPoll && action !== 'state') await pendingPoll;
@@ -584,5 +608,6 @@ window.addEventListener('blur', hideCard);
 window.addEventListener('pagehide', hideCard);
 document.addEventListener('visibilitychange', () => { if (document.hidden) hideCard(); else if (token) run('state'); });
 if (token) { el('entry-view').hidden = true; run('state'); }
-setInterval(() => { if (token && !document.hidden) run('state'); }, 2500);
+// Com a janelinha aberta, quem consulta a sala é ela (ver onTick).
+setInterval(() => { if (token && !document.hidden && !pip.isOpen()) run('state'); }, 2500);
 setInterval(paintTimer, 250);

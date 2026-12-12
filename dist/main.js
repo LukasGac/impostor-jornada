@@ -41,12 +41,31 @@ function render(){
   const samePage=lastRenderedPage===page,focused=document.activeElement?.id;
   const openDetails=samePage?Array.from(app.querySelectorAll('details')).map((node,index)=>node.open?index:-1):[];
   app.className=`app page-${page}`;
+  // Troca de tela com movimento: deslizar no passo a passo, subir em cascata nas outras.
+  if(!samePage&&lastRenderedPage)app.dataset.enter=enterFor(lastRenderedPage,page);else delete app.dataset.enter;
   app.innerHTML=renderView(page,{state,draft,draftIndex,revealed,builtins,e,allEntries,allCategories,eligible,countFor,wordCount,scoreboard:names=>scoreView(state,names,page==='round'?state.round:null),resolvedNames,impostorsFor,impostorLimit,search,pwaStatus,storageIssue,importPreview});
   if(samePage){const details=app.querySelectorAll('details');for(const index of openDetails)if(details[index])details[index].open=true;if(focused&&!modal.open)document.getElementById(focused)?.focus({preventScroll:true});}
   lastRenderedPage=page;
   document.querySelector('.footer').hidden=page==='round';
   document.title=page==='round'?'Sua rodada · Impostor da Jornada':'Impostor da Jornada';
   wake.set(state.keepAwake&&state.round?.phase!=='result'&&page==='round');
+}
+const STEPS=['home','players','themes','ready'];
+function enterFor(from,to){
+  const a=STEPS.indexOf(from),b=STEPS.indexOf(to);
+  return a>=0&&b>=0&&(a>0||b>0)?(b>a?'forward':'back'):'rise';
+}
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+// Cortina com a máscara ao começar a rodada; a tela troca quando a cortina cobre tudo.
+function curtain(then){
+  if(reducedMotion.matches)return then();
+  const node=document.createElement('div');
+  node.className='curtain';node.setAttribute('aria-hidden','true');
+  node.innerHTML='<svg viewBox="0 0 64 32"><path d="M2 10Q32-8 62 10L56 26Q32 40 8 26Z" fill="currentColor"/><path d="M15 17l9 2m16 0 9-2" stroke="#f1d68f" stroke-width="4" stroke-linecap="round"/></svg>';
+  document.body.append(node);
+  setTimeout(then,320);
+  node.addEventListener('animationend',event=>{if(event.target===node)node.remove();});
+  setTimeout(()=>node.remove(),1200);
 }
 function go(next){
   if(page==='editor'&&draft)flushDraft();
@@ -91,7 +110,7 @@ function startRound(){
     syncGroup(state);
     const result=createRound({entries:allEntries(),categories:state.categories,levels:state.levels,names:state.names,hints:state.hints,mode:state.mode==='one'?'one':'classic',usedWords:state.usedWords,number:state.totalRounds+1,impostorCount:impostorsFor(),categoryNames:Object.fromEntries(allCategories().map(cat=>[cat.id,cat.cardName||cat.name])),categoryMix:state.categoryMix,roleHistory:state.balanceRoles?roleHistory(state):null,hiddenWords:state.hiddenWords});
     state.round=attachRound(state,result.round,allEntries().find(entry=>entry.id===result.round.entryId));state.usedWords=result.usedWords;state.totalRounds++;
-    save();go('round');
+    save();curtain(()=>go('round'));
   }catch(error){toast(error.message);}
 }
 function downloadBackup(kind='full'){

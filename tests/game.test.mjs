@@ -5,11 +5,11 @@ import { sameWord, createRound, roleFor, advanceRound, eligibleEntries, normaliz
 const entries = (await Promise.all(['bible','catholic','general'].map(name => readFile(new URL(`../dist/${name}.json`, import.meta.url), 'utf8').then(JSON.parse)))).flat();
 const base = { entries, categories:['bible'], levels:['easy','medium'], names:['Ana','Bia','Caio'], hints:true };
 
-test('940 distinct original entries meet all category and difficulty targets', () => {
-  assert.equal(entries.length,940);
-  assert.equal(new Set(entries.map(e => e.id)).size,940);
-  assert.equal(new Set(entries.map(e => normalize(e.word))).size,940);
-  for (const [category, count] of Object.entries({bible:220,saints:60,mass:60,mary:60,community:60,animals:60,food:60,objects:60,jobs:60,places:60,screen:60,sports:60,brazil:60})) {
+test('980 distinct original entries meet all category and difficulty targets', () => {
+  assert.equal(entries.length,980);
+  assert.equal(new Set(entries.map(e => e.id)).size,980);
+  assert.equal(new Set(entries.map(e => normalize(e.word))).size,980);
+  for (const [category, count] of Object.entries({bible:220,saints:60,mass:60,mary:60,community:60,animals:60,food:60,objects:60,jobs:60,places:60,screen:60,sports:60,brazil:60,christmas:40})) {
     const set = entries.filter(e => e.categoryId === category);
     assert.equal(set.length,count,category);
     for (const level of ['easy','medium','hard']) assert.ok(set.some(e => e.difficulty === level), `${category}: ${level}`);
@@ -74,6 +74,8 @@ test('category and level filters apply, including normalized custom duplicates',
 test('player count, blank names, and duplicate names have predictable behavior', () => {
   assert.deepEqual(playerNames(['','  Ana  ','']),['Jogador 1','Ana','Jogador 3']);
   assert.throws(()=>playerNames(['Ána','ana','Bia']),/nomes diferentes/);
+  assert.deepEqual(playerNames(['','Jogador 1','Ana']),['Jogador 2','Jogador 1','Ana']);
+  assert.deepEqual(playerNames(['','Bia','','jogador 3']),['Jogador 1','Bia','Jogador 4','jogador 3']);
   assert.throws(()=>playerNames(['A','B']),/3 a 15/);
   assert.throws(()=>playerNames(Array(16).fill('')),/3 a 15/);
 });

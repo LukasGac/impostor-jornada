@@ -38,6 +38,7 @@ function renderStatus(){
 }
 function render(){
   if(!initialized)return;
+  if(page==='round'&&!state.round)page='home';
   const samePage=lastRenderedPage===page,focused=document.activeElement?.id;
   const openDetails=samePage?Array.from(app.querySelectorAll('details')).map((node,index)=>node.open?index:-1):[];
   app.className=`app page-${page}`;
@@ -134,7 +135,7 @@ document.addEventListener('click',async event=>{
   try{
     if(action==='home')return home();
     if(action==='prepare'||action==='edit-players'){state.round=null;save();return go('players');}
-    if(action==='quick-play'){try{playerNames(state.names);go('ready');}catch{go('players');}return;}
+    if(action==='quick-play'){try{playerNames(state.names);}catch{return go('players');}if(!eligible().length){go('themes');return toast('Nenhuma palavra disponível com esses temas. Escolha outros.');}return go('ready');}
     if(action==='bible'){state.categories=['bible'];save();return go('players');}
     if(action==='back')return go(page==='players'?'home':page==='themes'?'players':'themes');
     if(action==='help'||action==='install'){if(!['help','install'].includes(page))previousPage=page;return go(action);}
@@ -163,7 +164,7 @@ document.addEventListener('click',async event=>{
     if(action==='finish')return confirmAction('A turma já votou?',state.round?.mode==='one'?'A próxima tela mostra a palavra e quem sabia.':state.round?.impostors?.length>1?'A próxima tela mostra a palavra e os dois impostores. A turma precisa ter identificado ambos.':'A próxima tela mostra a palavra e quem era o impostor.','Revelar agora',()=>{if(state.round?.phase==='discussion'){state.round={...state.round,phase:'result'};save();go('round');}});
     if(action==='outcome'&&state.round?.phase==='result'&&!state.round.outcome)return confirmAction(state.round.mode==='one'?(id==='crew'?'A turma achou quem sabia?':'Quem sabia escapou?'):id==='crew'?'A turma identificou todos?':'Algum impostor escapou?',state.round.mode==='one'?(id==='crew'?'Cada um dos outros recebe um ponto.':'Quem sabia recebe dois pontos.'):id==='crew'?'Cada civil recebe um ponto.':'Cada impostor recebe dois pontos, mesmo que só um tenha escapado.','Registrar',()=>{recordOutcome(state,id);save();render();});
     if(action==='next'){if(state.round?.scoringEnabled&&!state.round.outcome)return toast('Registre quem venceu antes de continuar.');return startRound();}
-    if(action==='change'){state.round=null;save();return go('players');}
+    if(action==='change'){const change=()=>{state.round=null;save();go('players');};if(state.round?.scoringEnabled&&!state.round.outcome)return confirmAction('Mudar sem registrar?','Ninguém registrou quem venceu esta rodada. A pontuação dela não será contada.','Mudar mesmo assim',change);return change();}
     if(action==='feedback'&&state.round){if(!['good','obvious','confusing','unknown'].includes(id))return;state.feedback[state.round.entryId]={rating:id,word:state.round.word,updatedAt:new Date().toISOString()};save();return render();}
     if(action==='hide-word'&&state.round){const key=normalize(state.round.word);state.hiddenWords=[...new Set([...state.hiddenWords,key])];save();render();return toast('Palavra ocultada. Você pode reativá-la nos ajustes.');}
     if(action==='unhide-word'){state.hiddenWords=state.hiddenWords.filter(word=>word!==id);save();return render();}

@@ -8,7 +8,7 @@ import { escapeHtml as e,scoreView } from './views-extra.js';
 import { CATEGORIES } from './categories.js';
 const app=document.querySelector('#app'),modal=document.querySelector('#modal');
 let initialized=false,externalConflict=false,storageIssue='',builtins=[],page='home',previousPage='home',revealed=false,draft=null,draftIndex=-1,importPreview=null;
-let pwaStatus={},draftTimer,namesTimer,toastTimer,lastRenderedPage='';
+let pwaStatus={},draftTimer,toastTimer,lastRenderedPage='';
 const search={custom:'',entries:''};
 const boot=await createRepository({onExternal:handleExternal});
 const repository=boot.repository;
@@ -24,7 +24,7 @@ const wordCount=count=>`${count} palavra${count===1?'':'s'}`;
 const activeRound=()=>Boolean(state.round&&(state.round.phase!=='result'||(state.round.scoringEnabled&&!state.round.outcome)));
 const impostorsFor=()=>state.mode==='one'?1:Math.min(state.impostorCount,impostorLimit(state.names.length));
 const resolvedNames=()=>{try{return playerNames(state.names);}catch{return [];}};
-const canUpdate=()=>initialized&&!activeRound()&&page!=='editor'&&!draftTimer&&!namesTimer&&!repository.pending&&!modal.open&&!externalConflict;
+const canUpdate=()=>initialized&&!activeRound()&&page!=='editor'&&!draftTimer&&!repository.pending&&!modal.open&&!externalConflict;
 const pwa=createPwa({onStatus:value=>{const before=JSON.stringify([pwaStatus.ready,pwaStatus.error,pwaStatus.checking,pwaStatus.waiting]);pwaStatus=value;renderStatus();if(initialized&&page==='settings'&&before!==JSON.stringify([value.ready,value.error,value.checking,value.waiting]))render();},onError:message=>toast(message),canUpdate});
 const wake=createWakeLock();
 
@@ -70,7 +70,6 @@ function curtain(then){
 }
 function go(next){
   if(page==='editor'&&draft)flushDraft();
-  flushNames();
   revealed=false;page=next;render();window.scrollTo({top:0,behavior:'instant'});app.querySelector('h1')?.focus({preventScroll:true});pwa.refresh();
 }
 async function save(){
@@ -82,9 +81,6 @@ async function save(){
 function persistDraft(){if(!draft)return;draft.editIndex=draftIndex;state.editorDraft=structuredClone(draft);}
 function scheduleDraft(){persistDraft();clearTimeout(draftTimer);draftTimer=setTimeout(()=>{draftTimer=null;save();},300);}
 function flushDraft(){clearTimeout(draftTimer);draftTimer=null;if(draft){persistDraft();save();}}
-// Nomes digitados gravam após uma pausa, não a cada tecla.
-function scheduleNames(){clearTimeout(namesTimer);namesTimer=setTimeout(()=>{namesTimer=null;save();},300);}
-function flushNames(){if(!namesTimer)return;clearTimeout(namesTimer);namesTimer=null;save();}
 function formDefaults(){return {word:'',hint:'',difficulty:'medium'};}
 function newDraft(category){
   if(state.editorDraft&&state.editorDraft.id!==category?.id)return confirmAction('Há um rascunho salvo','Deseja descartá-lo para começar outra categoria?','Descartar rascunho',()=>{state.editorDraft=null;draft=null;newDraft(category);});
@@ -107,7 +103,7 @@ function home(){
 }
 async function handleExternal(){
   if(!initialized)return;
-  if(repository.pending||activeRound()||page==='editor'||draftTimer||namesTimer){externalConflict=true;storageIssue='O jogo mudou em outra aba. Exporte suas alterações antes de reabrir os dados desta aba.';conceal();renderStatus();return;}
+  if(repository.pending||activeRound()||page==='editor'||draftTimer){externalConflict=true;storageIssue='O jogo mudou em outra aba. Exporte suas alterações antes de reabrir os dados desta aba.';conceal();renderStatus();return;}
   try{const result=await repository.load();state=result.state;draft=state.editorDraft?structuredClone(state.editorDraft):null;draftIndex=draft?.editIndex??-1;revealed=false;if(activeRound())page='round';render();toast('Dados atualizados a partir da outra aba.');}catch{storageIssue='Não foi possível sincronizar esta aba. Seus dados anteriores foram mantidos.';renderStatus();}
 }
 function startRound(){
@@ -204,7 +200,7 @@ document.addEventListener('click',async event=>{
 document.addEventListener('input',event=>{
   if(!initialized||externalConflict)return;
   const target=event.target;
-  if(target.matches('[data-player]')){state.names[Number(target.dataset.player)]=target.value;scheduleNames();}
+  if(target.matches('[data-player]')){state.names[Number(target.dataset.player)]=target.value;save();}
   if(draft&&target.id==='category-name'){draft.name=target.value;scheduleDraft();}
   if(draft&&['entry-word','entry-hint'].includes(target.id)){draft.form[target.id==='entry-word'?'word':'hint']=target.value;scheduleDraft();}
   if(['custom-search','entry-search'].includes(target.id)){const key=target.id==='custom-search'?'custom':'entries',position=target.selectionStart;search[key]=target.value;render();const input=document.querySelector('#'+target.id);input.focus({preventScroll:true});input.setSelectionRange(position,position);}
@@ -227,8 +223,8 @@ document.addEventListener('submit',event=>{
   }catch(error){toast(error.message);}
 });
 function conceal(){if(modal.open)modal.close('cancel');if(revealed){revealed=false;render();}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){conceal();flushDraft();flushNames();wake.set(false);}else{wake.set(state.keepAwake&&state.round?.phase!=='result'&&page==='round');}});
-window.addEventListener('blur',conceal);window.addEventListener('pagehide',()=>{conceal();flushDraft();flushNames();});window.addEventListener('pageshow',conceal);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){conceal();flushDraft();wake.set(false);}else{wake.set(state.keepAwake&&state.round?.phase!=='result'&&page==='round');}});
+window.addEventListener('blur',conceal);window.addEventListener('pagehide',()=>{conceal();flushDraft();});window.addEventListener('pageshow',conceal);
 try{
   builtins=(await Promise.all(['bible.json','catholic.json','general.json'].map(async file=>{const response=await fetch('./'+file);if(!response.ok)throw new Error('Catálogo indisponível.');return response.json();}))).flat();
   initialized=true;render();renderStatus();await save();pwa.start();

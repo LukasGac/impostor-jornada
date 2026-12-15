@@ -8,7 +8,7 @@ import { escapeHtml as e,scoreView } from './views-extra.js';
 import { CATEGORIES } from './categories.js';
 const app=document.querySelector('#app'),modal=document.querySelector('#modal');
 let initialized=false,externalConflict=false,storageIssue='',builtins=[],page='home',previousPage='home',revealed=false,draft=null,draftIndex=-1,importPreview=null;
-let pwaStatus={},draftTimer,toastTimer,lastRenderedPage='';
+let pwaStatus={},draftTimer,namesTimer,toastTimer,lastRenderedPage='';
 const search={custom:'',entries:''};
 const boot=await createRepository({onExternal:handleExternal});
 const repository=boot.repository;
@@ -24,7 +24,7 @@ const wordCount=count=>`${count} palavra${count===1?'':'s'}`;
 const activeRound=()=>Boolean(state.round&&(state.round.phase!=='result'||(state.round.scoringEnabled&&!state.round.outcome)));
 const impostorsFor=()=>state.mode==='one'?1:Math.min(state.impostorCount,impostorLimit(state.names.length));
 const resolvedNames=()=>{try{return playerNames(state.names);}catch{return [];}};
-const canUpdate=()=>initialized&&!activeRound()&&page!=='editor'&&!draftTimer&&!repository.pending&&!modal.open&&!externalConflict;
+const canUpdate=()=>initialized&&!activeRound()&&page!=='editor'&&!draftTimer&&!namesTimer&&!repository.pending&&!modal.open&&!externalConflict;
 const pwa=createPwa({onStatus:value=>{const before=JSON.stringify([pwaStatus.ready,pwaStatus.error,pwaStatus.checking,pwaStatus.waiting]);pwaStatus=value;renderStatus();if(initialized&&page==='settings'&&before!==JSON.stringify([value.ready,value.error,value.checking,value.waiting]))render();},onError:message=>toast(message),canUpdate});
 const wake=createWakeLock();
 
@@ -38,6 +38,7 @@ function renderStatus(){
 }
 function render(){
   if(!initialized)return;
+  if(page==='round'&&!state.round)page='home';
   const samePage=lastRenderedPage===page,focused=document.activeElement?.id;
   const openDetails=samePage?Array.from(app.querySelectorAll('details')).map((node,index)=>node.open?index:-1):[];
   app.className=`app page-${page}`;
@@ -69,6 +70,7 @@ function curtain(then){
 }
 function go(next){
   if(page==='editor'&&draft)flushDraft();
+  flushNames();
   revealed=false;page=next;render();window.scrollTo({top:0,behavior:'instant'});app.querySelector('h1')?.focus({preventScroll:true});pwa.refresh();
 }
 async function save(){
@@ -80,6 +82,9 @@ async function save(){
 function persistDraft(){if(!draft)return;draft.editIndex=draftIndex;state.editorDraft=structuredClone(draft);}
 function scheduleDraft(){persistDraft();clearTimeout(draftTimer);draftTimer=setTimeout(()=>{draftTimer=null;save();},300);}
 function flushDraft(){clearTimeout(draftTimer);draftTimer=null;if(draft){persistDraft();save();}}
+// Nomes digitados gravam após uma pausa, não a cada tecla.
+function scheduleNames(){clearTimeout(namesTimer);namesTimer=setTimeout(()=>{namesTimer=null;save();},300);}
+function flushNames(){if(!namesTimer)return;clearTimeout(namesTimer);namesTimer=null;save();}
 function formDefaults(){return {word:'',hint:'',difficulty:'medium'};}
 function newDraft(category){
   if(state.editorDraft&&state.editorDraft.id!==category?.id)return confirmAction('Há um rascunho salvo','Deseja descartá-lo para começar outra categoria?','Descartar rascunho',()=>{state.editorDraft=null;draft=null;newDraft(category);});
@@ -102,7 +107,7 @@ function home(){
 }
 async function handleExternal(){
   if(!initialized)return;
-  if(repository.pending||activeRound()||page==='editor'||draftTimer){externalConflict=true;storageIssue='O jogo mudou em outra aba. Exporte suas alterações antes de reabrir os dados desta aba.';conceal();renderStatus();return;}
+  if(repository.pending||activeRound()||page==='editor'||draftTimer||namesTimer){externalConflict=true;storageIssue='O jogo mudou em outra aba. Exporte suas alterações antes de reabrir os dados desta aba.';conceal();renderStatus();return;}
   try{const result=await repository.load();state=result.state;draft=state.editorDraft?structuredClone(state.editorDraft):null;draftIndex=draft?.editIndex??-1;revealed=false;if(activeRound())page='round';render();toast('Dados atualizados a partir da outra aba.');}catch{storageIssue='Não foi possível sincronizar esta aba. Seus dados anteriores foram mantidos.';renderStatus();}
 }
 function startRound(){
@@ -134,7 +139,7 @@ document.addEventListener('click',async event=>{
   try{
     if(action==='home')return home();
     if(action==='prepare'||action==='edit-players'){state.round=null;save();return go('players');}
-    if(action==='quick-play'){try{playerNames(state.names);go('ready');}catch{go('players');}return;}
+    if(action==='quick-play'){try{playerNames(state.names);}catch{return go('players');}if(!eligible().length){go('themes');return toast('Nenhuma palavra disponível com esses temas. Escolha outros.');}return go('ready');}
     if(action==='bible'){state.categories=['bible'];save();return go('players');}
     if(action==='back')return go(page==='players'?'home':page==='themes'?'players':'themes');
     if(action==='help'||action==='install'){if(!['help','install'].includes(page))previousPage=page;return go(action);}
@@ -163,7 +168,7 @@ document.addEventListener('click',async event=>{
     if(action==='finish')return confirmAction('A turma já votou?',state.round?.mode==='one'?'A próxima tela mostra a palavra e quem sabia.':state.round?.impostors?.length>1?'A próxima tela mostra a palavra e os dois impostores. A turma precisa ter identificado ambos.':'A próxima tela mostra a palavra e quem era o impostor.','Revelar agora',()=>{if(state.round?.phase==='discussion'){state.round={...state.round,phase:'result'};save();go('round');}});
     if(action==='outcome'&&state.round?.phase==='result'&&!state.round.outcome)return confirmAction(state.round.mode==='one'?(id==='crew'?'A turma achou quem sabia?':'Quem sabia escapou?'):id==='crew'?'A turma identificou todos?':'Algum impostor escapou?',state.round.mode==='one'?(id==='crew'?'Cada um dos outros recebe um ponto.':'Quem sabia recebe dois pontos.'):id==='crew'?'Cada civil recebe um ponto.':'Cada impostor recebe dois pontos, mesmo que só um tenha escapado.','Registrar',()=>{recordOutcome(state,id);save();render();});
     if(action==='next'){if(state.round?.scoringEnabled&&!state.round.outcome)return toast('Registre quem venceu antes de continuar.');return startRound();}
-    if(action==='change'){state.round=null;save();return go('players');}
+    if(action==='change'){const change=()=>{state.round=null;save();go('players');};if(state.round?.scoringEnabled&&!state.round.outcome)return confirmAction('Mudar sem registrar?','Ninguém registrou quem venceu esta rodada. A pontuação dela não será contada.','Mudar mesmo assim',change);return change();}
     if(action==='feedback'&&state.round){if(!['good','obvious','confusing','unknown'].includes(id))return;state.feedback[state.round.entryId]={rating:id,word:state.round.word,updatedAt:new Date().toISOString()};save();return render();}
     if(action==='hide-word'&&state.round){const key=normalize(state.round.word);state.hiddenWords=[...new Set([...state.hiddenWords,key])];save();render();return toast('Palavra ocultada. Você pode reativá-la nos ajustes.');}
     if(action==='unhide-word'){state.hiddenWords=state.hiddenWords.filter(word=>word!==id);save();return render();}
@@ -199,7 +204,7 @@ document.addEventListener('click',async event=>{
 document.addEventListener('input',event=>{
   if(!initialized||externalConflict)return;
   const target=event.target;
-  if(target.matches('[data-player]')){state.names[Number(target.dataset.player)]=target.value;save();}
+  if(target.matches('[data-player]')){state.names[Number(target.dataset.player)]=target.value;scheduleNames();}
   if(draft&&target.id==='category-name'){draft.name=target.value;scheduleDraft();}
   if(draft&&['entry-word','entry-hint'].includes(target.id)){draft.form[target.id==='entry-word'?'word':'hint']=target.value;scheduleDraft();}
   if(['custom-search','entry-search'].includes(target.id)){const key=target.id==='custom-search'?'custom':'entries',position=target.selectionStart;search[key]=target.value;render();const input=document.querySelector('#'+target.id);input.focus({preventScroll:true});input.setSelectionRange(position,position);}
@@ -222,8 +227,8 @@ document.addEventListener('submit',event=>{
   }catch(error){toast(error.message);}
 });
 function conceal(){if(modal.open)modal.close('cancel');if(revealed){revealed=false;render();}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){conceal();flushDraft();wake.set(false);}else{wake.set(state.keepAwake&&state.round?.phase!=='result'&&page==='round');}});
-window.addEventListener('blur',conceal);window.addEventListener('pagehide',()=>{conceal();flushDraft();});window.addEventListener('pageshow',conceal);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){conceal();flushDraft();flushNames();wake.set(false);}else{wake.set(state.keepAwake&&state.round?.phase!=='result'&&page==='round');}});
+window.addEventListener('blur',conceal);window.addEventListener('pagehide',()=>{conceal();flushDraft();flushNames();});window.addEventListener('pageshow',conceal);
 try{
   builtins=(await Promise.all(['bible.json','catholic.json','general.json'].map(async file=>{const response=await fetch('./'+file);if(!response.ok)throw new Error('Catálogo indisponível.');return response.json();}))).flat();
   initialized=true;render();renderStatus();await save();pwa.start();

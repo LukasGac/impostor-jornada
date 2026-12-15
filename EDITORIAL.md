@@ -1,15 +1,16 @@
 # Catálogo editorial
 
-940 pares de palavra/dica originais, de uso familiar e em português brasileiro. Todas as categorias têm três dificuldades. A Bíblia aparece selecionada por padrão, com fácil e médio ativos, e dica do impostor ligada.
+980 pares de palavra/dica originais, de uso familiar e em português brasileiro. Todas as categorias têm três dificuldades. A Bíblia aparece selecionada por padrão, com fácil e médio ativos, e dica do impostor ligada.
 
 | Categoria | Fácil | Média | Difícil | Total |
 |---|---:|---:|---:|---:|
-| Bíblia | 70 | 80 | 50 | 200 |
-| Santos e Santas | 20 | 20 | 10 | 50 |
-| Sacramentos e Celebrações | 20 | 20 | 10 | 50 |
-| Maria e Devoções | 20 | 20 | 10 | 50 |
-| Pastorais e Grupos | 20 | 20 | 10 | 50 |
-| Cada uma das oito categorias gerais | 16 | 16 | 8 | 40 |
+| Bíblia | 78 | 88 | 54 | 220 |
+| Santos e Santas | 24 | 24 | 12 | 60 |
+| Sacramentos e Celebrações | 24 | 24 | 12 | 60 |
+| Maria e Devoções | 24 | 24 | 12 | 60 |
+| Pastorais e Grupos | 24 | 24 | 12 | 60 |
+| Cada uma das oito categorias gerais | 24 | 24 | 12 | 60 |
+| Natal (especial da época) | 16 | 16 | 8 | 40 |
 
 ## Critérios
 
@@ -50,3 +51,7 @@ As 720 associações foram revistas; 714 dicas foram alteradas, preservando pala
 ## Ampliação de dezembro de 2026
 
 Entraram 220 palavras novas (de 720 para 940): 20 na Bíblia, 10 em cada categoria de fé e 20 em cada categoria geral, mantendo a proporção de fácil, médio e difícil. As dicas seguem as mesmas regras: não contêm a palavra, não se repetem na categoria e aparecem no máximo duas vezes no catálogo. Nas palavras novas de Santos e Santas, a referência é a data da memória ou festa litúrgica; nas demais categorias de fé, passagens bíblicas, parágrafos do Catecismo (CIC), cânones do Código de Direito Canônico e números da Instrução Geral do Missal Romano (IGMR). Essas referências devem ser conferidas antes de cada nova revisão editorial.
+
+## Especial de Natal
+
+Categoria sazonal com 40 palavras (16 fáceis, 16 médias e 8 difíceis), em destaque no topo da escolha de temas como "Especial da época". Mistura a festa religiosa (presépio, Missa do Galo, Epifania, lapinha, pastoril, auto de Natal) e a festa em família (ceia, amigo secreto, panetone, décimo terceiro). Palavras de Natal que já existiam em outras categorias, como Belém, Manjedoura, Reis Magos, Pastores de Belém e Advento, ficaram onde estavam para não haver duplicatas. A categoria pode ser escondida fora de época removendo `season` ou a entrada em `dist/categories.js`; os registros continuam em `dist/general.json`.

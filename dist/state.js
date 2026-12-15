@@ -2,7 +2,7 @@ import { LEVELS, normalize, playerNames, validateEntry, migrateRound, validRound
 
 export const LEGACY_KEY = 'impostor-jornada-v1';
 export const MAX_BACKUP_BYTES = 16 * 1024 * 1024;
-export const CATEGORY_IDS = ['bible','saints','mass','mary','community','animals','food','objects','jobs','places','screen','sports','brazil'];
+export const CATEGORY_IDS = ['bible','saints','mass','mary','community','animals','food','objects','jobs','places','screen','sports','brazil','christmas'];
 export const uid = () => crypto.randomUUID();
 const copy = value => structuredClone(value);
 const safeId = value => typeof value === 'string' && !['__proto__','constructor','prototype'].includes(value) && /^[a-zA-Z0-9_-]{1,160}$/.test(value);

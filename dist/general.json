@@ -3358,5 +3358,285 @@
     "word": "Mestre Vitalino",
     "hint": "Bonecos de barro",
     "difficulty": "hard"
+  },
+  {
+    "id": "christmas-001",
+    "categoryId": "christmas",
+    "word": "Presépio",
+    "hint": "Palha",
+    "difficulty": "easy"
+  },
+  {
+    "id": "christmas-002",
+    "categoryId": "christmas",
+    "word": "Papai Noel",
+    "hint": "Chaminé",
+    "difficulty": "easy"
+  },
+  {
+    "id": "christmas-003",
+    "categoryId": "christmas",
+    "word": "Árvore de Natal",
+    "hint": "Canto da sala",
+    "difficulty": "easy"
+  },
+  {
+    "id": "christmas-004",
+    "categoryId": "christmas",
+    "word": "Panetone",
+    "hint": "Caixa colorida",
+    "difficulty": "easy"
+  },
+  {
+    "id": "christmas-005",
+    "categoryId": "christmas",
+    "word": "Peru",
+    "hint": "Forno",
+    "difficulty": "easy"
+  },
+  {
+    "id": "christmas-006",
+    "categoryId": "christmas",
+    "word": "Amigo secreto",
+    "hint": "Papelzinho dobrado",
+    "difficulty": "easy"
+  },
+  {
+    "id": "christmas-007",
+    "categoryId": "christmas",
+    "word": "Pisca-pisca",
+    "hint": "Janela à noite",
+    "difficulty": "easy"
+  },
+  {
+    "id": "christmas-008",
+    "categoryId": "christmas",
+    "word": "Rena",
+    "hint": "Chifres",
+    "difficulty": "easy"
+  },
+  {
+    "id": "christmas-009",
+    "categoryId": "christmas",
+    "word": "Trenó",
+    "hint": "Neve fofa",
+    "difficulty": "easy"
+  },
+  {
+    "id": "christmas-010",
+    "categoryId": "christmas",
+    "word": "Meia de Natal",
+    "hint": "Prego na parede",
+    "difficulty": "easy"
+  },
+  {
+    "id": "christmas-011",
+    "categoryId": "christmas",
+    "word": "Bola de Natal",
+    "hint": "Galho",
+    "difficulty": "easy"
+  },
+  {
+    "id": "christmas-012",
+    "categoryId": "christmas",
+    "word": "Ceia de Natal",
+    "hint": "Mesa posta",
+    "difficulty": "easy"
+  },
+  {
+    "id": "christmas-013",
+    "categoryId": "christmas",
+    "word": "Presente",
+    "hint": "Laço de fita",
+    "difficulty": "easy"
+  },
+  {
+    "id": "christmas-014",
+    "categoryId": "christmas",
+    "word": "Rabanada",
+    "hint": "Canela",
+    "difficulty": "easy"
+  },
+  {
+    "id": "christmas-015",
+    "categoryId": "christmas",
+    "word": "Menino Jesus",
+    "hint": "Bercinho",
+    "difficulty": "easy"
+  },
+  {
+    "id": "christmas-016",
+    "categoryId": "christmas",
+    "word": "Cartão de Natal",
+    "hint": "Envelope",
+    "difficulty": "easy"
+  },
+  {
+    "id": "christmas-017",
+    "categoryId": "christmas",
+    "word": "Missa do Galo",
+    "hint": "Meia-noite",
+    "difficulty": "medium"
+  },
+  {
+    "id": "christmas-018",
+    "categoryId": "christmas",
+    "word": "Uva-passa",
+    "hint": "Arroz",
+    "difficulty": "medium"
+  },
+  {
+    "id": "christmas-019",
+    "categoryId": "christmas",
+    "word": "Salpicão",
+    "hint": "Batata palha",
+    "difficulty": "medium"
+  },
+  {
+    "id": "christmas-020",
+    "categoryId": "christmas",
+    "word": "Bacalhau",
+    "hint": "Azeite",
+    "difficulty": "medium"
+  },
+  {
+    "id": "christmas-021",
+    "categoryId": "christmas",
+    "word": "Chocotone",
+    "hint": "Gotas",
+    "difficulty": "medium"
+  },
+  {
+    "id": "christmas-022",
+    "categoryId": "christmas",
+    "word": "Duende",
+    "hint": "Sapatinho pontudo",
+    "difficulty": "medium"
+  },
+  {
+    "id": "christmas-023",
+    "categoryId": "christmas",
+    "word": "Boneco de neve",
+    "hint": "Cenoura",
+    "difficulty": "medium"
+  },
+  {
+    "id": "christmas-024",
+    "categoryId": "christmas",
+    "word": "Gorro de Papai Noel",
+    "hint": "Pompom",
+    "difficulty": "medium"
+  },
+  {
+    "id": "christmas-025",
+    "categoryId": "christmas",
+    "word": "Fios de ovos",
+    "hint": "Travessa",
+    "difficulty": "medium"
+  },
+  {
+    "id": "christmas-026",
+    "categoryId": "christmas",
+    "word": "Lentilha",
+    "hint": "Grão",
+    "difficulty": "medium"
+  },
+  {
+    "id": "christmas-027",
+    "categoryId": "christmas",
+    "word": "Embrulho",
+    "hint": "Fita adesiva",
+    "difficulty": "medium"
+  },
+  {
+    "id": "christmas-028",
+    "categoryId": "christmas",
+    "word": "Pinheiro",
+    "hint": "Floresta fria",
+    "difficulty": "medium"
+  },
+  {
+    "id": "christmas-029",
+    "categoryId": "christmas",
+    "word": "Biscoito de gengibre",
+    "hint": "Cortador",
+    "difficulty": "medium"
+  },
+  {
+    "id": "christmas-030",
+    "categoryId": "christmas",
+    "word": "Carta ao Papai Noel",
+    "hint": "Correios",
+    "difficulty": "medium"
+  },
+  {
+    "id": "christmas-031",
+    "categoryId": "christmas",
+    "word": "Décimo terceiro",
+    "hint": "Contracheque",
+    "difficulty": "medium"
+  },
+  {
+    "id": "christmas-032",
+    "categoryId": "christmas",
+    "word": "Cantata de Natal",
+    "hint": "Coral",
+    "difficulty": "medium"
+  },
+  {
+    "id": "christmas-033",
+    "categoryId": "christmas",
+    "word": "Epifania",
+    "hint": "Seis de janeiro",
+    "difficulty": "hard"
+  },
+  {
+    "id": "christmas-034",
+    "categoryId": "christmas",
+    "word": "Oitava de Natal",
+    "hint": "Calendário da Igreja",
+    "difficulty": "hard"
+  },
+  {
+    "id": "christmas-035",
+    "categoryId": "christmas",
+    "word": "Lapinha",
+    "hint": "Altar em casa",
+    "difficulty": "hard"
+  },
+  {
+    "id": "christmas-036",
+    "categoryId": "christmas",
+    "word": "Pastoril",
+    "hint": "Cordão azul e encarnado",
+    "difficulty": "hard"
+  },
+  {
+    "id": "christmas-037",
+    "categoryId": "christmas",
+    "word": "Auto de Natal",
+    "hint": "Fantasia de anjo",
+    "difficulty": "hard"
+  },
+  {
+    "id": "christmas-038",
+    "categoryId": "christmas",
+    "word": "Tender",
+    "hint": "Abacaxi",
+    "difficulty": "hard"
+  },
+  {
+    "id": "christmas-039",
+    "categoryId": "christmas",
+    "word": "Fruta cristalizada",
+    "hint": "Pedacinho verde",
+    "difficulty": "hard"
+  },
+  {
+    "id": "christmas-040",
+    "categoryId": "christmas",
+    "word": "Natal Luz",
+    "hint": "Serra gaúcha",
+    "difficulty": "hard"
   }
 ]

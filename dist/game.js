@@ -68,7 +68,16 @@ export function randomIndex(length) {
 
 export function playerNames(names) {
   if (!Array.isArray(names) || names.length < 3 || names.length > 15) throw new Error('A partida precisa de 3 a 15 jogadores.');
-  const result = names.map((name, i) => String(name).trim().slice(0, 24) || `Jogador ${i + 1}`);
+  const typed = names.map(name => String(name).trim().slice(0, 24));
+  // Nome em branco vira "Jogador N", pulando números que alguém já digitou.
+  const taken = new Set(typed.filter(Boolean).map(normalize));
+  const result = typed.map((name, i) => {
+    if (name) return name;
+    let n = i + 1;
+    while (taken.has(normalize(`Jogador ${n}`))) n++;
+    taken.add(normalize(`Jogador ${n}`));
+    return `Jogador ${n}`;
+  });
   if (new Set(result.map(normalize)).size !== result.length) throw new Error('Use nomes diferentes para identificar cada jogador.');
   return result;
 }
